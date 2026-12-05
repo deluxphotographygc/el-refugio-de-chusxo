@@ -1,0 +1,203 @@
+
+media:
+  input: media
+  output: /media
+
+content:
+  - name: episodios
+    label: Episodios
+    type: collection
+    path: content/episodios
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título del episodio
+        type: string
+      - name: numero
+        label: Número de capítulo
+        type: number
+      - name: fecha
+        label: Fecha de publicación
+        type: date
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: imagen
+        label: Miniatura
+        type: image
+      - name: enlace
+        label: Enlace del episodio
+        type: string
+      - name: body
+        label: Contenido
+        type: rich-text
+
+  - name: noticias
+    label: Noticias y novedades
+    type: collection
+    path: content/noticias
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: fecha
+        label: Fecha
+        type: date
+      - name: imagen
+        label: Fotografía
+        type: image
+      - name: descripcion
+        label: Texto
+        type: rich-text
+
+  - name: merchandising
+    label: Merchandising
+    type: collection
+    path: content/merchandising
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Producto
+        type: string
+      - name: precio
+        label: Precio
+        type: number
+      - name: imagen
+        label: Fotografía del producto
+        type: image
+      - name: disponible
+        label: Disponible
+        type: boolean
+      - name: descripcion
+        label: Descripción
+        type: text
+
+  - name: patrocinadores
+    label: Patrocinadores y colaboradores
+    type: collection
+    path: content/patrocinadores
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Nombre
+        type: string
+      - name: logo
+        label: Logotipo
+        type: image
+      - name: web
+        label: Página web
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+
+  - name: fotografias
+    label: Fotografías
+    type: collection
+    path: content/fotografias
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título de la galería
+        type: string
+      - name: fecha
+        label: Fecha
+        type: date
+      - name: imagenes
+        label: Fotografías
+        type: image
+        list: true
+      - name: descripcion
+        label: Descripción
+        type: text
+
+  - name: textos
+    label: Textos de la web
+    type: collection
+    path: content/textos
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Apartado
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: sorteos
+    label: Sorteos
+    type: collection
+    path: content/sorteos
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Nombre del sorteo
+        type: string
+      - name: premio
+        label: Premio
+        type: text
+      - name: inicio
+        label: Fecha de inicio
+        type: date
+      - name: fin
+        label: Fecha de finalización
+        type: date
+      - name: imagen
+        label: Imagen del sorteo
+        type: image
+      - name: condiciones
+        label: Condiciones
+        type: rich-text
+      - name: ganador
+        label: Ganador
+        type: string
+
+  - name: proximos-invitados
+    label: Próximos invitados
+    type: collection
+    path: content/proximos-invitados
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Nombre del invitado
+        type: string
+      - name: fecha
+        label: Fecha prevista
+        type: date
+      - name: fotografia
+        label: Fotografía
+        type: image
+      - name: descripcion
+        label: Presentación
+        type: text
+      - name: publicado
+        label: Mostrar en la web
+        type: boolean
+
+  - name: making-of
+    label: Making of
+    type: collection
+    path: content/making-of
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: fecha
+        label: Fecha
+        type: date
+      - name: imagenes
+        label: Fotografías
+        type: image
+        list: true
+      - name: video
+        label: Enlace al vídeo
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: rich-text
+
+settings:
+  content:
+    merge: true
