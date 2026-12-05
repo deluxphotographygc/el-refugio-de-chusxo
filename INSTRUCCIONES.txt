@@ -1,0 +1,14 @@
+EL REFUGIO DE CHUSXO — ACTUALIZACIÓN CMS
+
+Contenido:
+- index.html: nueva página con secciones que leen las publicaciones de GitHub.
+- .pages.yml: configuración de Pages CMS.
+- content/: carpetas visibles para las nueve colecciones.
+- media/: carpeta para imágenes y archivos.
+
+IMPORTANTE:
+1. No vuelvas a crear .pages.yml si ya existe en el repositorio.
+2. Esta entrega no se ha publicado en GitHub: requiere subir los archivos desde una sesión autenticada del propietario.
+3. Antes de reemplazar index.html, conserva una copia del actual.
+4. Sube las carpetas content/* con sus README.md para que GitHub cree las rutas.
+5. Si el archivo de configuración actual ya funciona en Pages CMS, no lo reemplaces sin comparar.
