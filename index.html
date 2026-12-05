@@ -47,11 +47,19 @@ const OWNER='deluxphotographygc', REPO='el-refugio-de-chusxo', BRANCH='main';
 document.getElementById('year').textContent=new Date().getFullYear();
 function parseFrontmatter(raw){
  const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/); if(!m)return {body:raw};
- const data={}; let key=null;
- for(const line of m[1].split(/\r?\n/)){
-   let x=line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-   if(x){key=x[1];let v=x[2].trim();if(v==='true')data[key]=true;else if(v==='false')data[key]=false;else if(v)data[key]=v.replace(/^["']|["']$/g,'');else data[key]='';}
-   else if(key && /^\s+-\s+/.test(line)){data[key]=Array.isArray(data[key])?data[key]:[];data[key].push(line.replace(/^\s+-\s+/,'').replace(/^["']|["']$/g,''));}
+ const data={}; const lines=m[1].split(/\r?\n/);
+ for(let i=0;i<lines.length;i++){
+   const x=lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/); if(!x)continue;
+   const key=x[1], value=x[2].trim();
+   if(value==='>-'||value==='>'||value==='|'||value==='|-'){
+     const parts=[];
+     while(i+1<lines.length && /^\s+/.test(lines[i+1])){i++;const part=lines[i].trim();if(part)parts.push(part);}
+     data[key]=parts.join(value.startsWith('|')?'\n':' '); continue;
+   }
+   if(value==='true')data[key]=true;
+   else if(value==='false')data[key]=false;
+   else if(value)data[key]=value.replace(/^["']|["']$/g,'');
+   else data[key]='';
  }
  data.body=m[2].trim();return data;
 }
@@ -76,7 +84,7 @@ async function render(folder,target,opts={}){
  items.sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));
  el.innerHTML=items.map(x=>card(x,opts)).join('');
 }
-render('episodios','episodes',{image:'imagen',extra:x=>`Capítulo ${safe(x.numero||'')}`});
+render('episodios','episodes',{image:'imagen',link:'enlace',date:'fecha'});
 render('proximos-invitados','guests',{image:'fotografia',link:'',date:'fecha'});
 render('noticias','news',{image:'imagen',link:''});
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
