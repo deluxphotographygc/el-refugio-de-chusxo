@@ -69,7 +69,7 @@ async function collection(folder){
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok)return [];
   const files=await res.json(); if(!Array.isArray(files))return [];
-  const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md'));
+  const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
   return (await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
  }catch(e){return [];}
 }
