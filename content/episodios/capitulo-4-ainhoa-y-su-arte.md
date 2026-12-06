@@ -1,0 +1,13 @@
+---
+title: "Capitulo 4: Ainhoa y su arte"
+numero: 4
+fecha: 2026-05-30
+descripcion: >-
+  Bienvenidos a un nuevo capitulo de El Refugio de Chusxo. Hoy entrevistaremos a
+  Ainhoa, una chica que desde muy joven a tenido que lidiar con ansiedad y
+  autolesiones pero gracias a un don que descubrió pronto, el dibujo y que el
+  arte corría por sus venas, pudo refugiarse en el y ser la persona que es hoy
+  en día.
+imagen: /media/D3A5DD2A-003C-463C-A234-7FC0F8694C24.PNG
+enlace: https://youtu.be/1ECmMZteeYs?si=9kIDxsbIkHw8SXqf
+---
