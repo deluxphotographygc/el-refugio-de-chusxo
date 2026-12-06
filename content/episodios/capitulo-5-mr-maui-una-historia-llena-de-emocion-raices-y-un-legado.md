@@ -1,0 +1,12 @@
+---
+title: "Capitulo 5: Mr Maui,Una Historia llena de emoción, raíces y un legado."
+numero: 5
+fecha: 2026-06-06
+descripcion: >-
+  En Este Capitulo de El Refugio de Chusxo, tendremos a un invitado muy
+  especial, una persona que lleva el ritmo en su interior desde muy pequeño,
+  donde se a tenido que reconstruir desde 0 el solo y está creando musica desde
+  el corazón y sus raíces.
+imagen: /media/A5156615-DFD2-4D2D-A071-98F73DA2E449.PNG
+enlace: https://youtu.be/nq5aYp1Mabk?si=PR-4Mb_9CFWl-bcz
+---
