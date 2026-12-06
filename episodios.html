@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<meta name="description" content="Todos los episodios de El Refugio de Chusxo.">
+<title>Todos los episodios | El Refugio de Chusxo</title>
+<style>
+:root{--bg:#11100f;--panel:#1b1917;--cream:#f3eadc;--muted:#b9ad9e;--gold:#d4a65f;--line:#39332d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,91%);margin:auto}
+header{padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}.brand span{color:var(--gold)}
+main{padding:65px 0 85px}.eyebrow,.meta{font:600 .72rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1;margin:14px 0 16px;font-weight:400}.intro{font:1rem/1.8 Arial,sans-serif;color:var(--muted);max-width:650px;margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.card img{width:100%;height:auto;display:block;background:#11100f}.body{padding:20px}.card h2{font-size:1.35rem;font-weight:400;line-height:1.25;margin:8px 0 10px}.card p{font: .9rem/1.75 Arial,sans-serif;color:var(--muted);margin:0 0 16px}.btn{display:inline-block;padding:12px 17px;border:1px solid var(--gold);font:600 .76rem Arial,sans-serif;letter-spacing:.04em}.empty{padding:25px;border:1px dashed #514638;color:var(--muted);font: .9rem/1.7 Arial,sans-serif}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:.8rem Arial,sans-serif;margin-top:55px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}main{padding:48px 0 60px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">El Refugio <span>de Chusxo</span></a></div></header>
+<main class="wrap"><div class="eyebrow">El archivo del refugio</div><h1>Todos los episodios.</h1><p class="intro">Cada capítulo guarda una historia, una conversación y una persona que merece ser escuchada. Vuelve a descubrirlos cuando quieras.</p><div id="episodes" class="grid"><div class="empty">Cargando episodios…</div></div></main>
+<footer><div class="wrap">© <span id="year"></span> El Refugio de Chusxo · <a href="/">Volver a la página principal</a></div></footer>
+<script>
+const OWNER='deluxphotographygc',REPO='el-refugio-de-chusxo',BRANCH='main';
+document.getElementById('year').textContent=new Date().getFullYear();
+function parseFrontmatter(raw){
+ const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);if(!m)return{body:raw};
+ const data={},lines=m[1].split(/\r?\n/);
+ for(let i=0;i<lines.length;i++){
+  const x=lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);if(!x)continue;
+  const key=x[1],value=x[2].trim();
+  if(['>-','>','|','|-'].includes(value)){
+   const parts=[];while(i+1<lines.length&&(/^\s+/.test(lines[i+1])||/^\s*$/.test(lines[i+1]))){i++;const part=lines[i].trim();parts.push(part);}
+   data[key]=parts.join(value.startsWith('|')?'\n':' ').replace(/\s+/g,' ').trim();continue;
+  }
+  if(value==='true')data[key]=true;else if(value==='false')data[key]=false;else if(value)data[key]=value.replace(/^["']|["']$/g,'');else data[key]='';
+ }
+ data.body=m[2].trim();return data;
+}
+function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function load(){
+ const el=document.getElementById('episodes');
+ try{
+  const res=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/content/episodios?ref='+BRANCH,{headers:{Accept:'application/vnd.github+json'}});
+  if(!res.ok)throw new Error('No se pudieron cargar los episodios');
+  const files=await res.json();
+  const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
+  const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  items.sort((a,b)=>Number(a.numero||0)-Number(b.numero||0));
+  if(!items.length){el.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';return;}
+  el.innerHTML=items.map(x=>'<article class="card">'+(x.imagen?'<img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy">':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2>'+safe(x.title||'')+'</h2><p>'+safe(x.descripcion||'')+'</p>'+(x.enlace?'<a class="btn" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">VER EPISODIO ↗</a>':'')+'</div></article>').join('');
+ }catch(e){el.innerHTML='<div class="empty">No se han podido cargar los episodios. Vuelve a intentarlo más tarde.</div>';}
+}
+load();
+</script>
+</body></html>
