@@ -32,6 +32,40 @@ content:
         label: Contenido
         type: rich-text
 
+  - name: conciencia-y-realidad
+    label: Conciencia y realidad
+    type: collection
+    path: content/conciencia-y-realidad
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título del capítulo
+        type: string
+      - name: tema
+        label: Tema
+        type: select
+        options:
+          values:
+            - Salud mental
+            - Violencia de género
+            - Testimonio
+            - Entrevista profesional
+      - name: fecha
+        label: Fecha de publicación
+        type: date
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: imagen
+        label: Miniatura
+        type: image
+      - name: enlace
+        label: Enlace del episodio
+        type: string
+      - name: publicado
+        label: Mostrar en la web
+        type: boolean
+
   - name: noticias
     label: Noticias y novedades
     type: collection
