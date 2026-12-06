@@ -69,14 +69,30 @@ function parseFrontmatter(raw){
  data.body=m[2].trim();return data;
 }
 async function collection(folder){
+ const episodeFallback=[
+  'capitulo-1-el-refugio-y-su-historia.md',
+  'capitulo-2-deborah-y-cathaysa.md',
+  'capitulo-3-saul-la-historia-detras-de-su-camara.md',
+  'capitulo-4-ainhoa-y-su-arte.md',
+  'capitulo-5-mr-maui-una-historia-llena-de-emocion-raices-y-un-legado.md',
+  'capitulo-6-tatiana-aprendi-a-brillar-cuando-deje-de-gustarle-a-todo-el-mundo.md'
+ ];
+ async function fallbackEpisodes(){
+  if(folder!=='episodios')return [];
+  const rows=await Promise.all(episodeFallback.map(async name=>{
+   try{const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/content/episodios/${name}`);return r.ok?parseFrontmatter(await r.text()):null;}catch(e){return null;}
+  }));
+  return rows.filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+ }
  try{
   const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
-  if(!res.ok)return [];
-  const files=await res.json(); if(!Array.isArray(files))return [];
+  if(!res.ok)return await fallbackEpisodes();
+  const files=await res.json(); if(!Array.isArray(files))return await fallbackEpisodes();
   const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
-  return (await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
- }catch(e){return [];}
+  const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  return items.length?items:await fallbackEpisodes();
+ }catch(e){return await fallbackEpisodes();}
 }
 function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function card(x,{date='fecha',image='imagen',link='enlace',extra=''}={}){
