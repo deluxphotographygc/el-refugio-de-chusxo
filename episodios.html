@@ -45,10 +45,10 @@ async function load(){
   if(!res.ok)throw new Error('No se pudieron cargar los episodios');
   const files=await res.json();
   const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
-  const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);if(!r.ok)return null;const item=parseFrontmatter(await r.text());item._filename=f.name;return item;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
   items.sort((a,b)=>Number(a.numero||0)-Number(b.numero||0));
   if(!items.length){el.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';return;}
-  el.innerHTML=items.map(x=>'<article class="card">'+(x.imagen?'<img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy">':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2>'+safe(x.title||'')+'</h2><p>'+safe(x.descripcion||'')+'</p>'+(x.enlace?'<a class="btn" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">VER EPISODIO ↗</a>':'')+'</div></article>').join('');
+  el.innerHTML=items.map(x=>{const slug=(x._filename||'').replace(/\.md$/i,'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2><p>'+safe(x.descripcion||'')+'</p><a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">YOUTUBE ↗</a>':'')+'</div></article>';}).join('');
  }catch(e){el.innerHTML='<div class="empty">No se han podido cargar los episodios. Vuelve a intentarlo más tarde.</div>';}
 }
 load();
