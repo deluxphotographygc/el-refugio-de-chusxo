@@ -2,10 +2,12 @@ const GRAPH = "https://graph.facebook.com/v27.0";
 const ALLOWED_ORIGIN = "https://elrefugiodechusxo.com";
 
 function cors(origin) {
+  const allowed = origin === ALLOWED_ORIGIN || origin === "https://www.elrefugiodechusxo.com";
   return {
-    "Access-Control-Allow-Origin": origin === ALLOWED_ORIGIN ? ALLOWED_ORIGIN : ALLOWED_ORIGIN,
+    ...(allowed ? { "Access-Control-Allow-Origin": origin } : {}),
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
     "Cache-Control": "public, max-age=300"
   };
 }
