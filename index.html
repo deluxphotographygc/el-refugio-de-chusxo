@@ -162,7 +162,7 @@ async function renderEpisodeHome(){
  const feature=document.getElementById('episode-feature'), grid=document.getElementById('episodes');
  if(!items.length){feature.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';grid.innerHTML='';return;}
  feature.innerHTML=card(items[0],{image:'imagen',link:'enlace',date:'fecha'});
- grid.innerHTML=items.slice(1,4).map(x=>card(x,{image:'imagen',link:'enlace',date:'fecha'})).join('');
+ grid.innerHTML=items.slice(1,5).map(x=>card(x,{image:'imagen',link:'enlace',date:'fecha'})).join('');
 }
 renderEpisodeHome();
 render('conciencia-y-realidad','consciousness-episodes',{image:'imagen',link:'enlace',date:'fecha'});
