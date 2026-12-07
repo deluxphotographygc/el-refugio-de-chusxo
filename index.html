@@ -137,7 +137,9 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .ig-camera{font-size:1.55rem;color:#e5a51c;line-height:1}
 .instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .instagram-grid>.empty{grid-column:1/-1}
-.instagram-tile{display:block;aspect-ratio:1;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
+.instagram-tile{display:block;align-self:start;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
+.instagram-image{display:block;aspect-ratio:1;overflow:hidden}
+.instagram-caption{margin:0;padding:12px 14px;color:#e8dccb;font:400 .9rem/1.5 Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-line;text-align:left}
 .instagram-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .instagram-tile:hover img{transform:scale(1.035)}
 .instagram-tile:focus-visible{outline:2px solid #e6b15e;outline-offset:3px}
@@ -278,17 +280,28 @@ async function loadInstagramFeed(){
   const data=await response.json();
   if(!response.ok) throw new Error(data.error||'No se pudo cargar Instagram');
   if(!data.posts?.length){grid.innerHTML='<div class="empty">Todavía no hay publicaciones disponibles.</div>';return;}
-  const tiles=data.posts.slice(0,9).map((post,index)=>{
+  const latest=[...data.posts].sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0)).slice(0,6);
+  const tiles=latest.map((post,index)=>{
    const tile=document.createElement('a');
    tile.className='instagram-tile';
    tile.href=post.url;
    tile.target='_blank';
    tile.rel='noopener';
+   const imageFrame=document.createElement('span');
+   imageFrame.className='instagram-image';
    const image=document.createElement('img');
    image.src=post.image;
-   image.alt=(post.caption||'').trim().slice(0,150)||('Publicación '+(index+1)+' de El Refugio en Instagram');
+   const caption=typeof post.caption==='string'?post.caption.trim():'';
+   image.alt=caption?'':('Publicación '+(index+1)+' de El Refugio en Instagram');
    image.loading='lazy';
-   tile.append(image);
+   imageFrame.append(image);
+   tile.append(imageFrame);
+   if(caption){
+    const text=document.createElement('p');
+    text.className='instagram-caption';
+    text.textContent=caption;
+    tile.append(text);
+   }
    return tile;
   });
   grid.replaceChildren(...tiles);
