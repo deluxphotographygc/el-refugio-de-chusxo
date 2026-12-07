@@ -157,6 +157,7 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 @media(max-width:760px){.instagram-heading{display:block}.instagram-follow{margin-top:8px}.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){.instagram-tile img{transition:none}.instagram-image:hover img{transform:none}}
 </style>
+<link rel="stylesheet" href="/youtube-watch.css">
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#noticias">Noticias</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
@@ -270,10 +271,14 @@ async function collection(folder){
  }catch(e){return await fallbackEpisodes();}
 }
 function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function card(x,{date='fecha',image='imagen',link='enlace',extra=''}={}){
+const youtubeChapterIcon="<svg class=\"youtube-watch-icon\" viewBox=\"0 0 24 17\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"17\" rx=\"4\" fill=\"currentColor\"/><path d=\"M9.5 4.5v8l7-4z\" fill=\"#c90027\"/></svg>";
+function isYouTubeChapter(href){
+ try{const u=new URL(href);return u.protocol==='https:'&&['youtu.be','youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname);}catch{return false;}
+}
+function card(x,{date='fecha',image='imagen',link='enlace',extra='',chapter=false}={}){
  const img=x[image]||x.fotografia||x.logo||(Array.isArray(x.imagenes)?x.imagenes[0]:'')||'';const href=x[link]||x.video||'';const description=x.descripcion||x.body||x.premio||'';
  const descriptionHtml=description?`<p class="episode-description-preview">${safe(description)}</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">${safe(description)}</p></details>`:'';
- return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title||'')}" loading="lazy">`:''}<div class="card-body"><div class="meta">${safe(x[date]||'')}</div><h3>${safe(x.title||'')}</h3>${descriptionHtml}${extra?`<p>${extra(x)}</p>`:''}${href?`<a class="btn" href="${safe(href)}" target="_blank" rel="noopener">VER ENTREVISTA COMPLETA ↗</a>`:''}</div></article>`;
+ return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title||'')}" loading="lazy">`:''}<div class="card-body"><div class="meta">${safe(x[date]||'')}</div><h3>${safe(x.title||'')}</h3>${descriptionHtml}${extra?`<p>${extra(x)}</p>`:''}${href?`<a class="btn${chapter&&isYouTubeChapter(href)?' youtube-watch':''}" href="${safe(href)}" target="_blank" rel="noopener">${chapter&&isYouTubeChapter(href)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗'}</a>`:''}</div></article>`;
 }
 async function render(folder,target,opts={}){
  const el=document.getElementById(target), items=await collection(folder);
@@ -286,8 +291,8 @@ async function renderEpisodeHome(){
  items.sort((a,b)=>{const na=Number(a.numero)||Number((String(a.title||'').match(/(?:cap[ií]tulo)\s*([0-9]+)/i)||[])[1])||0;const nb=Number(b.numero)||Number((String(b.title||'').match(/(?:cap[ií]tulo)\s*([0-9]+)/i)||[])[1])||0;return nb-na||String(b.fecha||'').localeCompare(String(a.fecha||''));});
  const feature=document.getElementById('episode-feature'), grid=document.getElementById('episodes');
  if(!items.length){feature.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';grid.innerHTML='';return;}
- feature.innerHTML=card(items[0],{image:'imagen',link:'enlace',date:'fecha'});
- grid.innerHTML=items.slice(1,5).map(x=>card(x,{image:'imagen',link:'enlace',date:'fecha'})).join('');
+ feature.innerHTML=card(items[0],{image:'imagen',link:'enlace',date:'fecha',chapter:true});
+ grid.innerHTML=items.slice(1,5).map(x=>card(x,{image:'imagen',link:'enlace',date:'fecha',chapter:true})).join('');
 }
 renderEpisodeHome();
 async function loadInstagramFeed(){

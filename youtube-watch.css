@@ -1,0 +1,4 @@
+.btn.youtube-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;margin-block:4px;padding-block:10px;border:1px solid #e42a47;border-radius:6px;background:#c90027;color:#fff;text-decoration:none;vertical-align:middle;line-height:1.2}
+.btn.youtube-watch:hover{background:#a90020;color:#fff;border-color:#ef4b64;text-decoration:none}
+.btn.youtube-watch:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.youtube-watch-icon{display:block;width:21px;height:15px;flex:none}

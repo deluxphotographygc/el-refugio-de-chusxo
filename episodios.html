@@ -15,6 +15,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:.
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}main{padding:48px 0 60px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/youtube-watch.css">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/">El Refugio <span>de Chusxo</span></a></div></header>
@@ -38,6 +39,10 @@ function parseFrontmatter(raw){
  data.body=m[2].trim();return data;
 }
 function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const youtubeChapterIcon="<svg class=\"youtube-watch-icon\" viewBox=\"0 0 24 17\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"17\" rx=\"4\" fill=\"currentColor\"/><path d=\"M9.5 4.5v8l7-4z\" fill=\"#c90027\"/></svg>";
+function isYouTubeChapter(href){
+ try{const u=new URL(href);return u.protocol==='https:'&&['youtu.be','youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname);}catch{return false;}
+}
 async function load(){
  const el=document.getElementById('episodes');
  try{
@@ -48,7 +53,7 @@ async function load(){
   const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);if(!r.ok)return null;const item=parseFrontmatter(await r.text());item._filename=f.name;return item;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
   items.sort((a,b)=>Number(a.numero||0)-Number(b.numero||0));
   if(!items.length){el.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';return;}
-  el.innerHTML=items.map(x=>{const filenameSlug=(x._filename||'').replace(/\.md$/i,'');const slug=filenameSlug==='capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo'?'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor':filenameSlug;const desc=safe(x.descripcion||'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2>'+(desc?'<p class="description-preview">'+desc+'</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">'+desc+'</p></details>':'')+'<a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">VER ENTREVISTA COMPLETA ↗</a>':'')+'</div></article>';}).join('');
+  el.innerHTML=items.map(x=>{const filenameSlug=(x._filename||'').replace(/\.md$/i,'');const slug=filenameSlug==='capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo'?'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor':filenameSlug;const desc=safe(x.descripcion||'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2>'+(desc?'<p class="description-preview">'+desc+'</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">'+desc+'</p></details>':'')+'<a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn'+(isYouTubeChapter(x.enlace)?' youtube-watch':'')+'" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">'+(isYouTubeChapter(x.enlace)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗')+'</a>':'')+'</div></article>';}).join('');
  }catch(e){el.innerHTML='<div class="empty">No se han podido cargar los episodios. Vuelve a intentarlo más tarde.</div>';}
 }
 load();
