@@ -135,20 +135,14 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .instagram-heading .copy{max-width:720px}
 .instagram-follow{display:inline-flex;align-items:center;gap:11px;flex:none;padding:14px 19px;border:1px solid rgba(212,166,95,.65);border-radius:4px;background:rgba(10,8,7,.55);font:700 .75rem Arial,sans-serif;letter-spacing:.1em;color:#f5eadb}
 .ig-camera{font-size:1.55rem;color:#e5a51c;line-height:1}
-.instagram-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
-.instagram-tile{position:relative;display:block;min-height:350px;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
-.instagram-tile:first-child{aspect-ratio:5/6}
-.instagram-tile img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .55s ease,filter .4s ease;filter:brightness(.72) saturate(.82)}
-.instagram-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 10%,rgba(0,0,0,.12) 35%,rgba(0,0,0,.88) 100%)}
-.instagram-tile:hover img{transform:scale(1.055);filter:brightness(.9) saturate(1)}
-.tile-overlay{position:absolute;z-index:1;left:23px;right:20px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.tile-overlay small{color:#e6b76d;font:700 .65rem Arial,sans-serif;letter-spacing:.18em}
-.tile-overlay strong{font:400 clamp(1.3rem,2.1vw,2rem)/1.12 Georgia,serif;color:#fff}
-.tile-overlay b{margin-top:7px;color:#fff;font:700 .65rem Arial,sans-serif;letter-spacing:.13em}
-.tile-icon{position:absolute;z-index:2;right:17px;top:15px;color:#fff;font-size:1.5rem;text-shadow:0 2px 12px #000}
-.instagram-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 2px 0;color:#d6c6b3;font:italic 1rem Georgia,serif}
-.instagram-bottom a{color:#e6b15e;font:700 .68rem Arial,sans-serif;letter-spacing:.1em}
-@media(max-width:760px){.instagram-heading{display:block}.instagram-follow{margin-top:8px}.instagram-grid{grid-template-columns:1fr 1fr;gap:10px}.instagram-tile{min-height:250px;aspect-ratio:3/4}.instagram-tile:first-child{grid-column:1/-1;aspect-ratio:16/10;min-height:220px}.tile-overlay{left:14px;right:12px;bottom:15px;gap:8px}.tile-overlay strong{font-size:1.25rem}.tile-overlay small{font-size:.57rem}.tile-overlay b{font-size:.57rem}.instagram-bottom{align-items:flex-start;flex-direction:column;gap:10px}}
+.instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.instagram-grid>.empty{grid-column:1/-1}
+.instagram-tile{display:block;aspect-ratio:1;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
+.instagram-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.instagram-tile:hover img{transform:scale(1.035)}
+.instagram-tile:focus-visible{outline:2px solid #e6b15e;outline-offset:3px}
+@media(max-width:760px){.instagram-heading{display:block}.instagram-follow{margin-top:8px}.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.instagram-tile img{transition:none}.instagram-tile:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -191,10 +185,6 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 <section id="instagram" class="instagram-section"><div class="wrap">
 <div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2>El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><span class="ig-camera">◎</span> VER INSTAGRAM <span>↗</span></a></div>
 <div id="instagram-grid" class="instagram-grid"><div class="empty">Cargando publicaciones de Instagram…</div></div>
-<a class="instagram-tile tile-reels" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/El%20refugio%20de%20Chusxo_%20historias%20sin%20filtros.png" alt="El estudio de El Refugio de Chusxo"><span class="tile-overlay"><small>REELS Y MOMENTOS</small><strong>Lo que pasa<br>delante y detrás<br>de cámara</strong><b>VER EN INSTAGRAM ↗</b></span><span class="tile-icon">▣</span></a>
-<a class="instagram-tile tile-stories" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/Mesa%20de%20cine%20vintage%20con%20claqueta%20y%20recuerdos.png" alt="Claqueta y recuerdos de las grabaciones"><span class="tile-overlay"><small>HISTORIAS Y NOVEDADES</small><strong>Todo lo que<br>se cuece en<br>el Refugio</strong><b>VER EN INSTAGRAM ↗</b></span><span class="tile-icon">♡</span></a>
-<a class="instagram-tile tile-episodes" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/66CDB3F2-15A6-4DBC-96CB-840E28D9C8F9.PNG" alt="Invitado de uno de los episodios del podcast"><span class="tile-overlay"><small>EPISODIOS E INVITADOS</small><strong>Historias reales.<br>Personas únicas.</strong><b>DESCUBRE MÁS ↗</b></span><span class="tile-icon">▶</span></a>
-</div><div class="instagram-bottom"><span>Historias sin filtros, también en tu feed.</span><a href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener">ÚNETE A NUESTRA COMUNIDAD ↗</a></div>
 </div></section>
 <section id="galeria"><div class="wrap"><div class="section-label">Momentos para recordar</div><h2>Fotografías.</h2><div id="photos" class="grid"><div class="empty">Cargando fotografías…</div></div></div></section>
 <section class="dark" id="colaboradores"><div class="wrap"><div class="section-label">Gracias por hacerlo posible</div><h2>Patrocinadores y colaboradores.</h2><div id="sponsors" class="grid"><div class="empty">Cargando colaboradores…</div></div></div></section>
@@ -288,12 +278,22 @@ async function loadInstagramFeed(){
   const data=await response.json();
   if(!response.ok) throw new Error(data.error||'No se pudo cargar Instagram');
   if(!data.posts?.length){grid.innerHTML='<div class="empty">Todavía no hay publicaciones disponibles.</div>';return;}
-  grid.innerHTML=data.posts.slice(0,9).map(post=>{
-   const caption=(post.caption||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).slice(0,150);
-   return '<a class="instagram-tile" href="'+post.url+'" target="_blank" rel="noopener"><img src="'+post.image+'" alt="'+caption+'" loading="lazy"><span class="tile-overlay"><small> @'+(data.username||'elrefugiodechusxo')+'</small><strong>'+caption+'</strong><b>VER PUBLICACIÓN ↗</b></span></a>';
-  }).join('');
+  const tiles=data.posts.slice(0,9).map((post,index)=>{
+   const tile=document.createElement('a');
+   tile.className='instagram-tile';
+   tile.href=post.url;
+   tile.target='_blank';
+   tile.rel='noopener';
+   const image=document.createElement('img');
+   image.src=post.image;
+   image.alt=(post.caption||'').trim().slice(0,150)||('Publicación '+(index+1)+' de El Refugio en Instagram');
+   image.loading='lazy';
+   tile.append(image);
+   return tile;
+  });
+  grid.replaceChildren(...tiles);
  }catch(error){
-  grid.innerHTML='<div class="empty">El feed de Instagram estará disponible en cuanto terminemos la conexión segura. <a href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener">Ver Instagram ↗</a></div>';
+  grid.innerHTML='<div class="empty">No se pudieron cargar las publicaciones. <a href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener">Ver Instagram ↗</a></div>';
  }
 }
 loadInstagramFeed();
