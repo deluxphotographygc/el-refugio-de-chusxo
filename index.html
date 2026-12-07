@@ -190,7 +190,7 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 <section class="dark" id="making"><div class="wrap"><div class="section-label">Lo que no siempre se ve</div><h2>Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="btn primary" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener">SÍGUENOS EN TIKTOK ↗</a></div><div id="making-grid" class="grid"><div class="empty">Próximamente compartiremos aquí momentos de detrás de bastidores.</div></div></div></section>
 <section id="instagram" class="instagram-section"><div class="wrap">
 <div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2>El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><span class="ig-camera">◎</span> VER INSTAGRAM <span>↗</span></a></div>
-<div class="instagram-grid">
+<div id="instagram-grid" class="instagram-grid"><div class="empty">Cargando publicaciones de Instagram…</div></div>
 <a class="instagram-tile tile-reels" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/El%20refugio%20de%20Chusxo_%20historias%20sin%20filtros.png" alt="El estudio de El Refugio de Chusxo"><span class="tile-overlay"><small>REELS Y MOMENTOS</small><strong>Lo que pasa<br>delante y detrás<br>de cámara</strong><b>VER EN INSTAGRAM ↗</b></span><span class="tile-icon">▣</span></a>
 <a class="instagram-tile tile-stories" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/Mesa%20de%20cine%20vintage%20con%20claqueta%20y%20recuerdos.png" alt="Claqueta y recuerdos de las grabaciones"><span class="tile-overlay"><small>HISTORIAS Y NOVEDADES</small><strong>Todo lo que<br>se cuece en<br>el Refugio</strong><b>VER EN INSTAGRAM ↗</b></span><span class="tile-icon">♡</span></a>
 <a class="instagram-tile tile-episodes" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><img src="media/66CDB3F2-15A6-4DBC-96CB-840E28D9C8F9.PNG" alt="Invitado de uno de los episodios del podcast"><span class="tile-overlay"><small>EPISODIOS E INVITADOS</small><strong>Historias reales.<br>Personas únicas.</strong><b>DESCUBRE MÁS ↗</b></span><span class="tile-icon">▶</span></a>
@@ -281,6 +281,23 @@ async function renderEpisodeHome(){
  grid.innerHTML=items.slice(1,5).map(x=>card(x,{image:'imagen',link:'enlace',date:'fecha'})).join('');
 }
 renderEpisodeHome();
+async function loadInstagramFeed(){
+ const grid=document.getElementById('instagram-grid');
+ try{
+  const response=await fetch('https://refugio-instagram.elrefugiodechusxo.workers.dev/api/instagram');
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'No se pudo cargar Instagram');
+  if(!data.posts?.length){grid.innerHTML='<div class="empty">Todavía no hay publicaciones disponibles.</div>';return;}
+  grid.innerHTML=data.posts.slice(0,9).map(post=>{
+   const caption=(post.caption||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).slice(0,150);
+   return '<a class="instagram-tile" href="'+post.url+'" target="_blank" rel="noopener"><img src="'+post.image+'" alt="'+caption+'" loading="lazy"><span class="tile-overlay"><small> @'+(data.username||'elrefugiodechusxo')+'</small><strong>'+caption+'</strong><b>VER PUBLICACIÓN ↗</b></span></a>';
+  }).join('');
+ }catch(error){
+  grid.innerHTML='<div class="empty">El feed de Instagram estará disponible en cuanto terminemos la conexión segura. <a href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener">Ver Instagram ↗</a></div>';
+ }
+}
+loadInstagramFeed();
+
 render('conciencia-y-realidad','consciousness-episodes',{image:'imagen',link:'enlace',date:'fecha'});
 render('proximos-invitados','guests',{image:'fotografia',link:'',date:'fecha'});
 render('noticias','news',{image:'imagen',link:''});
