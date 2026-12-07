@@ -154,7 +154,7 @@ function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 function card(x,{date='fecha',image='imagen',link='enlace',extra=''}={}){
  const img=x[image]||x.fotografia||x.logo||(Array.isArray(x.imagenes)?x.imagenes[0]:'')||'';const href=x[link]||x.video||'';const description=x.descripcion||x.body||x.premio||'';
  const descriptionHtml=description?`<p class="episode-description-preview">${safe(description)}</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">${safe(description)}</p></details>`:'';
- return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title||'')}" loading="lazy">`:''}<div class="card-body"><div class="meta">${safe(x[date]||'')}</div><h3>${safe(x.title||'')}</h3>${descriptionHtml}${extra?`<p>${extra(x)}</p>`:''}${href?`<a class="btn" href="${safe(href)}" target="_blank" rel="noopener">VER MÁS ↗</a>`:''}</div></article>`;
+ return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title||'')}" loading="lazy">`:''}<div class="card-body"><div class="meta">${safe(x[date]||'')}</div><h3>${safe(x.title||'')}</h3>${descriptionHtml}${extra?`<p>${extra(x)}</p>`:''}${href?`<a class="btn" href="${safe(href)}" target="_blank" rel="noopener">VER ENTREVISTA COMPLETA ↗</a>`:''}</div></article>`;
 }
 async function render(folder,target,opts={}){
  const el=document.getElementById(target), items=await collection(folder);
