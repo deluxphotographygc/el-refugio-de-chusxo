@@ -135,16 +135,25 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .instagram-heading .copy{max-width:720px}
 .instagram-follow{display:inline-flex;align-items:center;gap:11px;flex:none;padding:14px 19px;border:1px solid rgba(212,166,95,.65);border-radius:4px;background:rgba(10,8,7,.55);font:700 .75rem Arial,sans-serif;letter-spacing:.1em;color:#f5eadb}
 .ig-camera{font-size:1.55rem;color:#e5a51c;line-height:1}
-.instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin-inline:auto}
 .instagram-grid>.empty{grid-column:1/-1}
-.instagram-tile{display:block;align-self:start;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
+.instagram-tile{min-width:0;overflow:hidden;border:1px solid rgba(212,166,95,.25);border-radius:5px;background:#100d0b}
 .instagram-image{display:block;aspect-ratio:1;overflow:hidden}
-.instagram-caption{margin:0;padding:12px 14px;color:#e8dccb;font:400 .9rem/1.5 Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-line;text-align:left}
+.instagram-card-body{padding:10px 12px 8px}
+.instagram-caption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;block-size:2.8em;margin:0;color:#e8dccb;font:400 .875rem/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+.instagram-read{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:#e6b15e;font:700 .8rem Arial,sans-serif;cursor:pointer;text-align:left}
+.instagram-read:hover{text-decoration:underline}
+.instagram-read:focus-visible,.instagram-image:focus-visible{outline:2px solid #e6b15e;outline-offset:-3px}
+.instagram-reader{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:85vh;overflow:auto;padding:20px;border:1px solid #7f633e;border-radius:8px;background:#18120e;color:#f5eadb}
+.instagram-reader::backdrop{background:rgba(0,0,0,.7)}
+.instagram-reader form{display:flex;justify-content:flex-end;margin:0}
+.instagram-reader form button{padding:8px 14px;border:1px solid #7f633e;border-radius:4px;background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.instagram-reader h3{margin:10px 0}
+.instagram-reader p{margin:0 0 12px;font:400 .95rem/1.55 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .instagram-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-.instagram-tile:hover img{transform:scale(1.035)}
-.instagram-tile:focus-visible{outline:2px solid #e6b15e;outline-offset:3px}
+.instagram-image:hover img{transform:scale(1.035)}
 @media(max-width:760px){.instagram-heading{display:block}.instagram-follow{margin-top:8px}.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(prefers-reduced-motion:reduce){.instagram-tile img{transition:none}.instagram-tile:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.instagram-tile img{transition:none}.instagram-image:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -187,6 +196,12 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 <section id="instagram" class="instagram-section"><div class="wrap">
 <div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2>El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><span class="ig-camera">◎</span> VER INSTAGRAM <span>↗</span></a></div>
 <div id="instagram-grid" class="instagram-grid"><div class="empty">Cargando publicaciones de Instagram…</div></div>
+<dialog class="instagram-reader" id="instagram-reader" aria-labelledby="instagram-reader-title">
+<form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+<h3 id="instagram-reader-title">Publicación de Instagram</h3>
+<p id="instagram-reader-caption"></p>
+<a class="instagram-read" id="instagram-reader-link" target="_blank" rel="noopener">Ver en Instagram ↗</a>
+</dialog>
 </div></section>
 <section id="galeria"><div class="wrap"><div class="section-label">Momentos para recordar</div><h2>Fotografías.</h2><div id="photos" class="grid"><div class="empty">Cargando fotografías…</div></div></div></section>
 <section class="dark" id="colaboradores"><div class="wrap"><div class="section-label">Gracias por hacerlo posible</div><h2>Patrocinadores y colaboradores.</h2><div id="sponsors" class="grid"><div class="empty">Cargando colaboradores…</div></div></div></section>
@@ -281,27 +296,49 @@ async function loadInstagramFeed(){
   if(!response.ok) throw new Error(data.error||'No se pudo cargar Instagram');
   if(!data.posts?.length){grid.innerHTML='<div class="empty">Todavía no hay publicaciones disponibles.</div>';return;}
   const latest=[...data.posts].sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0)).slice(0,6);
+  const reader=document.getElementById('instagram-reader');
+  const readerCaption=document.getElementById('instagram-reader-caption');
+  const readerLink=document.getElementById('instagram-reader-link');
   const tiles=latest.map((post,index)=>{
-   const tile=document.createElement('a');
+   const tile=document.createElement('article');
    tile.className='instagram-tile';
-   tile.href=post.url;
-   tile.target='_blank';
-   tile.rel='noopener';
-   const imageFrame=document.createElement('span');
-   imageFrame.className='instagram-image';
+   const imageLink=document.createElement('a');
+   imageLink.className='instagram-image';
+   imageLink.href=post.url;
+   imageLink.target='_blank';
+   imageLink.rel='noopener';
    const image=document.createElement('img');
    image.src=post.image;
-   const caption=typeof post.caption==='string'?post.caption.trim():'';
-   image.alt=caption?'':('Publicación '+(index+1)+' de El Refugio en Instagram');
+   image.alt='Ver publicación '+(index+1)+' de El Refugio en Instagram';
    image.loading='lazy';
-   imageFrame.append(image);
-   tile.append(imageFrame);
-   if(caption){
-    const text=document.createElement('p');
-    text.className='instagram-caption';
-    text.textContent=caption;
-    tile.append(text);
+   imageLink.append(image);
+   const body=document.createElement('div');
+   body.className='instagram-card-body';
+   const caption=typeof post.caption==='string'?post.caption.trim():'';
+   const summary=document.createElement('p');
+   summary.className='instagram-caption';
+   summary.textContent=caption.replace(/\s+/g,' ')||'Sin descripción.';
+   const canOpen=caption&&typeof reader?.showModal==='function';
+   const read=document.createElement(canOpen?'button':'a');
+   read.className='instagram-read';
+   if(canOpen){
+    read.type='button';
+    read.textContent='Leer más';
+    read.setAttribute('aria-label','Leer el texto de la publicación '+(index+1));
+    read.setAttribute('aria-haspopup','dialog');
+    read.addEventListener('click',()=>{
+     readerCaption.textContent=caption;
+     readerLink.href=post.url;
+     reader.showModal();
+    });
+   }else{
+    read.textContent='Ver publicación';
+    read.href=post.url;
+    read.target='_blank';
+    read.rel='noopener';
    }
+   body.append(summary,read);
+   tile.append(imageLink,body);
    return tile;
   });
   grid.replaceChildren(...tiles);
