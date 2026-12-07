@@ -156,6 +156,28 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .instagram-image:hover img{transform:scale(1.035)}
 @media(max-width:760px){.instagram-heading{display:block}.instagram-follow{margin-top:8px}.instagram-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){.instagram-tile img{transition:none}.instagram-image:hover img{transform:none}}
+
+/* Vídeos de TikTok: miniaturas locales y un único reproductor al abrir. */
+#making-grid:not(:has(.card)){display:none}
+.tiktok-heading{margin:28px auto 12px;max-width:820px;font:400 clamp(1.3rem,2.4vw,1.8rem) Georgia,serif}
+.tiktok-clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin-inline:auto}
+.tiktok-card{min-width:0;display:block;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--cream)}
+.tiktok-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tiktok-preview{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#100d0b}
+.tiktok-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.tiktok-play{display:grid;place-items:center;position:absolute;inset:auto 10px 10px auto;width:36px;height:36px;border-radius:50%;background:#000d;color:#fff}
+.tiktok-play svg{width:20px;height:20px}
+.tiktok-card:hover .tiktok-play{background:#121212;color:#25f4ee}
+.tiktok-card-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:44px;margin:9px 10px 5px;font:600 .85rem/1.35 Arial,sans-serif}
+.tiktok-viewer{box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:92dvh;overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#18120e;color:#f5eadb}
+.tiktok-viewer::backdrop{background:#000b}
+.tiktok-viewer form{display:flex;justify-content:flex-end;margin:0}
+.tiktok-viewer form button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.tiktok-viewer h3{margin:4px 0 10px;font:600 1rem/1.35 Arial,sans-serif}
+.tiktok-frame-wrap{height:min(67dvh,580px);background:#000}
+.tiktok-frame-wrap iframe{display:block;border:0;width:100%;height:100%}
+.tiktok-viewer a{display:inline-flex;align-items:center;min-height:40px;color:var(--gold);font:600 .8rem Arial,sans-serif}
+@media(max-width:680px){.tiktok-clips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -195,7 +217,40 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 <section id="invitados"><div class="wrap"><div class="section-label">Próximamente en el refugio</div><h2>Próximos invitados.</h2><div id="guests" class="grid"><div class="empty">Cargando próximos invitados…</div></div></div></section>
 <section class="dark" id="noticias"><div class="wrap"><div class="section-label">Lo que ocurre dentro y fuera</div><h2>Noticias y novedades.</h2><div id="news" class="grid"><div class="empty">Cargando noticias…</div></div></div></section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
-<section class="dark" id="making"><div class="wrap"><div class="section-label">Lo que no siempre se ve</div><h2>Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="btn primary" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener">SÍGUENOS EN TIKTOK ↗</a></div><div id="making-grid" class="grid"><div class="empty">Próximamente compartiremos aquí momentos de detrás de bastidores.</div></div></div></section>
+<section class="dark" id="making"><div class="wrap"><div class="section-label">Lo que no siempre se ve</div><h2>Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="btn primary" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener">SÍGUENOS EN TIKTOK ↗</a></div><h3 class="tiktok-heading">Vídeos recientes de TikTok</h3>
+<div id="tiktok-clips" class="tiktok-clips">
+  <a class="tiktok-card" data-tiktok-video="7715356057014521110" href="https://www.tiktok.com/@elrefugiodechusxo/video/7715356057014521110" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7715356057014521110.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Gracias por acompañarnos este año</span>
+  </a>
+  <a class="tiktok-card" data-tiktok-video="7715190187298491670" href="https://www.tiktok.com/@elrefugiodechusxo/video/7715190187298491670" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7715190187298491670.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Yeray: su experiencia en El Refugio</span>
+  </a>
+  <a class="tiktok-card" data-tiktok-video="7712730803871976726" href="https://www.tiktok.com/@elrefugiodechusxo/video/7712730803871976726" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7712730803871976726.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Aythami: el golpe más fuerte</span>
+  </a>
+  <a class="tiktok-card" data-tiktok-video="7711623835421887766" href="https://www.tiktok.com/@elrefugiodechusxo/video/7711623835421887766" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7711623835421887766.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Gara: hablemos de salud mental</span>
+  </a>
+  <a class="tiktok-card" data-tiktok-video="7711267500104764694" href="https://www.tiktok.com/@elrefugiodechusxo/video/7711267500104764694" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7711267500104764694.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Gara: el golpe más fuerte</span>
+  </a>
+  <a class="tiktok-card" data-tiktok-video="7710900720597290262" href="https://www.tiktok.com/@elrefugiodechusxo/video/7710900720597290262" target="_blank" rel="noopener">
+    <span class="tiktok-preview"><img src="/media/tiktok-7710900720597290262.webp" width="384" height="480" loading="lazy" decoding="async" alt=""><span class="tiktok-play" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>
+    <span class="tiktok-card-title">Gara: cómo fueron sus comienzos</span>
+  </a>
+</div>
+<dialog id="tiktok-viewer" class="tiktok-viewer" aria-labelledby="tiktok-viewer-title">
+  <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+  <h3 id="tiktok-viewer-title">Vídeo de TikTok</h3>
+  <div class="tiktok-frame-wrap"><iframe id="tiktok-player" title="Reproductor de TikTok" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <a id="tiktok-viewer-link" target="_blank" rel="noopener">Ver en TikTok ↗</a>
+</dialog>
+<div id="making-grid" class="grid"><div class="empty">Próximamente compartiremos aquí momentos de detrás de bastidores.</div></div></div></section>
 <section id="instagram" class="instagram-section"><div class="wrap">
 <div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2>El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>VER EN INSTAGRAM</span></a></div>
 <div id="instagram-grid" class="instagram-grid"><div class="empty">Cargando publicaciones de Instagram…</div></div>
@@ -365,6 +420,29 @@ render('proximos-invitados','guests',{image:'fotografia',link:'',date:'fecha'});
 render('noticias','news',{image:'imagen',link:''});
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
 render('making-of','making-grid',{image:'',link:'video'});
+{
+ const grid=document.getElementById('tiktok-clips');
+ const viewer=document.getElementById('tiktok-viewer');
+ if(grid&&viewer&&typeof viewer.showModal==='function'){
+  const player=document.getElementById('tiktok-player');
+  const title=document.getElementById('tiktok-viewer-title');
+  const destination=document.getElementById('tiktok-viewer-link');
+  for(const link of grid.querySelectorAll('a[data-tiktok-video]'))link.setAttribute('aria-haspopup','dialog');
+  grid.addEventListener('click',event=>{
+   const link=event.target.closest('a[data-tiktok-video]');
+   if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const id=link.dataset.tiktokVideo;
+   if(!/^\d{19}$/.test(id))return;
+   event.preventDefault();
+   title.textContent=link.querySelector('.tiktok-card-title').textContent;
+   destination.href=link.href;
+   player.src='https://www.tiktok.com/player/v1/'+id+'?controls=1&description=0&music_info=0&autoplay=0&rel=0';
+   viewer.showModal();
+  });
+  viewer.addEventListener('close',()=>player.removeAttribute('src'));
+ }
+}
+
 render('fotografias','photos',{image:'',link:''});
 render('patrocinadores','sponsors',{image:'logo',link:'web'});
 function order(product,opt1,opt2,qtyId){
