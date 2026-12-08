@@ -111,7 +111,7 @@ nav{gap:26px}
 .hero .actions{display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px;max-width:395px}
 .hero .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 22px;border:2px solid #e6a51c;border-radius:7px;font-size:1rem;font-weight:700;letter-spacing:0}
 .hero .btn.primary{background:#f5a817;color:#080706}
-.hero .btn:not(.primary){background:rgba(0,0,0,.32);color:#fff}
+.hero .btn:not(.primary,.youtube-watch){background:rgba(0,0,0,.32);color:#fff}
 .hero-listen{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 18px;margin-top:42px;font-family:Arial,sans-serif}
 .hero-listen-heading{width:100%;display:flex;align-items:center;gap:14px;color:#f0e9df;font:600 .78rem Georgia,serif;letter-spacing:.25em;white-space:nowrap}
 .hero-listen-heading i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#e6a51c)}
@@ -356,20 +356,51 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 #estrenos .wood-letter:nth-child(5n+2){--cut:.015em;--chip:.7deg}
 #estrenos .wood-letter:nth-child(5n+3){--chip:-.6deg}
 #estrenos .wood-letter:nth-child(5n+4){--cut:.017em;--chip:1.35deg}
+
+/* Archivo del Refugio y acceso directo al canal oficial */
+.hero-listen .hero-youtube{min-height:44px;margin:0;padding:9px 13px;font-size:.82rem;letter-spacing:0}
+.hero-listen .hero-youtube span{width:auto;color:inherit;letter-spacing:inherit}
+.listen-platforms .platform-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.listen-platforms .platform-youtube{margin:0;padding:12px 15px}
+.youtube-out{font:600 1rem Arial,sans-serif}
+.episode-route{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;margin-top:30px}
+.episode-route .episode-archive-cta,.episode-route .episode-channel-cta{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:84px;margin:0;padding:14px clamp(13px,3vw,24px);text-align:left;letter-spacing:0}
+.episode-route .episode-archive-cta{border-radius:8px;background:#e6bb77;border-color:#f0cf98;color:#20150d;font-size:clamp(1rem,2vw,1.23rem);font-weight:750;line-height:1.2;box-shadow:0 10px 24px #0005}
+.episode-route .episode-archive-cta:hover{background:#f6d69d;color:#20150d}
+.episode-route a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.episode-archive-cta svg{width:26px;height:26px;flex:none}
+.route-arrow,.episode-route .youtube-out{margin-left:auto;flex:none;font:600 1.25rem Arial,sans-serif}
+.episode-route .episode-channel-cta{border-radius:8px;box-shadow:0 10px 24px #0005}
+.episode-channel-cta .youtube-watch-icon{width:29px;height:21px}
+.episode-channel-copy{display:grid;gap:5px}
+.episode-channel-copy strong{font-size:clamp(.97rem,1.9vw,1.15rem)}
+.episode-channel-copy small{color:#fff;font:400 .78rem/1.35 Arial,sans-serif}
+@media(min-width:761px) and (max-width:950px){.listen-platforms .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.listen-platforms .platform-grid{grid-template-columns:1fr}}
+@media(max-width:630px){.episode-route{grid-template-columns:1fr;gap:10px;margin-top:24px}.episode-route .episode-archive-cta,.episode-route .episode-channel-cta{min-height:67px}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#estrenos">Estrenos</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
 <main>
-<section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn primary" id="latest-episode-link" data-episode="25" href="https://www.youtube.com/watch?v=itevfIPBbPg" target="_blank" rel="noopener">▶ &nbsp; VER EL ÚLTIMO EPISODIO</a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>
-<a class="hero-platform youtube" href="https://youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="2" width="38" height="24" rx="7" fill="#ff1717"/><path d="M17 8v12l10-6z" fill="#fff"/></svg><b>YouTube</b></a>
+<section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn youtube-watch" id="latest-episode-link" data-episode="25" href="https://www.youtube.com/watch?v=itevfIPBbPg" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>VER EL ÚLTIMO EPISODIO</span></a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>
+<a class="btn youtube-watch hero-youtube" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>YouTube</span></a>
 <a class="hero-platform spotify" href="https://open.spotify.com/show/02TdzwtFtJjkoHyyHcUUnB" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#1ed760"/><path d="M8 13c7-2 15-1 21 3M9 18c6-2 13-1 18 2M10 23c5-1 10 0 14 2" fill="none" stroke="#101010" stroke-width="2.2" stroke-linecap="round"/></svg><b>Spotify</b></a>
 <a class="hero-platform apple" href="https://podcasts.apple.com/es/podcast/el-refugio-de-chusxo/id6843795256" target="_blank" rel="noopener" aria-label="Apple Podcasts"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#a34be0"/><path d="M18 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-2.5 9.5c-2.5 0-4 2-4 4.5 0 2.2 1.2 5 2.7 5 .8 0 1.2-.5 2-.5s1.2.5 2 .5c1.5 0 2.7-2.8 2.7-5 0-2.5-1.5-4.5-4-4.5-.5 0-.9.2-1.4.2s-.9-.2-1.4-.2Zm5-1.5c2.5.7 4 2.7 4 5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Apple<br>Podcasts</b></a>
 <a class="hero-platform ivoox" href="https://go.ivoox.com/sq/3261638" target="_blank" rel="noopener" aria-label="iVoox"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#f47a16"/><path d="M16 8h4v12h-4zM16 23h4v4h-4z" fill="#fff"/></svg><b>iVoox</b></a></div></div></div></section>
 <section id="sobre"><div class="wrap"><div class="about-grid"><div class="about-copy"><div class="section-label">Bienvenido a casa</div><h2>Un refugio de historias, emociones y personas.</h2><p class="copy">El Refugio de Chusxo es un podcast de entrevistas creado en Gran Canaria para conocer lo que hay detrás de cada persona. En cada episodio damos espacio a historias sin filtros, proyectos, sueños, miedos, aprendizajes y experiencias de vida. Conversamos con artistas, creadores, profesionales y personas con mucho que contar. Sin juicios y sin personajes: aquí la conversación es la protagonista.</p></div><img class="about-photo" src="media/Mesa%20de%20cine%20vintage%20con%20claqueta%20y%20recuerdos.png" alt="Claqueta de El Refugio de Chusxo rodeada de fotografías y recuerdos de las grabaciones" loading="lazy"></div><div class="quote about-quote">«A veces, la historia más interesante no es la que contamos al mundo, sino la que guardamos detrás de la máscara.»<small>El Refugio de Chusxo</small></div></div></section>
 
-<section class="dark" id="episodios"><div class="wrap"><div class="section-label">Dale al play</div><h2>Historias que merecen ser escuchadas.</h2><p class="copy">Una selección de nuestras últimas conversaciones.</p><div id="episode-feature" class="episode-feature"><div class="empty">Cargando episodio destacado…</div></div><div class="section-label">Últimos episodios</div><div id="episodes" class="grid episodes-compact"><div class="empty">Cargando últimos episodios…</div></div><div class="actions"><a class="btn" href="/episodios.html">VER TODOS LOS EPISODIOS ↗</a></div>
+<section class="dark" id="episodios"><div class="wrap"><div class="section-label">Dale al play</div><h2>Historias que merecen ser escuchadas.</h2><p class="copy">Una selección de nuestras últimas conversaciones.</p><div id="episode-feature" class="episode-feature"><div class="empty">Cargando episodio destacado…</div></div><div class="section-label">Últimos episodios</div><div id="episodes" class="grid episodes-compact"><div class="empty">Cargando últimos episodios…</div></div>
+<div class="episode-route" aria-label="Más capítulos de El Refugio">
+  <a class="btn episode-archive-cta" href="/episodios.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5m8 0h5M3 15h5m8 0h5"/></svg>
+    <span>Ver todos los capítulos</span><span class="route-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="btn youtube-watch episode-channel-cta" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener">
+    <svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span class="episode-channel-copy"><strong>Canal oficial de YouTube</strong><small>Suscríbete y activa la campanilla</small></span><span class="youtube-out" aria-hidden="true">↗</span>
+  </a>
+</div>
 <div class="listen-platforms" aria-label="Escucha El Refugio de Chusxo en nuestras plataformas">
   <div class="listen-heading"><div class="section-label">Encuentra tu plataforma</div><h3>Escúchanos donde quieras.</h3><p>Elige dónde acompañarnos. Las mismas historias, estés donde estés.</p></div>
   <div class="platform-grid">
@@ -385,10 +416,7 @@ html:has(.gallery-dialog[open]){overflow:hidden}
       <span class="platform-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6Zm0 3a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/></svg></span>
       <span><strong>iVoox</strong><small>Escucha y comparte</small></span><b>↗</b>
     </a>
-    <a class="platform-link youtube" href="https://youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener" aria-label="Ver El Refugio de Chusxo en YouTube">
-      <span class="platform-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg></span>
-      <span><strong>YouTube</strong><small>Entrevistas en vídeo</small></span><b>↗</b>
-    </a>
+    <a class="btn youtube-watch platform-youtube" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener" aria-label="Ver El Refugio de Chusxo en YouTube"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>YouTube</span><span class="youtube-out" aria-hidden="true">↗</span></a>
   </div>
 </div></div></section>
 <section class="dark" id="conciencia"><div class="wrap"><div class="section-label">Una nueva línea de conversaciones</div><h2>Conciencia y realidad.</h2><p class="copy">PRÓXIMAMENTE · En El Refugio abriremos un espacio para hablar de temas que nos atraviesan y que merecen ser escuchados con respeto, sensibilidad y sin prejuicios.</p><div class="about-grid"><div><h3>Salud mental</h3><p class="copy">Conversaciones con profesionales y testimonios en primera persona sobre ansiedad, depresión, autoestima, acoso, duelo y otros desafíos emocionales. Queremos informar, escuchar y ayudar a romper silencios.</p></div><div><h3>Violencia de género</h3><p class="copy">Encuentros con especialistas y personas que quieran compartir su historia, para visibilizar la violencia, reconocer señales de alerta, hablar de prevención y acercar recursos de apoyo.</p></div></div><p class="copy">Historias reales, voces profesionales y experiencias contadas desde el respeto. Muy pronto, en El Refugio de Chusxo.</p><div class="meta">PRÓXIMAMENTE EN EL REFUGIO</div><div class="section-label">Capítulos de Conciencia y realidad</div><div id="consciousness-episodes" class="grid"><div class="empty">Próximamente publicaremos aquí estos capítulos.</div></div></div></section>
