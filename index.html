@@ -876,7 +876,8 @@ renderUpcomingGuests();
    const desc=card.querySelector('.estrenos-desc');
    const description=e?String(e.descripcion||e.body||'').trim():'Aquí verás quién nos visita y de qué hablaremos.';
    desc.textContent=description;desc.hidden=!description;
-   const src=partnerUrl(e?.cartel,true), poster=card.querySelector('.estrenos-poster');
+   const posterUrl=e?.cartel==='/media/estrenos/hoy-responde-chusxo.webp'?'/media/estrenos/hoy-responde-chusxo-luz.webp':e?.cartel;
+   const src=partnerUrl(posterUrl,true), poster=card.querySelector('.estrenos-poster');
    if(src){
     const link=document.createElement('a');link.className='estrenos-poster-link';link.href=src;link.target='_blank';link.rel='noopener';
     link.setAttribute('aria-label','Ampliar el cartel de '+title);
