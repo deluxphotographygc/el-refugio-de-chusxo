@@ -317,21 +317,23 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .guest-bio{text-align:left;border-top:1px solid #b58a6355;padding:14px 5px 0;margin-top:12px;color:#eee0d5;font:.94rem/1.65 Arial,sans-serif}
 .guest-bio p{margin:0 0 12px}.guest-bio p:last-child{margin-bottom:0}
 @media(max-width:350px){.guest-marquee{padding:9px}.guest-marquee::before{inset:5px}.guest-poster-copy{gap:4px}}
+@font-face{font-family:"Refugio Anton";src:url("/media/fonts/Anton-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Refugio Limelight";src:url("/media/fonts/Limelight-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 #estrenos{background:radial-gradient(ellipse at 50% 27%,#672a222b,transparent 71%)}
 .premiere-wrap{max-width:970px}
 .premiere-sign{--rail:clamp(20px,4.2vw,41px);--bulb:clamp(6px,1.35vw,13px);padding-top:14px;filter:drop-shadow(0 10px 24px #000a)}
 .premiere-crown{position:relative;z-index:1;width:max-content;max-width:92%;margin:0 auto -2px;padding:8px clamp(15px,4vw,36px) 7px;border:2px solid #c18b48;border-radius:20px 20px 2px 2px;background:linear-gradient(180deg,#55221c,#210d0d 80%);box-shadow:0 0 0 3px #261310,0 0 0 4px #a44f35,0 0 18px #ffa72b38;text-align:center}
-.premiere-crown span{display:block;color:#ffdc91;text-shadow:0 2px #8e3c18,0 0 12px #bd672b94;font:900 clamp(.94rem,4vw,2.38rem)/1.12 Georgia,serif;letter-spacing:.055em;text-transform:uppercase;text-wrap:balance}
+.premiere-crown span{display:block;color:#ffdc91;text-shadow:0 2px #8e3c18,0 0 12px #bd672b94;font:400 clamp(.9rem,3.8vw,2.24rem)/1.15 "Refugio Limelight",Georgia,serif;letter-spacing:.045em;text-transform:uppercase;text-wrap:balance}
 .premiere-case{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:var(--rail) auto var(--rail);border:1px solid #d87c4d;border-radius:clamp(12px,2.6vw,22px);background:repeating-linear-gradient(180deg,#481613 0 4px,#a8492d 4px 6px,#d17d42 6px 7px,#240f13 7px 10px);box-shadow:0 0 0 3px #2c1311,0 0 0 5px #a34632,0 0 24px #cb583238,inset 0 0 10px #080305}
 .premiere-board{grid-area:2/2;position:relative;min-width:0;padding:clamp(10px,2.6vw,26px) clamp(10px,4vw,38px);border:2px solid #533326;border-radius:3px;background:repeating-linear-gradient(180deg,#fff8e9 0 9px,#f9f0e2 9px 10px);color:#1e1514;text-align:center;box-shadow:inset 0 0 24px #ba97763b,0 0 19px #ffcd6359}
-#estrenos h2{margin:0 0 7px;color:#221817;font:900 clamp(1.33rem,5.55vw,3.8rem)/1.04 "Arial Black",Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+#estrenos h2{margin:0 0 7px;color:#221817;font:400 clamp(1.6rem,6.6vw,4.2rem)/1.08 "Refugio Anton","Arial Narrow",Impact,sans-serif;letter-spacing:.065em;text-transform:uppercase;text-wrap:balance;font-synthesis:none}
 #estrenos h2::after{display:none}
 .premiere-list{list-style:none;padding:0;margin:0}
 .premiere-list li{position:relative;padding:9px 19px;border-top:1px solid #b1a395;display:grid;align-items:center;min-height:44px}
 .premiere-list li:last-child{border-bottom:1px solid #b1a395}
 .premiere-num{position:absolute;inset:auto auto auto 0;color:#7a6152;font:800 clamp(.6rem,1.08vw,.78rem)/1 monospace}
-.premiere-name{display:block;color:#241918;font:850 clamp(.97rem,2.55vw,1.44rem)/1.22 Arial,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:balance}
-.pending-premiere{color:#665044;font-size:clamp(.86rem,2.2vw,1.19rem);font-weight:700}
+.premiere-name{display:block;color:#241918;font:400 clamp(1.02rem,2.95vw,1.65rem)/1.2 "Refugio Anton","Arial Narrow",Impact,sans-serif;letter-spacing:.061em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;font-synthesis:none}
+.pending-premiere{color:#544336;font-size:clamp(.93rem,2.42vw,1.28rem)}
 .premiere-date{display:block;margin-top:3px;color:#644234;font:700 .72rem/1.3 Arial,sans-serif}
 .prem-bulbs{z-index:1;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none;min-width:0;min-height:0}
 .prem-bulbs-top{grid-area:1/1/2/4;padding-inline:5px}
