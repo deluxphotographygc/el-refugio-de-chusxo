@@ -521,7 +521,8 @@ async function renderPartners(folder,target){
  if(!items.length)return;
  const partnerCard=folder==='colaboradores'||folder==='patrocinadores';
  const cards=items.map(x=>{
-  const href=partnerUrl(x.web),logo=partnerUrl(x.logo,true),name=safe(x.title);
+  const href=partnerUrl(x.web),name=safe(x.title);
+  const logo=partnerUrl(folder==='colaboradores'&&x.logo==='/media/pixel-art-logo.png'?'/media/pixel-art-logo-perfil.jpg':x.logo,true);
   const isInstagram=partnerCard&&href&&['www.instagram.com','instagram.com'].includes(new URL(href).hostname);
   const image=logo?`<img${partnerCard?' class="partner-logo" width="150" height="150"':''} src="${safe(logo)}" alt="" loading="lazy">`:'';
   const link=href?`<a class="${isInstagram?'partner-instagram instagram-reader-link':'btn'}" href="${safe(href)}" target="_blank" rel="noopener">${isInstagram?partnerInstagramIcon+`<span>Conoce ${name}</span>`:`Conoce ${name} ↗`}</a>`:'';
