@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /episodios-publicados.json
+---
+{%- assign comma = '' -%}
+[
+{%- for p in site.pages -%}
+  {%- assign directory = p.path | split: '/' | slice: 0, 2 | join: '/' -%}
+  {%- if directory == 'content/episodios' and p.title and p.publicado != false and p.disponible != false -%}
+    {%- assign src_file = p.path | split: '/' | last -%}
+    {%- if src_file != 'README.md' -%}
+      {{- comma -}}
+      {"_filename":{{ src_file | jsonify }},"title":{{ p.title | jsonify }},"numero":{{ p.numero | jsonify }},"fecha":{{ p.fecha | jsonify }},"imagen":{{ p.imagen | jsonify }},"enlace":{{ p.enlace | jsonify }},"spotify":{{ p.spotify | jsonify }},"descripcion":{{ p.descripcion | jsonify }},"body":{{ p.content | strip_html | strip | jsonify }}}
+      {%- assign comma = ',' -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]
