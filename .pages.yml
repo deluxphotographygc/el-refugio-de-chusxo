@@ -257,14 +257,22 @@ content:
         label: Título del capítulo
         type: string
       - name: orden
-        label: Posición en la marquesina (1, 2 o 3)
+        label: Posición en el tablón (1 o 2)
         type: number
       - name: fecha
         label: Fecha de estreno en YouTube
         type: date
         required: false
+      - name: cartel
+        label: Cartel del capítulo
+        type: image
+        required: false
+      - name: descripcion
+        label: Descripción breve
+        type: text
+        required: false
       - name: publicado
-        label: Mostrar en la marquesina
+        label: Mostrar en el tablón
         type: boolean
 
   - name: making-of

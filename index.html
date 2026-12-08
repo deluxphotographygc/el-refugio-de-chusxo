@@ -317,39 +317,32 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .guest-bio{text-align:left;border-top:1px solid #b58a6355;padding:14px 5px 0;margin-top:12px;color:#eee0d5;font:.94rem/1.65 Arial,sans-serif}
 .guest-bio p{margin:0 0 12px}.guest-bio p:last-child{margin-bottom:0}
 @media(max-width:350px){.guest-marquee{padding:9px}.guest-marquee::before{inset:5px}.guest-poster-copy{gap:4px}}
-@font-face{font-family:"Refugio Anton";src:url("/media/fonts/Anton-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Refugio Limelight";src:url("/media/fonts/Limelight-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-#estrenos{background:radial-gradient(ellipse at 50% 27%,#672a222b,transparent 71%)}
-.premiere-wrap{max-width:970px}
-.premiere-sign{--rail:clamp(20px,4.2vw,41px);--bulb:clamp(6px,1.35vw,13px);padding-top:14px;filter:drop-shadow(0 10px 24px #000a)}
-.premiere-crown{position:relative;z-index:1;width:max-content;max-width:92%;margin:0 auto -2px;padding:8px clamp(15px,4vw,36px) 7px;border:2px solid #c18b48;border-radius:20px 20px 2px 2px;background:linear-gradient(180deg,#55221c,#210d0d 80%);box-shadow:0 0 0 3px #261310,0 0 0 4px #a44f35,0 0 18px #ffa72b38;text-align:center}
-.premiere-crown span{display:block;color:#ffdc91;text-shadow:0 2px #8e3c18,0 0 12px #bd672b94;font:400 clamp(.9rem,3.8vw,2.24rem)/1.15 "Refugio Limelight",Georgia,serif;letter-spacing:.045em;text-transform:uppercase;text-wrap:balance}
-.premiere-case{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:var(--rail) auto var(--rail);border:1px solid #d87c4d;border-radius:clamp(12px,2.6vw,22px);background:repeating-linear-gradient(180deg,#481613 0 4px,#a8492d 4px 6px,#d17d42 6px 7px,#240f13 7px 10px);box-shadow:0 0 0 3px #2c1311,0 0 0 5px #a34632,0 0 24px #cb583238,inset 0 0 10px #080305}
-.premiere-board{grid-area:2/2;position:relative;min-width:0;padding:clamp(10px,2.6vw,26px) clamp(10px,4vw,38px);border:2px solid #533326;border-radius:3px;background:repeating-linear-gradient(180deg,#fff8e9 0 9px,#f9f0e2 9px 10px);color:#1e1514;text-align:center;box-shadow:inset 0 0 24px #ba97763b,0 0 19px #ffcd6359}
-#estrenos h2{margin:0 0 7px;color:#221817;font:400 clamp(1.6rem,6.6vw,4.2rem)/1.08 "Refugio Anton","Arial Narrow",Impact,sans-serif;letter-spacing:.065em;text-transform:uppercase;text-wrap:balance;font-synthesis:none}
+#estrenos{--estrenos-wood:url("/media/Textura%20de%20madera%20oscura%20envejecida.png");background:radial-gradient(ellipse at 50% 12%,#6e3f242d,transparent 71%)}
+.estrenos-wrap{max-width:970px}
+.estrenos-board{position:relative;max-width:880px;margin:0 auto 13px;padding:clamp(19px,4.6vw,40px) 25px;border:1px solid #b08053;border-radius:4px;background:linear-gradient(180deg,#7c4c2560,#26150dc4),var(--estrenos-wood) center 46%/cover;color:#ffedc9;text-align:center;box-shadow:0 12px 24px #000b,inset 0 2px 0 #f6c79748,inset 0 -7px 0 #1a100a88}
+.estrenos-board::before,.estrenos-board::after{content:"";position:absolute;top:50%;width:7px;aspect-ratio:1;border:1px solid #402719;border-radius:50%;background:radial-gradient(circle at 37% 27%,#d1a26d,#684b39 54%,#2c1f17);box-shadow:0 1px 3px #000;transform:translateY(-50%)}
+.estrenos-board::before{left:clamp(9px,2.1vw,22px)}.estrenos-board::after{right:clamp(9px,2.1vw,22px)}
+.estrenos-kicker{display:block;color:#ffdea3;font:700 clamp(.67rem,2.3vw,.83rem)/1.3 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+#estrenos h2{color:#fff1d2;font:bold clamp(1.95rem,6.1vw,4.15rem)/1.05 Georgia,serif;text-shadow:0 3px 4px #150b07;margin:0;text-wrap:balance}
 #estrenos h2::after{display:none}
-.premiere-list{list-style:none;padding:0;margin:0}
-.premiere-list li{position:relative;padding:9px 19px;border-top:1px solid #b1a395;display:grid;align-items:center;min-height:44px}
-.premiere-list li:last-child{border-bottom:1px solid #b1a395}
-.premiere-num{position:absolute;inset:auto auto auto 0;color:#7a6152;font:800 clamp(.6rem,1.08vw,.78rem)/1 monospace}
-.premiere-name{display:block;color:#241918;font:400 clamp(1.02rem,2.95vw,1.65rem)/1.2 "Refugio Anton","Arial Narrow",Impact,sans-serif;letter-spacing:.061em;text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance;font-synthesis:none}
-.pending-premiere{color:#544336;font-size:clamp(.93rem,2.42vw,1.28rem)}
-.premiere-date{display:block;margin-top:3px;color:#644234;font:700 .72rem/1.3 Arial,sans-serif}
-.prem-bulbs{z-index:1;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none;min-width:0;min-height:0}
-.prem-bulbs-top{grid-area:1/1/2/4;padding-inline:5px}
-.prem-bulbs-bottom{grid-area:3/1/4/4;padding-inline:5px}
-.prem-bulbs-left{grid-area:2/1;flex-direction:column}
-.prem-bulbs-right{grid-area:2/3;flex-direction:column}
-.prem-bulbs i{flex:none;width:var(--bulb);aspect-ratio:1;border-radius:50%;border:1px solid #bd7a2d;background:radial-gradient(circle at 38% 30%,#fffbd1 2%,#ffe39a 39%,#ffb541 72%,#bb6415);box-shadow:0 0 0 1px #452320,0 0 8px #fbb132;animation:refugio-bulb 3.2s ease-in-out infinite alternate}
-.prem-bulbs i:nth-child(even){animation-direction:alternate-reverse}
-@keyframes refugio-bulb{0%,32%{filter:brightness(.62);opacity:.69;box-shadow:0 0 0 1px #452320,0 0 2px #fa9629}68%,100%{filter:brightness(1.34);opacity:1;box-shadow:0 0 0 1px #835019,0 0 9px #ffd36a,0 0 15px #f59a31aa}}
-.premiere-sign.lights-still .prem-bulbs i{animation:none}
-.premiere-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 21px;margin:17px auto 0;font:700 .82rem/1.4 Arial,sans-serif;text-align:center}
-.premiere-footer a{color:#f7d7a1;text-decoration:underline;text-underline-offset:.2em}
-.premiere-motion{min-height:44px;border:1px solid #7d5c3a;border-radius:4px;padding:0 12px;background:#281a16;color:#ffdeb0;font:inherit;cursor:pointer}
-.premiere-motion:focus-visible,.premiere-footer a:focus-visible{outline:2px solid #ffd783;outline-offset:3px}
-.premiere-motion[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.prem-bulbs i{animation:none}.premiere-motion{display:none}}
+.estrenos-invitation{color:#eee0cb;margin:13px auto 23px;text-align:center;max-width:57ch;font:1rem/1.6 Arial,sans-serif}
+.estrenos-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.estrenos-slot{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:12px}
+.estrenos-arrow{margin:0;min-height:53px;display:grid;place-items:center;padding:9px 40px;color:#fff0d4;background:linear-gradient(180deg,#a7673199,#2a170de0),var(--estrenos-wood) center 57%/cover;text-transform:uppercase;text-align:center;text-shadow:0 2px 3px #1a0d05;letter-spacing:.11em;font:800 clamp(.77rem,2.15vw,.91rem)/1.2 Arial,sans-serif}
+.estrenos-left .estrenos-arrow{clip-path:polygon(31px 0,100% 0,100% 100%,31px 100%,0 50%)}
+.estrenos-right .estrenos-arrow{clip-path:polygon(0 0,calc(100% - 31px) 0,100% 50%,calc(100% - 31px) 100%,0 100%)}
+.estrenos-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(12px,2.15vw,19px);border:1px solid #745235;border-radius:8px;background:linear-gradient(155deg,#2c1c13,#1a110e 78%);box-shadow:0 12px 20px #0005}
+.estrenos-card-main{width:100%;display:grid;grid-template-columns:minmax(0,142px) minmax(0,1fr);align-items:center;gap:clamp(11px,2.2vw,18px)}
+.estrenos-poster{margin:0;aspect-ratio:2/3;width:100%;max-width:142px;overflow:hidden;display:grid;place-items:center;color:#e3c59a;background:radial-gradient(ellipse at 50% 18%,#63412b,#21140f 86%);border:1px solid #8e6945;border-radius:4px;box-shadow:0 7px 11px #0007}
+.estrenos-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.estrenos-poster-placeholder{text-align:center;padding:9px;font:700 clamp(.65rem,1.8vw,.8rem)/1.35 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.estrenos-copy{min-width:0}
+.estrenos-copy h3{margin:0 0 8px;color:#fff0d5;font:600 clamp(1.08rem,2.8vw,1.52rem)/1.18 Georgia,serif;overflow-wrap:anywhere;text-wrap:pretty}
+.estrenos-desc{margin:0;color:#e8d8c6;font:.89rem/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.estrenos-date{display:block;margin:10px 0 0;color:#ffdca5;font:700 .77rem/1.3 Arial,sans-serif}
+.estrenos-card .youtube-watch{align-self:center;margin-top:auto;text-align:center}
+@media(max-width:720px){.estrenos-paths{gap:15px}.estrenos-card-main{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.estrenos-copy{align-self:start}}
+@media(max-width:475px){.estrenos-paths{grid-template-columns:1fr;gap:23px}.estrenos-card-main{grid-template-columns:minmax(0,103px) minmax(0,1fr);justify-items:stretch;text-align:left}.estrenos-arrow{min-height:45px}.estrenos-invitation{font-size:.92rem}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -399,23 +392,20 @@ html:has(.gallery-dialog[open]){overflow:hidden}
  <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details>
  </article></div></div></section>
 <section id="estrenos" aria-labelledby="prem-title">
-<div class="wrap premiere-wrap">
-  <div class="premiere-sign" id="premiere-sign">
-    <div class="premiere-crown"><span>El Refugio de Chusxo</span></div>
-    <div class="premiere-case">
-      <div class="prem-bulbs prem-bulbs-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="prem-bulbs prem-bulbs-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="premiere-board">
-        <h2 id="prem-title">Próximos estrenos</h2>
-        <ol class="premiere-list" id="premiere-list" aria-label="Los próximos tres capítulos">
-          <li><span class="premiere-num" aria-hidden="true">01</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
-          <li><span class="premiere-num" aria-hidden="true">02</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
-          <li><span class="premiere-num" aria-hidden="true">03</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
-        </ol>
-      </div>
-      <div class="prem-bulbs prem-bulbs-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="prem-bulbs prem-bulbs-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-  </div>
-  <div class="premiere-footer"><a href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener">En nuestro canal de YouTube ↗</a><button type="button" class="premiere-motion" id="premiere-motion" aria-controls="premiere-sign" hidden>Pausar luces</button></div>
+<div class="wrap estrenos-wrap">
+  <div class="estrenos-board"><span class="estrenos-kicker">El Refugio de Chusxo</span><h2 id="prem-title">Próximos estrenos</h2></div>
+  <p class="estrenos-invitation">Suscríbete al canal y activa la campanilla para no perderte los próximos capítulos.</p>
+  <div class="estrenos-paths"><article class="estrenos-slot estrenos-left" data-premiere="1"><p class="estrenos-arrow">Primer estreno</p>
+  <div class="estrenos-card"><div class="estrenos-card-main">
+    <figure class="estrenos-poster"><span class="estrenos-poster-placeholder">Cartel<br>por anunciar</span></figure>
+    <div class="estrenos-copy"><h3>Capítulo por anunciar</h3><p class="estrenos-desc">Aquí verás quién nos visita y de qué hablaremos.</p></div>
+  </div><a class="btn youtube-watch" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ir al canal de YouTube</span></a></div>
+</article><article class="estrenos-slot estrenos-right" data-premiere="2"><p class="estrenos-arrow">Segundo estreno</p>
+  <div class="estrenos-card"><div class="estrenos-card-main">
+    <figure class="estrenos-poster"><span class="estrenos-poster-placeholder">Cartel<br>por anunciar</span></figure>
+    <div class="estrenos-copy"><h3>Capítulo por anunciar</h3><p class="estrenos-desc">Aquí verás quién nos visita y de qué hablaremos.</p></div>
+  </div><a class="btn youtube-watch" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ir al canal de YouTube</span></a></div>
+</article></div>
 </div>
 </section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
@@ -620,7 +610,7 @@ async function collection(folder,strict=false){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
   const isPremiereFolder=folder==='proximos-estrenos';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=marquesina':''}`;
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=tablon':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
@@ -769,34 +759,33 @@ async function renderUpcomingGuests(){
 }
 renderUpcomingGuests();
 {
- const sign=document.getElementById('premiere-sign');
- const motion=document.getElementById('premiere-motion');
- motion.hidden=false;
- motion.addEventListener('click',()=>{
-  const stopped=sign.classList.toggle('lights-still');
-  motion.textContent=stopped?'Animar luces':'Pausar luces';
- });
- const rows=[...document.querySelectorAll('#premiere-list li')];
+ const slots=[...document.querySelectorAll('#estrenos [data-premiere]')];
  collection('proximos-estrenos').then(entries=>{
   const selected=new Map();
   entries.forEach(e=>{
    const n=Number(e.orden);
-   if(Number.isInteger(n)&&n>=1&&n<=3&&String(e.title||'').trim()&&!selected.has(n))selected.set(n,e);
+   if(Number.isInteger(n)&&n>=1&&n<=2&&String(e.title||'').trim()&&!selected.has(n))selected.set(n,e);
   });
-  rows.forEach((row,i)=>{
+  slots.forEach((card,i)=>{
    const e=selected.get(i+1);if(!e)return;
-   const name=row.querySelector('.premiere-name');
-   name.textContent=String(e.title).trim();
-   name.classList.remove('pending-premiere');
+   const title=String(e.title).trim();
+   card.querySelector('h3').textContent=title;
+   const desc=card.querySelector('.estrenos-desc');
+   const description=String(e.descripcion||e.body||'').trim();
+   desc.textContent=description;desc.hidden=!description;
+   const src=partnerUrl(e.cartel,true);
+   if(src){
+    const img=document.createElement('img');img.src=src;img.alt='Cartel de '+title;img.loading='lazy';img.decoding='async';
+    card.querySelector('.estrenos-poster').replaceChildren(img);
+   }
    const d=String(e.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
    if(d){
-    const time=document.createElement('time');time.className='premiere-date';time.dateTime=d[0];
-    time.textContent=d[3]+'/'+d[2]+'/'+d[1];row.querySelector('.premiere-row').append(time);
+    const time=document.createElement('time');time.className='estrenos-date';time.dateTime=d[0];
+    time.textContent=d[3]+'/'+d[2]+'/'+d[1];card.querySelector('.estrenos-copy').append(time);
    }
   });
  });
 }
-
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
 render('making-of','making-grid',{image:'',link:'video'});
 {
