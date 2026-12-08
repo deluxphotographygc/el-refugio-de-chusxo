@@ -286,6 +286,7 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 @media(max-width:550px){.polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.polaroid-grid li{--photo-tilt:0deg!important}}
 @media(prefers-reduced-motion:reduce){.gallery-photo{transition:none}}
 #invitados .guest-heading{text-align:center;margin-bottom:28px}
+#invitados .guest-heading h2::after{margin-inline:auto}
 #invitados .upcoming-grid{display:grid;grid-template-columns:minmax(0,875px);justify-content:center;align-items:start;gap:22px}
 #invitados .upcoming-grid:has(>.upcoming-guest:nth-child(2)){grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),435px))}
 .upcoming-guest{--poster-accent:#f5bf7c;position:relative;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);isolation:isolate;overflow:hidden;border:1px solid #8e6147;border-radius:12px;background:radial-gradient(ellipse at 98% 0%,#6d292c 0%,#351a21 37%,#181217 75%);box-shadow:0 20px 50px #0008;text-align:left}
@@ -687,8 +688,14 @@ async function renderUpcomingGuests(){
   fresh.sort((a,b)=>String(a.fecha||'9999').localeCompare(String(b.fecha||'9999')));
   const items=fresh.filter(x=>String(x.title||'').trim());
   const grid=document.getElementById('guests');
-  const html=items.map(guestCard).join('');
-  if(html.trim()!==grid.innerHTML.trim())grid.innerHTML=html||'<div class="empty">Pronto te presentaremos a quienes pasarán por El Refugio.</div>';
+  // Keep the new poster copy if the contents API briefly serves its previous revision.
+  const cards=items.map(x=>guestCard(x.alias==='Adragar13'&&x.entradilla==='Conoceremos cómo nació Adragar13 y a la persona que está detrás de la pantalla.'?{...x,entradilla:'Una historia entre el miedo y los sueños.'}:x));
+  const rendered=document.createElement('template');
+  rendered.innerHTML=cards.join('')||'<div class="empty">Pronto te presentaremos a quienes pasarán por El Refugio.</div>';
+  if(rendered.innerHTML.trim()===grid.innerHTML.trim())return;
+  const opened=new Set([...grid.querySelectorAll('details[open]')].map(d=>d.closest('article').querySelector('h3').textContent));
+  rendered.content.querySelectorAll('details').forEach(d=>{if(opened.has(d.closest('article').querySelector('h3').textContent))d.open=true;});
+  grid.replaceChildren(rendered.content);
  }catch(e){/* Keep the published fallback if the content API is unavailable. */}
 }
 renderUpcomingGuests();
