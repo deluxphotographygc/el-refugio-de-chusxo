@@ -1,0 +1,9 @@
+---
+title: "Capítulo 14: Aythami · Herrador de vocación"
+numero: 14
+fecha: 2026-09-26
+descripcion: >-
+  Aythami cuenta cómo empezó a poner herraduras y qué le hizo convertir ese trabajo en un oficio de por vida. Conversamos sobre la formación que exige cuidar los cascos de un caballo, el trabajo lejos de casa y las experiencias familiares que le han enseñado a seguir adelante.
+imagen: /media/episodios/capitulo-14-aythami.webp
+enlace: https://www.youtube.com/watch?v=h7tMVK5-bTE
+---
