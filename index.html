@@ -263,17 +263,41 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 @media(min-width:1050px){#collaborators{grid-template-columns:repeat(4,minmax(0,1fr))}}
 :is(#collaborators,#sponsors) .card p{margin-bottom:18px}
 :is(#collaborators,#sponsors) :is(.partner-instagram,.btn){margin-top:auto}
-#galeria .gallery-heading{text-align:center;margin-bottom:28px}
+#galeria .gallery-heading{text-align:center;margin-bottom:10px}
+#galeria .gallery-heading h2{margin-inline:auto}
+#galeria .gallery-heading h2::after{margin-inline:auto}
 #galeria .gallery-heading .copy{max-width:57ch;margin-inline:auto;text-wrap:pretty}
 .gallery-hint{text-align:center;color:var(--muted);font:.82rem/1.5 Arial,sans-serif;margin:0 0 24px}
-#galeria .gallery-heading{margin-bottom:10px}
-.polaroid-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;list-style:none;padding:0;margin:0}
-.polaroid-grid li{min-width:0}
-.gallery-photo{display:block;color:inherit;transition:transform .18s ease;transform:rotate(var(--photo-tilt,0deg))}
-.polaroid-grid li:nth-child(4n+1){--photo-tilt:-1.4deg}
-.polaroid-grid li:nth-child(4n+3){--photo-tilt:1.4deg}
-.gallery-photo img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 8px 18px #0007}
-.gallery-photo:hover,.gallery-photo:focus-visible{transform:rotate(0) translateY(-4px)}
+.gallery-hint .gallery-pointer{display:none}
+@media(hover:hover) and (pointer:fine){.gallery-hint .gallery-pointer{display:inline}.gallery-hint .gallery-touch{display:none}}
+.polaroid-table{
+ position:relative;isolation:isolate;border:1px solid #6f4a32;border-radius:12px;
+ background-color:#322017;background-image:radial-gradient(ellipse at 38% 30%,#ffd1a529,transparent 71%),linear-gradient(120deg,#1b0e0610,#160c0640),url("/media/refugio-madera-v1.webp");
+ background-size:cover;background-position:center;
+ box-shadow:inset 0 2px 3px #ffd19f30,inset 0 -7px 10px #0e07059c,0 5px 0 #21140e,0 16px 46px #0008;
+}
+.polaroid-table::after{content:"";position:absolute;inset:5px;border:1px solid #db9f5d2f;border-radius:8px;pointer-events:none}
+.polaroid-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:46px 0;list-style:none;padding:clamp(39px,6.1vw,76px) clamp(17px,4.2vw,52px);margin:0}
+.polaroid-grid li{min-width:0;position:relative;z-index:var(--photo-layer,1)}
+.polaroid-grid li:nth-child(5n+1){--photo-turn:-12deg;--photo-y:10px;--photo-layer:2}
+.polaroid-grid li:nth-child(5n+2){--photo-turn:9deg;--photo-y:-17px;--photo-layer:3}
+.polaroid-grid li:nth-child(5n+3){--photo-turn:-8deg;--photo-y:15px;--photo-layer:4}
+.polaroid-grid li:nth-child(5n+4){--photo-turn:13deg;--photo-y:-14px;--photo-layer:3}
+.polaroid-grid li:nth-child(5n+5){--photo-turn:-10deg;--photo-y:10px;--photo-layer:2}
+.polaroid-grid li:focus-within{z-index:10}
+.gallery-photo{display:block;width:106%;margin-inline:-3%;transform:translateY(var(--photo-y,0px)) rotate(var(--photo-turn,0deg));color:inherit;cursor:zoom-in}
+.gallery-photo img{
+ display:block;width:100%;height:auto;border-radius:2px;box-shadow:2px 6px 6px #0006,8px 14px 20px #0006;
+ filter:grayscale(.84) sepia(.17) contrast(.86) brightness(.91);
+ transition:filter .25s ease,transform .25s ease,box-shadow .25s ease;
+ pointer-events:none;
+}
+.gallery-photo:focus-visible img{filter:none;transform:translateY(-3px) rotate(calc(-1 * var(--photo-turn,0deg))) scale(1.085);box-shadow:6px 17px 26px #000a}
+@media(hover:hover) and (pointer:fine){
+ .polaroid-grid li:hover{z-index:10}
+ .gallery-photo:hover img{filter:none;transform:translateY(-3px) rotate(calc(-1 * var(--photo-turn,0deg))) scale(1.085);box-shadow:6px 17px 26px #000a}
+}
+.gallery-photo:active img{filter:none}
 .gallery-photo:focus-visible,.gallery-close:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .gallery-dialog{box-sizing:border-box;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:0;border:1px solid #6f5b3e;background:#171410;color:#fff4df;border-radius:10px;overflow:auto}
 .gallery-dialog::backdrop{background:#0b0806eb}
@@ -284,9 +308,17 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .gallery-view-body img{display:block;width:auto;height:auto;max-width:min(86vw,900px);max-height:calc(100dvh - 135px);object-fit:contain;margin:auto}
 .gallery-view-body figcaption{font:.9rem/1.4 Arial,sans-serif;margin:8px 0 2px}
 html:has(.gallery-dialog[open]){overflow:hidden}
-@media(max-width:900px){.polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}}
-@media(max-width:550px){.polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.polaroid-grid li{--photo-tilt:0deg!important}}
-@media(prefers-reduced-motion:reduce){.gallery-photo{transition:none}}
+@media(max-width:900px){.polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:43px 0;padding-inline:clamp(30px,6vw,48px)}}
+@media(max-width:550px){
+ .polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:31px 0;padding:40px 23px 42px}
+ .polaroid-grid li:nth-child(2n+1){--photo-turn:-9deg;--photo-y:7px}
+ .polaroid-grid li:nth-child(2n){--photo-turn:9deg;--photo-y:-7px}
+ .polaroid-grid li:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center;--photo-turn:-7deg;--photo-y:1px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-photo img{transition:none}
+ .gallery-photo:is(:hover,:focus-visible) img{transform:none}
+}
 #invitados .guest-heading{text-align:center;margin-bottom:32px}
 #invitados .guest-heading h2::after{margin-inline:auto}
 #invitados .upcoming-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),350px));justify-content:center;align-items:start;gap:40px 32px}
@@ -536,14 +568,14 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <a class="instagram-reader-link" id="instagram-reader-link" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Ver en Instagram</span></a>
 </dialog>
 </div></section>
-<section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><p class="gallery-hint">Abre cualquier foto para verla de cerca.</p>
-<ul id="photos" class="polaroid-grid">
+<section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><p class="gallery-hint"><span class="gallery-pointer">Pasa el ratón por una foto para devolverle el color. Haz clic para ampliarla.</span><span class="gallery-touch">Toca una foto para verla en color y de cerca.</span></p>
+<div class="polaroid-table"><ul id="photos" class="polaroid-grid" role="list">
   <li><a class="gallery-photo" href="/media/polaroids/la-beuchi-2026-10-31.webp" data-guest="La Beuchi" data-date="31/10/2026" aria-label="Ampliar Polaroid de La Beuchi, 31/10/2026"><img src="/media/polaroids/la-beuchi-2026-10-31.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de La Beuchi en El Refugio, 31/10/2026"></a></li>
   <li><a class="gallery-photo" href="/media/polaroids/angel-y-david-2026-10-24.webp" data-guest="Ángel y David" data-date="24/10/2026" aria-label="Ampliar Polaroid de Ángel y David, 24/10/2026"><img src="/media/polaroids/angel-y-david-2026-10-24.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Ángel y David en El Refugio, 24/10/2026"></a></li>
   <li><a class="gallery-photo" href="/media/polaroids/isabel-2026-10-24.webp" data-guest="Isabel" data-date="24/10/2026" aria-label="Ampliar Polaroid de Isabel, 24/10/2026"><img src="/media/polaroids/isabel-2026-10-24.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Isabel en El Refugio, 24/10/2026"></a></li>
   <li><a class="gallery-photo" href="/media/polaroids/alejandra-2026-06-06.webp" data-guest="Alejandra" data-date="6/6/2026" aria-label="Ampliar Polaroid de Alejandra, 6/6/2026"><img src="/media/polaroids/alejandra-2026-06-06.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Alejandra en El Refugio, 6/6/2026"></a></li>
   <li><a class="gallery-photo" href="/media/polaroids/deborah-y-cathaysa-2026-04-25.webp" data-guest="Deborah y Cathaysa" data-date="25/04/2026" aria-label="Ampliar Polaroid de Deborah y Cathaysa, 25/04/2026"><img src="/media/polaroids/deborah-y-cathaysa-2026-04-25.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Deborah y Cathaysa en El Refugio, 25/04/2026"></a></li>
-</ul>
+</ul></div>
 <dialog class="gallery-dialog" id="gallery-viewer" aria-label="Polaroid ampliada">
   <div class="gallery-view-body">
     <form method="dialog"><button class="gallery-close" type="submit" autofocus>Cerrar <span aria-hidden="true">×</span></button></form>
