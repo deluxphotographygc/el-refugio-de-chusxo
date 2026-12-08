@@ -10,6 +10,7 @@ test('owner authorization, single-use state, public read, refresh and account pi
   let handle='elrefugiodechusxo', exchanges=0, refreshes=0;
   globalThis.fetch=async (url,opts) => {
     assert.ok(url.startsWith('https://open.tiktokapis.com/'));
+    assert.equal(opts.redirect,'manual');
     if(opts.body==='grant_type=authorization_code') return Response.json({error:'invalid_request'});
     if(url.endsWith('/oauth/token/')&&typeof opts.body==='string') opts.body=new URLSearchParams(opts.body);
     if(url.endsWith('/oauth/token/')){
@@ -39,10 +40,7 @@ test('owner authorization, single-use state, public read, refresh and account pi
     return [state,r.headers.get('Set-Cookie').split(';')[0]];
   }
   try{
-    const diagnostic=await (await call('/sandbox/health')).json();
-    assert.equal(diagnostic.plain.kind,'expected_api_response');
-    assert.equal(diagnostic.timed.kind,'expected_api_response');
-    assert.equal(diagnostic.edge.kind,'expected_api_response');
+    assert.deepEqual(await (await call('/sandbox/health')).json(),{revision:6,tokenEndpoint:'token_invalid_request',storage:true});
     assert.equal((await call('/api/tiktok')).status,503);
     assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'https://evil.example'},body:new URLSearchParams({password:env.SETUP_PASSWORD})})).status,403);
     const [state,cookie]=await start(), cb='/auth/callback?state='+state+'&code=mock_code';
