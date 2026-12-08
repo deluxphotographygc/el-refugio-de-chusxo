@@ -14,6 +14,10 @@ const SETUP_ERRORS = {
   video_denied:'La API de TikTok no permitió consultar los vídeos. Revisa video.list en Prueba Refugio (TT-07).',
   empty_feed:'TikTok no devolvió vídeos públicos con miniaturas para mostrar (TT-08).',
   service_error:'No se pudo contactar con TikTok o guardar la conexión (TT-09).',
+  token_network:'El servidor no pudo completar la petición al servicio de autorización de TikTok (TT-10).',
+  token_invalid_request:'TikTok rechazó el formato de la solicitud de acceso (TT-11).',
+  token_unexpected:'TikTok devolvió una respuesta de autorización que no se pudo interpretar (TT-12).',
+  account_storage:'TikTok autorizó la lectura, pero el servidor no pudo guardar la conexión (TT-13).',
 };
 const SCOPES = 'user.info.basic,video.list';
 const API = 'https://open.tiktokapis.com';
@@ -54,6 +58,10 @@ export default {async fetch(req,env) {
   if(!configured(env)) return json({error:'not_configured'},503);
   if(url.origin!==env.ORIGIN) return json({error:'not_found'},404);
   try {
+    if(url.pathname==='/sandbox/health'&&req.method==='GET'&&env.ORIGIN.includes('-prueba.')){
+      const result=await service(env,'diagnose');
+      return json(await result.json(),result.status);
+    }
     if(url.pathname==='/api/tiktok'&&req.method==='GET'){
       const result=await service(env,'videos');
       return json(await result.json(),result.status,{...cors(req),'Cache-Control':result.ok?'public, max-age=120':'no-store'});
@@ -62,7 +70,7 @@ export default {async fetch(req,env) {
       const challenge=nonce();
       return html(msg('Conectar TikTok','Solo para la persona que administra El Refugio de Chusxo.')+
         '<form method="post" action="/admin/connect"><input type="hidden" name="challenge" value="'+challenge+'"><label>Clave de configuración <input type="password" name="password" required maxlength="256"></label><button>Continuar a TikTok</button></form>',
-        200,{'X-Refugio-Setup-Revision':'3','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
+        200,{'X-Refugio-Setup-Revision':'4','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
     }
     if(url.pathname==='/admin/connect'&&req.method==='POST'){
       const origin=req.headers.get('Origin');
@@ -106,20 +114,25 @@ function approvedScope(value) {
   return SCOPES.split(',').every(s=>set.has(s));
 }
 async function request(path,init) {
-  const response=await fetch(API+path,{...init,signal:AbortSignal.timeout(10000),redirect:'error'});
-  const data=await response.json();
-  if(!response.ok||data.error&&(typeof data.error==='string'||data.error.code!=='ok')){
+  const videoRequest=path.startsWith('/v2/video/');
+  let response,data;
+  try {response=await fetch(API+path,{...init,signal:AbortSignal.timeout(12000),redirect:'error'});}
+  catch {throw new Error(videoRequest?'video_denied':'token_network');}
+  try {data=await response.json();}
+  catch {throw new Error(videoRequest?'video_denied':'token_unexpected');}
+  if(!response.ok||data.error&&(typeof data.error==='string'?data.error!=='ok':data.error.code!=='ok')){
     const code=typeof data.error==='string'?data.error:data.error?.code;
     if(path.startsWith('/v2/video/')) throw new Error('video_denied');
     if(code==='invalid_client'||code==='unauthorized_client'||code==='client_key_invalid'||code==='client_secret_invalid') throw new Error('token_client');
     if(code==='invalid_grant') throw new Error('token_grant');
+    if(code==='invalid_request') throw new Error('token_invalid_request');
     if(code==='scope_not_authorized'||code==='invalid_scope') throw new Error('missing_permissions');
     throw new Error('service_error');
   }
   return data;
 }
 async function token(env,grant){
-  const payload=await request('/v2/oauth/token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Cache-Control':'no-cache'},body:new URLSearchParams({client_key:env.TIKTOK_CLIENT_KEY,client_secret:env.TIKTOK_CLIENT_SECRET,...grant})});
+  const payload=await request('/v2/oauth/token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Cache-Control':'no-cache'},body:new URLSearchParams({client_key:env.TIKTOK_CLIENT_KEY.trim(),client_secret:env.TIKTOK_CLIENT_SECRET.trim(),...grant}).toString()});
   if(!approvedScope(payload.scope)) throw new Error('missing_permissions');
   if(!payload.open_id||!payload.access_token||!payload.refresh_token||!(payload.expires_in>0)||!(payload.refresh_expires_in>0)) throw new Error('token_response');
   return {openId:payload.open_id,access:payload.access_token,refresh:payload.refresh_token,accessUntil:Date.now()+payload.expires_in*1000,refreshUntil:Date.now()+payload.refresh_expires_in*1000};
@@ -159,6 +172,18 @@ export class TikTokState {
     return run;
   }
   async handle(path,r){
+    if(path==='/diagnose'&&r.method==='GET'){
+      const cached=await this.storage.get('diag_cache');
+      if(cached?.until>Date.now()) return json(cached.outcome);
+      let tokenEndpoint='unexpected_success';
+      try {
+        // This probe uses only synthetic input. No app key, secret, or user token.
+        await request('/v2/oauth/token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=authorization_code'});
+      } catch(e) {tokenEndpoint=Object.hasOwn(SETUP_ERRORS,e?.message)?e.message:'service_error';}
+      const outcome={tokenEndpoint,storage:true};
+      await this.storage.put({'diag_cache':{outcome,until:Date.now()+1800000}});
+      return json(outcome);
+    }
     if(path==='/begin'&&r.method==='POST'){
       const {state}=await r.json();
       if(!validNonce(state)) return json({error:'invalid_state'},400);
@@ -175,7 +200,8 @@ export class TikTokState {
         const account=await token(this.env,{grant_type:'authorization_code',code,redirect_uri:this.env.ORIGIN+callbackPath});
         if(current&&current.openId!==account.openId) throw new Error('unverified_account');
         const posts=await list(account,!current);
-        await this.storage.put({account,feed:{posts,until:Date.now()+300000}});
+        try {await this.storage.put({account,feed:{posts,until:Date.now()+300000}});}
+        catch {throw new Error('account_storage');}
         return json({ok:true});
       } catch(e) {
         const reason=Object.hasOwn(SETUP_ERRORS,e?.message)?e.message:'service_error';

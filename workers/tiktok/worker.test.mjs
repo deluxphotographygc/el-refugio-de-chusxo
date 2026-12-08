@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import worker,{TikTokState} from './worker.mjs';
 test('owner authorization, single-use state, public read, refresh and account pin',async()=>{
   const storage=new Map();
-  const env={ORIGIN:'https://test.workers.dev',SETUP_PASSWORD:'local-test-only-password',TIKTOK_CLIENT_KEY:'mock_key',TIKTOK_CLIENT_SECRET:'mock_secret'};
+  const env={ORIGIN:'https://test-prueba.workers.dev',SETUP_PASSWORD:'local-test-only-password',TIKTOK_CLIENT_KEY:'mock_key',TIKTOK_CLIENT_SECRET:'mock_secret'};
   const instance=new TikTokState({storage:{get:async k=>storage.get(k),put:async(k,v)=>typeof k==='string'?storage.set(k,v):Object.entries(k).forEach(([a,b])=>storage.set(a,b)),delete:async k=>storage.delete(k)}},env);
   env.TIKTOK_STATE={idFromName:()=>1,get:()=>({fetch:(url,opts)=>instance.fetch(new Request(url,opts))})};
   const real=globalThis.fetch;
   let handle='elrefugiodechusxo', exchanges=0, refreshes=0;
   globalThis.fetch=async (url,opts) => {
     assert.ok(url.startsWith('https://open.tiktokapis.com/'));
+    if(opts.body==='grant_type=authorization_code') return Response.json({error:'invalid_request'});
+    if(url.endsWith('/oauth/token/')&&typeof opts.body==='string') opts.body=new URLSearchParams(opts.body);
     if(url.endsWith('/oauth/token/')){
       assert.equal(opts.body.get('client_secret'),'mock_secret');
       const refresh=opts.body.get('grant_type')==='refresh_token';
@@ -37,6 +39,7 @@ test('owner authorization, single-use state, public read, refresh and account pi
     return [state,r.headers.get('Set-Cookie').split(';')[0]];
   }
   try{
+    assert.deepEqual(await (await call('/sandbox/health')).json(),{tokenEndpoint:'token_invalid_request',storage:true});
     assert.equal((await call('/api/tiktok')).status,503);
     assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'https://evil.example'},body:new URLSearchParams({password:env.SETUP_PASSWORD})})).status,403);
     const [state,cookie]=await start(), cb='/auth/callback?state='+state+'&code=mock_code';
