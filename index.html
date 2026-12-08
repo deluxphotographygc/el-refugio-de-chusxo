@@ -434,6 +434,18 @@ html:has(.gallery-dialog[open]){overflow:hidden}
  </div></div></div>
  
  <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details>
+ </article>
+<article class="upcoming-guest">
+ <div class="guest-marquee"><div class="guest-print">
+ <div class="guest-portrait"><img src="/media/invitados/lys-nine-killz.webp" alt="Retrato de Lys Nine Killz" width="640" height="640" loading="lazy" decoding="async"></div>
+ <p class="guest-kicker">El Refugio de Chusxo presenta</p><div class="guest-poster-copy">
+ <p class="guest-specialty">Aprendiz de tatuaje y piercing</p>
+ <h3 class="guest-long-title">Lys Nine Killz</h3>
+ <p class="guest-preview">De la recepción al mundo del tatuaje.</p>
+ 
+ </div></div></div>
+ 
+ <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>Lys Nine Killz empezó en la recepción de un estudio de tatuajes. Allí descubrió un oficio que hoy sigue aprendiendo, entre la tinta y el piercing.</p><p>En El Refugio hablaremos de sus primeros pasos y de lo que significa que alguien confíe en ti para llevar tu trabajo en la piel. Para Lys, que una persona vuelva y la elija otra vez es uno de los momentos que más orgullo le dan.</p></div></details>
  </article></div></div></section>
 <section id="estrenos" aria-labelledby="prem-title">
 <div class="wrap estrenos-wrap">
@@ -654,7 +666,7 @@ async function collection(folder,strict=false){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
   const isPremiereFolder=folder==='proximos-estrenos';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=estrenos-20261212':''}`;
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-lys':isPremiereFolder?'&v=estrenos-20261212':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
@@ -772,7 +784,7 @@ function guestCard(x){
  ${src?`<div class="guest-portrait"><img src="${safe(src)}" alt="Retrato de ${safe(title)}" width="640" height="640" loading="lazy" decoding="async"></div>`:''}
  <p class="guest-kicker">El Refugio de Chusxo presenta</p><div class="guest-poster-copy">
  ${theme?`<p class="guest-specialty">${safe(theme)}</p>`:''}
- <h3${posterTitle.length>14?' class="guest-long-title"':''}>${safe(posterTitle)}</h3>
+ <h3${posterTitle.length>=14?' class="guest-long-title"':''}>${safe(posterTitle)}</h3>
  ${preview?`<p class="guest-preview">${safe(preview)}</p>`:''}
  ${alias&&alias!==title?`<span class="guest-credit-rule" aria-hidden="true"></span><p class="guest-name">${safe(title)}</p>`:''}
  </div></div></div>
