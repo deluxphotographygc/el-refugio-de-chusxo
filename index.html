@@ -373,12 +373,13 @@ async function collection(folder){
   return rows.filter(x=>x&&x.publicado!==false&&x.disponible!==false);
  }
  try{
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}`;
+  const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok)return await fallbackEpisodes();
   const files=await res.json(); if(!Array.isArray(files))return await fallbackEpisodes();
   const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
-  const items=(await Promise.all(md.map(async f=>{const r=await fetch(f.download_url);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  const items=(await Promise.all(md.map(async f=>{const rawUrl=isPartnerFolder?`${f.download_url}?v=${encodeURIComponent(f.sha)}`:f.download_url;const r=await fetch(rawUrl);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
   if(folder!=='episodios')return items;
   const backup=await fallbackEpisodes();
   const merged=new Map();
