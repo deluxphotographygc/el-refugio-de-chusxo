@@ -285,35 +285,38 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 @media(max-width:900px){.polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}}
 @media(max-width:550px){.polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.polaroid-grid li{--photo-tilt:0deg!important}}
 @media(prefers-reduced-motion:reduce){.gallery-photo{transition:none}}
-#invitados .guest-heading{text-align:center;margin-bottom:28px}
+#invitados .guest-heading{text-align:center;margin-bottom:32px}
 #invitados .guest-heading h2::after{margin-inline:auto}
-#invitados .upcoming-grid{display:grid;grid-template-columns:minmax(0,875px);justify-content:center;align-items:start;gap:22px}
-#invitados .upcoming-grid:has(>.upcoming-guest:nth-child(2)){grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),435px))}
-.upcoming-guest{--poster-accent:#f5bf7c;position:relative;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);isolation:isolate;overflow:hidden;border:1px solid #8e6147;border-radius:12px;background:radial-gradient(ellipse at 98% 0%,#6d292c 0%,#351a21 37%,#181217 75%);box-shadow:0 20px 50px #0008;text-align:left}
-.upcoming-grid:has(>.upcoming-guest:nth-child(2)) .upcoming-guest,.upcoming-guest:not(.has-portrait){grid-template-columns:minmax(0,1fr)}
-.guest-portrait{position:relative;isolation:isolate;align-self:start;min-width:0;background:#372530;overflow:hidden}
-.guest-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
-.guest-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 71%,#26151d90),linear-gradient(0deg,#26151db0 0%,transparent 23%);box-shadow:inset 0 0 0 1px #fff3}
-.guest-card-body{align-self:center;min-width:0;padding:clamp(22px,4vw,47px)}
-.guest-kicker{display:flex;align-items:center;gap:10px;margin:0 0 13px;color:var(--poster-accent);font:800 .69rem/1.35 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.guest-kicker::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
-.guest-card-body h3{margin:0;color:#fff4e8;font:bold clamp(2.85rem,6.1vw,5.3rem)/.97 Georgia,serif;letter-spacing:-.063em;text-shadow:0 3px 25px #120c0baa;overflow-wrap:anywhere}
-.guest-card-body h3.guest-long-title{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.035em}
-.upcoming-grid:has(>.upcoming-guest:nth-child(2)) .guest-card-body h3{font-size:clamp(2.55rem,4.6vw,4rem)}
-.guest-name{margin:10px 0 0;color:#dec7bf;font:.82rem/1.45 Arial,sans-serif}
-.guest-preview{margin:18px 0 10px;color:#ffe4c5;font:italic clamp(1.16rem,2.4vw,1.58rem)/1.25 Georgia,serif;text-wrap:pretty}
-.guest-specialty{margin:0 0 18px;color:#edc8af;font:.8rem/1.5 Arial,sans-serif}
-.guest-date{display:block;margin:10px 0;color:var(--poster-accent);font:.8rem/1.35 Arial,sans-serif}
-.guest-details summary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid #f1b572;border-radius:5px;color:#24141a;background:#ffd39e;cursor:pointer;list-style:none;font:800 .85rem/1.2 Arial,sans-serif}
-.guest-details summary:hover{background:#ffe5c7}
+#invitados .upcoming-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),350px));justify-content:center;align-items:start;gap:40px 32px}
+.upcoming-guest{min-width:0;text-align:center}
+.guest-marquee{position:relative;isolation:isolate;padding:12px;border:1px solid #956f47;border-radius:4px;background:linear-gradient(135deg,#896341 0%,#302219 18%,#151010 45%,#63482e 85%,#a9784b);box-shadow:0 20px 34px #000b,0 0 34px #e7904330,inset 0 0 0 2px #17100c,inset 0 0 0 4px #b08a5d6b}
+.guest-marquee::before{content:"";position:absolute;z-index:2;inset:7px;pointer-events:none;border:1px solid #f4c98e85;border-radius:2px;box-shadow:0 0 7px #f7bd4d35}
+.guest-print{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2/3;background:#171115;color:#fff4e5;box-shadow:inset 0 0 0 1px #e5c08680}
+.guest-portrait{position:absolute;z-index:-2;top:7%;left:0;right:0;margin:0}
+.guest-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 36%}
+.guest-print::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#1d1118 0%,#1d1118 5%,transparent 15%,transparent 48%,#171115cc 65%,#171115 76%),linear-gradient(90deg,#52212955,transparent 25%,transparent 75%,#52212955)}
+.guest-print::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #fff3;box-shadow:inset 0 0 22px #25121866}
+.guest-kicker{position:absolute;inset:3.1% 4% auto;margin:0;color:#ffe0b6;font:800 clamp(.51rem,1.8vw,.65rem)/1.3 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase}
+.guest-poster-copy{position:absolute;inset:auto 4% 5.2%;display:grid;gap:7px;justify-items:center}
+.guest-poster-copy h3{margin:0;color:#fff2df;font:900 clamp(2.12rem,8vw,3.05rem)/.98 Georgia,serif;letter-spacing:-.06em;overflow-wrap:anywhere;max-width:100%;text-transform:uppercase;text-shadow:0 3px 25px #000c}
+.guest-poster-copy h3.guest-long-title{font-size:clamp(1.58rem,6.2vw,2.1rem);letter-spacing:-.035em;text-wrap:balance}
+.guest-preview{margin:4px 0 1px;color:#ffd9ac;font:italic clamp(.94rem,3vw,1.15rem)/1.2 Georgia,serif;text-wrap:balance}
+.guest-name,.guest-specialty{margin:0;color:#e5c4ad;font:.68rem/1.35 Arial,sans-serif;text-wrap:balance}
+.guest-name{letter-spacing:.09em;text-transform:uppercase}
+.guest-specialty{margin-top:1px;color:#d9b4a0}
+.guest-credit-rule{width:37px;height:1px;margin:1px auto;background:#c49568;opacity:.65}
+.guest-date{display:block;margin:10px 0 0;color:#e9c18c;font:.8rem/1.35 Arial,sans-serif}
+.guest-details{margin-top:14px}
+.guest-details summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid #9c7245;border-radius:4px;color:#ffe3bf;background:#251817;cursor:pointer;list-style:none;font:750 .82rem/1.2 Arial,sans-serif}
+.guest-details summary:hover{background:#402322}
 .guest-details summary::-webkit-details-marker{display:none}
 .guest-details summary:focus-visible{outline:2px solid #ffdc9e;outline-offset:3px}
 .guest-read-less,.guest-details[open] .guest-read-more{display:none}
 .guest-details[open] .guest-read-less{display:inline}
 .guest-more-icon::before{content:"+"}.guest-details[open] .guest-more-icon::before{content:"−"}
-.guest-bio{border-top:1px solid #b58a6355;padding-top:14px;margin-top:16px;color:#eee0d5;font:.94rem/1.65 Arial,sans-serif}
+.guest-bio{text-align:left;border-top:1px solid #b58a6355;padding:14px 5px 0;margin-top:12px;color:#eee0d5;font:.94rem/1.65 Arial,sans-serif}
 .guest-bio p{margin:0 0 12px}.guest-bio p:last-child{margin-bottom:0}
-@media(max-width:680px){.upcoming-guest{grid-template-columns:minmax(0,1fr)}.guest-card-body{padding:22px 22px 25px}.guest-card-body h3{font-size:clamp(2.65rem,11vw,4.3rem)}.guest-portrait img{max-height:430px}.guest-portrait::after{background:linear-gradient(0deg,#351a21b5 0%,transparent 26%)}}
+@media(max-width:350px){.guest-marquee{padding:9px}.guest-marquee::before{inset:5px}.guest-poster-copy{gap:4px}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -350,14 +353,18 @@ html:has(.gallery-dialog[open]){overflow:hidden}
   </div>
 </div></div></section>
 <section class="dark" id="conciencia"><div class="wrap"><div class="section-label">Una nueva línea de conversaciones</div><h2>Conciencia y realidad.</h2><p class="copy">PRÓXIMAMENTE · En El Refugio abriremos un espacio para hablar de temas que nos atraviesan y que merecen ser escuchados con respeto, sensibilidad y sin prejuicios.</p><div class="about-grid"><div><h3>Salud mental</h3><p class="copy">Conversaciones con profesionales y testimonios en primera persona sobre ansiedad, depresión, autoestima, acoso, duelo y otros desafíos emocionales. Queremos informar, escuchar y ayudar a romper silencios.</p></div><div><h3>Violencia de género</h3><p class="copy">Encuentros con especialistas y personas que quieran compartir su historia, para visibilizar la violencia, reconocer señales de alerta, hablar de prevención y acercar recursos de apoyo.</p></div></div><p class="copy">Historias reales, voces profesionales y experiencias contadas desde el respeto. Muy pronto, en El Refugio de Chusxo.</p><div class="meta">PRÓXIMAMENTE EN EL REFUGIO</div><div class="section-label">Capítulos de Conciencia y realidad</div><div id="consciousness-episodes" class="grid"><div class="empty">Próximamente publicaremos aquí estos capítulos.</div></div></div></section>
-<section id="invitados" aria-labelledby="guest-heading-title"><div class="wrap"><div class="guest-heading"><div class="section-label">Próximamente en el refugio</div><h2 id="guest-heading-title">Próximos invitados.</h2></div><div id="guests" class="upcoming-grid"><article class="upcoming-guest has-portrait"><div class="guest-portrait"><img src="/media/invitados/adragar13.webp" alt="Retrato de Adrián Ramírez García" width="640" height="640" loading="lazy" decoding="async"></div>
- <div class="guest-card-body"><p class="guest-kicker">Próximamente en El Refugio</p>
- <h3>Adragar13</h3>
- <p class="guest-name">Adrián Ramírez García</p>
- <p class="guest-preview">Una historia entre el miedo y los sueños.</p>
+<section id="invitados" aria-labelledby="guest-heading-title"><div class="wrap"><div class="guest-heading"><div class="section-label">Próximamente en el refugio</div><h2 id="guest-heading-title">Próximos invitados.</h2></div><div id="guests" class="upcoming-grid"><article class="upcoming-guest">
+ <div class="guest-marquee"><div class="guest-print">
+ <div class="guest-portrait"><img src="/media/invitados/adragar13.webp" alt="Retrato de Adrián Ramírez García" width="640" height="640" loading="lazy" decoding="async"></div>
+ <p class="guest-kicker">El Refugio de Chusxo presenta</p><div class="guest-poster-copy">
  <p class="guest-specialty">Terror, misterio y fenómenos paranormales</p>
+ <h3>Adragar13</h3>
+ <p class="guest-preview">Una historia entre el miedo y los sueños.</p>
+ <span class="guest-credit-rule" aria-hidden="true"></span><p class="guest-name">Adrián Ramírez García</p>
+ </div></div></div>
  
- <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details></div></article></div></div></section>
+ <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details>
+ </article></div></div></section>
 <section class="dark" id="noticias"><div class="wrap"><div class="section-label">Lo que ocurre dentro y fuera</div><h2>Noticias y novedades.</h2><div id="news" class="grid"><div class="empty">Cargando noticias…</div></div></div></section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
 <section class="dark" id="making" aria-labelledby="making-title"><div class="wrap tiktok-panel"><div class="section-label">Lo que no siempre se ve</div><h2 id="making-title">Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="tiktok-follow" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener" aria-label="Síguenos en TikTok"><span>Síguenos en</span><img src="/media/tiktok-logo.png" width="320" height="133" alt=""><span aria-hidden="true">↗</span></a></div><h3 class="tiktok-heading">Últimos vídeos de TikTok</h3>
@@ -673,14 +680,18 @@ function guestCard(x){
  const preview=String(x.entradilla||'').trim()||(flat.length>140?flat.slice(0,141).replace(/\s+\S*$/,'')+'…':flat);
  const src=partnerUrl(x.fotografia||x.imagen,true);
  const theme=String(x.especialidad||'').trim().replace(/^creador(?:a)? de contenido\s*[·:]\s*/i,'');
- return `<article class="upcoming-guest${src?' has-portrait':''}">${src?`<div class="guest-portrait"><img src="${safe(src)}" alt="Retrato de ${safe(title)}" width="640" height="640" loading="lazy" decoding="async"></div>`:''}
- <div class="guest-card-body"><p class="guest-kicker">Próximamente en El Refugio</p>
- <h3${posterTitle.length>14?' class="guest-long-title"':''}>${safe(posterTitle)}</h3>
- ${alias&&alias!==title?`<p class="guest-name">${safe(title)}</p>`:''}
- ${preview?`<p class="guest-preview">${safe(preview)}</p>`:''}
+ return `<article class="upcoming-guest">
+ <div class="guest-marquee"><div class="guest-print">
+ ${src?`<div class="guest-portrait"><img src="${safe(src)}" alt="Retrato de ${safe(title)}" width="640" height="640" loading="lazy" decoding="async"></div>`:''}
+ <p class="guest-kicker">El Refugio de Chusxo presenta</p><div class="guest-poster-copy">
  ${theme?`<p class="guest-specialty">${safe(theme)}</p>`:''}
+ <h3${posterTitle.length>14?' class="guest-long-title"':''}>${safe(posterTitle)}</h3>
+ ${preview?`<p class="guest-preview">${safe(preview)}</p>`:''}
+ ${alias&&alias!==title?`<span class="guest-credit-rule" aria-hidden="true"></span><p class="guest-name">${safe(title)}</p>`:''}
+ </div></div></div>
  ${x.fecha?`<span class="guest-date">${safe(x.fecha)}</span>`:''}
- ${desc&&desc!==preview?`<details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio">${desc.split(/\n\s*\n/).map(s=>`<p>${safe(s.trim())}</p>`).join('')}</div></details>`:''}</div></article>`;
+ ${desc&&desc!==preview?`<details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio">${desc.split(/\n\s*\n/).map(s=>`<p>${safe(s.trim())}</p>`).join('')}</div></details>`:''}
+ </article>`;
 }
 async function renderUpcomingGuests(){
  try{
