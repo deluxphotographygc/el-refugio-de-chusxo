@@ -130,6 +130,11 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 
 /* Instagram: escaparate visual editorial */
 .instagram-section{overflow:hidden}
+#instagram .instagram-panel{box-sizing:border-box;padding:clamp(16px,4vw,48px);border:1px solid transparent;border-radius:16px;background:linear-gradient(145deg,#191519,#151217 55%,#191417) padding-box,linear-gradient(125deg,#745bfb9c,#c1358477 38%,#e1306c91 69%,#f777378c) border-box;box-shadow:-5px 0 25px #745bfb14,5px 0 25px #e1306c22;min-width:0}
+#instagram .instagram-heading{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:26px;text-align:center}
+#instagram-title{margin-inline:auto}
+#instagram-title:after{margin-inline:auto;background:linear-gradient(90deg,#745bfb,#e1306c,#f77737)}
+#instagram .instagram-heading .copy{max-width:62ch;margin-inline:auto;text-wrap:pretty}
 .instagram-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:32px}
 .instagram-heading>div{max-width:760px}
 .instagram-heading .copy{max-width:720px}
@@ -329,8 +334,8 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
   <a id="tiktok-viewer-link" target="_blank" rel="noopener">Ver en TikTok ↗</a>
 </dialog>
 <div id="making-grid" class="grid"><div class="empty">Próximamente compartiremos aquí momentos de detrás de bastidores.</div></div></div></section>
-<section id="instagram" class="instagram-section"><div class="wrap">
-<div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2>El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>VER EN INSTAGRAM</span></a></div>
+<section id="instagram" class="instagram-section" aria-labelledby="instagram-title"><div class="wrap instagram-panel">
+<div class="instagram-heading"><div><div class="section-label">Síguenos de cerca · @elrefugiodechusxo</div><h2 id="instagram-title">El Refugio también se vive en Instagram.</h2><p class="copy">El día a día del Refugio está en Instagram: reels, momentos de grabación, avances de episodios, invitados y nuevas historias. Acércate y forma parte de la conversación.</p></div><a class="instagram-follow" href="https://www.instagram.com/elrefugiodechusxo/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>VER EN INSTAGRAM</span></a></div>
 <div id="instagram-grid" class="instagram-grid"><div class="empty">Cargando publicaciones de Instagram…</div></div>
 <dialog class="instagram-reader" id="instagram-reader" aria-labelledby="instagram-reader-title">
 <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
