@@ -18,7 +18,7 @@ test('owner authorization, single-use state, public read, refresh and account pi
     }
     assert.equal(opts.headers.Authorization,'Bearer secret-access');
     assert.equal(JSON.parse(opts.body).max_count,6);
-    return Response.json({error:{code:'ok'},data:{videos:Array.from({length:6},(_,i)=>({id:String(7715356057014521110n+BigInt(i)),create_time:i,share_url:'https://www.tiktok.com/@'+handle+'/video/'+String(7715356057014521110n+BigInt(i))+'?tracking=test',cover_image_url:'https://p16-sign.tiktokcdn.com/path',title:'Clip '+i}))}});
+    return Response.json({error:{code:'ok'},data:{videos:Array.from({length:6},(_,i)=>({id:String(7715356057014521110n+BigInt(i)),create_time:i,share_url:handle==='elrefugiodechusxo'?'https://vm.tiktok.com/mock/':'https://www.tiktok.com/@'+handle+'/video/'+String(7715356057014521110n+BigInt(i))+'?tracking=test',cover_image_url:'https://p16-sign.tiktokcdn-eu.com/path',title:'Clip '+i}))}});
   };
   const call=(path,init)=>worker.fetch(new Request(env.ORIGIN+path,init),env);
   async function start(){
@@ -59,7 +59,9 @@ test('owner authorization, single-use state, public read, refresh and account pi
     assert.equal(storage.get('account').refresh,'new-refresh');
     handle='another_account';
     const [s,c]=await start();
-    assert.equal((await call('/auth/callback?state='+s+'&code=mock_code',{headers:{Cookie:c}})).status,503);
+    const refused=await call('/auth/callback?state='+s+'&code=mock_code',{headers:{Cookie:c}});
+    assert.equal(refused.status,403);
+    assert.match(await refused.text(),/TT-06/);
     assert.equal(storage.get('account').refresh,'new-refresh');
   }finally{globalThis.fetch=real;}
 });
