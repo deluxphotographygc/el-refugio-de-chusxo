@@ -21,6 +21,27 @@ const SETUP_ERRORS = {
 };
 const SCOPES = 'user.info.basic,video.list';
 const API = 'https://open.tiktokapis.com';
+// Diagnostics only use a synthetic, unauthenticated request.
+async function probeApi({timeout=false}={}){
+  const start=Date.now();
+  try{
+    const init={method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=authorization_code',redirect:'manual'};
+    if(timeout)init.signal=AbortSignal.timeout(12000);
+    const r=await fetch(API+'/v2/oauth/token/',init);
+    let kind='non_json';
+    try{const j=await r.json();kind=j.error==='invalid_request'?'expected_api_response':'other_json';}catch{}
+    return {status:r.status,kind,ms:Date.now()-start};
+  }catch(e){
+    const detail=String(e?.message??'').toLowerCase();
+    const kind=/different request|wrong request|request context/.test(detail)?'request_context':
+      /timeout|timed out|abort/.test(detail)?'timeout':
+      /redirect/.test(detail)?'redirect':
+      /dns|resolve/.test(detail)?'dns':
+      /ssl|tls|certificate/.test(detail)?'tls':
+      /connection|network|fetch/.test(detail)?'network':'other';
+    return {kind,ms:Date.now()-start};
+  }
+}
 const STATE_COOKIE = '__Host-tt-setup';
 const FORM_COOKIE = '__Host-tt-form';
 const SECURITY = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
@@ -60,7 +81,13 @@ export default {async fetch(req,env) {
   try {
     if(url.pathname==='/sandbox/health'&&req.method==='GET'&&env.ORIGIN.includes('-prueba.')){
       const result=await service(env,'diagnose');
-      return json(await result.json(),result.status);
+      const body=await result.json();
+      if(body.checkWorker){
+        const edge=await probeApi({timeout:true});
+        await service(env,'diagnose-edge',{edge});
+        return json({...body,edge},result.status);
+      }
+      return json(body,result.status);
     }
     if(url.pathname==='/api/tiktok'&&req.method==='GET'){
       const result=await service(env,'videos');
@@ -70,7 +97,7 @@ export default {async fetch(req,env) {
       const challenge=nonce();
       return html(msg('Conectar TikTok','Solo para la persona que administra El Refugio de Chusxo.')+
         '<form method="post" action="/admin/connect"><input type="hidden" name="challenge" value="'+challenge+'"><label>Clave de configuración <input type="password" name="password" required maxlength="256"></label><button>Continuar a TikTok</button></form>',
-        200,{'X-Refugio-Setup-Revision':'4','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
+        200,{'X-Refugio-Setup-Revision':'5','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
     }
     if(url.pathname==='/admin/connect'&&req.method==='POST'){
       const origin=req.headers.get('Origin');
@@ -173,16 +200,18 @@ export class TikTokState {
   }
   async handle(path,r){
     if(path==='/diagnose'&&r.method==='GET'){
-      const cached=await this.storage.get('diag_cache');
-      if(cached?.until>Date.now()) return json(cached.outcome);
-      let tokenEndpoint='unexpected_success';
-      try {
-        // This probe uses only synthetic input. No app key, secret, or user token.
-        await request('/v2/oauth/token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=authorization_code'});
-      } catch(e) {tokenEndpoint=Object.hasOwn(SETUP_ERRORS,e?.message)?e.message:'service_error';}
-      const outcome={tokenEndpoint,storage:true};
-      await this.storage.put({'diag_cache':{outcome,until:Date.now()+1800000}});
-      return json(outcome);
+      const cached=await this.storage.get('diag_v5');
+      if(cached?.until>Date.now()) return json({...cached.outcome,edge:cached.edge??null});
+      const [plain,timed]=await Promise.all([probeApi(),probeApi({timeout:true})]);
+      const outcome={plain,timed,storage:true};
+      await this.storage.put({'diag_v5':{outcome,until:Date.now()+1800000}});
+      return json({...outcome,checkWorker:true});
+    }
+    if(path==='/diagnose-edge'&&r.method==='POST'){
+      const {edge}=await r.json();
+      const saved=await this.storage.get('diag_v5');
+      if(saved) await this.storage.put('diag_v5',{...saved,edge});
+      return json({ok:true});
     }
     if(path==='/begin'&&r.method==='POST'){
       const {state}=await r.json();

@@ -39,7 +39,10 @@ test('owner authorization, single-use state, public read, refresh and account pi
     return [state,r.headers.get('Set-Cookie').split(';')[0]];
   }
   try{
-    assert.deepEqual(await (await call('/sandbox/health')).json(),{tokenEndpoint:'token_invalid_request',storage:true});
+    const diagnostic=await (await call('/sandbox/health')).json();
+    assert.equal(diagnostic.plain.kind,'expected_api_response');
+    assert.equal(diagnostic.timed.kind,'expected_api_response');
+    assert.equal(diagnostic.edge.kind,'expected_api_response');
     assert.equal((await call('/api/tiktok')).status,503);
     assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'https://evil.example'},body:new URLSearchParams({password:env.SETUP_PASSWORD})})).status,403);
     const [state,cookie]=await start(), cb='/auth/callback?state='+state+'&code=mock_code';
