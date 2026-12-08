@@ -285,6 +285,23 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 @media(max-width:900px){.polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}}
 @media(max-width:550px){.polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.polaroid-grid li{--photo-tilt:0deg!important}}
 @media(prefers-reduced-motion:reduce){.gallery-photo{transition:none}}
+#invitados .guest-heading{text-align:center;margin-bottom:28px}
+#invitados .upcoming-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),360px));justify-content:center;align-items:start;gap:22px}
+.upcoming-guest{overflow:hidden;padding:18px;border:1px solid #6c5230;border-radius:12px;background:linear-gradient(150deg,#241a15,#171310 72%);box-shadow:0 12px 30px #0005;text-align:center}
+.guest-portrait{width:min(100%,218px);margin:0 auto 15px;padding:4px;border:1px solid #bb935a;border-radius:10px;background:#100d0b}
+.guest-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:6px}
+.guest-card-body h3{margin:4px 0;color:#f5eadd;line-height:1.15;font-size:1.47rem;font-weight:500;overflow-wrap:anywhere}
+.guest-alias,.guest-date{margin:6px 0 0;color:#efbc6c;font:700 .88rem/1.35 Arial,sans-serif}
+.guest-specialty{margin:10px 0;color:#e3c592;font:600 .8rem/1.5 Arial,sans-serif}
+.guest-preview,.guest-bio{color:#e6d9cd;font:.94rem/1.65 Arial,sans-serif}
+.guest-preview{margin:12px 0}
+.guest-details summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid #a87a38;border-radius:6px;color:#ffdc9e;background:#2c2118;cursor:pointer;list-style:none;font:700 .85rem/1.2 Arial,sans-serif}
+.guest-details summary::-webkit-details-marker{display:none}
+.guest-details summary:focus-visible{outline:2px solid #ffdc9e;outline-offset:3px}
+.guest-read-less,.guest-details[open] .guest-read-more{display:none}
+.guest-details[open] .guest-read-less{display:inline}
+.guest-more-icon::before{content:"+"}.guest-details[open] .guest-more-icon::before{content:"−"}
+.guest-bio{text-align:left;margin-top:12px}.guest-bio p{margin:0 0 12px}.guest-bio p:last-child{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -321,7 +338,12 @@ html:has(.gallery-dialog[open]){overflow:hidden}
   </div>
 </div></div></section>
 <section class="dark" id="conciencia"><div class="wrap"><div class="section-label">Una nueva línea de conversaciones</div><h2>Conciencia y realidad.</h2><p class="copy">PRÓXIMAMENTE · En El Refugio abriremos un espacio para hablar de temas que nos atraviesan y que merecen ser escuchados con respeto, sensibilidad y sin prejuicios.</p><div class="about-grid"><div><h3>Salud mental</h3><p class="copy">Conversaciones con profesionales y testimonios en primera persona sobre ansiedad, depresión, autoestima, acoso, duelo y otros desafíos emocionales. Queremos informar, escuchar y ayudar a romper silencios.</p></div><div><h3>Violencia de género</h3><p class="copy">Encuentros con especialistas y personas que quieran compartir su historia, para visibilizar la violencia, reconocer señales de alerta, hablar de prevención y acercar recursos de apoyo.</p></div></div><p class="copy">Historias reales, voces profesionales y experiencias contadas desde el respeto. Muy pronto, en El Refugio de Chusxo.</p><div class="meta">PRÓXIMAMENTE EN EL REFUGIO</div><div class="section-label">Capítulos de Conciencia y realidad</div><div id="consciousness-episodes" class="grid"><div class="empty">Próximamente publicaremos aquí estos capítulos.</div></div></div></section>
-<section id="invitados"><div class="wrap"><div class="section-label">Próximamente en el refugio</div><h2>Próximos invitados.</h2><div id="guests" class="grid"><div class="empty">Cargando próximos invitados…</div></div></div></section>
+<section id="invitados" aria-labelledby="guest-heading-title"><div class="wrap"><div class="guest-heading"><div class="section-label">Próximamente en el refugio</div><h2 id="guest-heading-title">Próximos invitados.</h2></div><div id="guests" class="upcoming-grid"><article class="upcoming-guest"><div class="guest-portrait"><img src="/media/invitados/adragar13.webp" alt="Retrato de Adrián Ramírez García" width="640" height="640" loading="lazy" decoding="async"></div>
+ <div class="guest-card-body"><h3>Adrián Ramírez García</h3>
+ <p class="guest-alias">Adragar13</p>
+ <p class="guest-specialty">Creador de contenido · Terror, misterio y fenómenos paranormales</p>
+ <p class="guest-preview">Conoceremos cómo nació Adragar13 y a la persona que está detrás de la pantalla.</p>
+ <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details></div></article></div></div></section>
 <section class="dark" id="noticias"><div class="wrap"><div class="section-label">Lo que ocurre dentro y fuera</div><h2>Noticias y novedades.</h2><div id="news" class="grid"><div class="empty">Cargando noticias…</div></div></div></section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
 <section class="dark" id="making" aria-labelledby="making-title"><div class="wrap tiktok-panel"><div class="section-label">Lo que no siempre se ve</div><h2 id="making-title">Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="tiktok-follow" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener" aria-label="Síguenos en TikTok"><span>Síguenos en</span><img src="/media/tiktok-logo.png" width="320" height="133" alt=""><span aria-hidden="true">↗</span></a></div><h3 class="tiktok-heading">Últimos vídeos de TikTok</h3>
@@ -502,7 +524,7 @@ function parseFrontmatter(raw){
  }
  data.body=m[2].trim();return data;
 }
-async function collection(folder){
+async function collection(folder,strict=false){
  const episodeFallback=[
   'capitulo-1-el-refugio-y-su-historia.md',
   'capitulo-2-deborah-y-cathaysa.md',
@@ -525,16 +547,16 @@ async function collection(folder){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
-  if(!res.ok)return await fallbackEpisodes();
-  const files=await res.json(); if(!Array.isArray(files))return await fallbackEpisodes();
+  if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
+  const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
   const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
-  const items=(await Promise.all(md.map(async f=>{const rawUrl=isPartnerFolder?`${f.download_url}?v=${encodeURIComponent(f.sha)}`:f.download_url;const r=await fetch(rawUrl);return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  const items=(await Promise.all(md.map(async f=>{const rawUrl=isPartnerFolder?`${f.download_url}?v=${encodeURIComponent(f.sha)}`:f.download_url;const r=await fetch(rawUrl);if(strict&&!r.ok)throw new Error('Content record unavailable');return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
   if(folder!=='episodios')return items;
   const backup=await fallbackEpisodes();
   const merged=new Map();
   [...items,...backup].forEach(x=>{const key=String(x.numero||x.title||'').trim().toLowerCase();if(key)merged.set(key,x);});
   return [...merged.values()];
- }catch(e){return await fallbackEpisodes();}
+ }catch(e){if(strict)throw e;return await fallbackEpisodes();}
 }
 function safe(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const youtubeChapterIcon="<svg class=\"youtube-watch-icon\" viewBox=\"0 0 24 17\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"17\" rx=\"4\" fill=\"currentColor\"/><path d=\"M9.5 4.5v8l7-4z\" fill=\"#c90027\"/></svg>";
@@ -627,7 +649,31 @@ async function loadInstagramFeed(){
 loadInstagramFeed();
 
 render('conciencia-y-realidad','consciousness-episodes',{image:'imagen',link:'enlace',date:'fecha'});
-render('proximos-invitados','guests',{image:'fotografia',link:'',date:'fecha'});
+function guestCard(x){
+ const title=String(x.title||'').trim();
+ const desc=String(x.body||x.descripcion||'').trim();
+ const flat=desc.replace(/\s+/g,' ');
+ const preview=String(x.entradilla||'').trim()||(flat.length>140?flat.slice(0,141).replace(/\s+\S*$/,'')+'…':flat);
+ const src=partnerUrl(x.fotografia||x.imagen,true);
+ const showMore=desc&&desc!==preview;
+ return `<article class="upcoming-guest">${src?`<div class="guest-portrait"><img src="${safe(src)}" alt="Retrato de ${safe(title)}" width="640" height="640" loading="lazy" decoding="async"></div>`:''}
+ <div class="guest-card-body">${x.fecha?`<div class="guest-date">${safe(x.fecha)}</div>`:''}<h3>${safe(title)}</h3>
+ ${x.alias?`<p class="guest-alias">${safe(x.alias)}</p>`:''}
+ ${x.especialidad?`<p class="guest-specialty">${safe(x.especialidad)}</p>`:''}
+ ${preview?`<p class="guest-preview">${safe(preview)}</p>`:''}
+ ${showMore?`<details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio">${desc.split(/\n\s*\n/).map(s=>`<p>${safe(s.trim())}</p>`).join('')}</div></details>`:''}</div></article>`;
+}
+async function renderUpcomingGuests(){
+ try{
+  const fresh=await collection('proximos-invitados',true);
+  fresh.sort((a,b)=>String(a.fecha||'9999').localeCompare(String(b.fecha||'9999')));
+  const items=fresh.filter(x=>String(x.title||'').trim());
+  const grid=document.getElementById('guests');
+  const html=items.map(guestCard).join('');
+  if(html.trim()!==grid.innerHTML.trim())grid.innerHTML=html||'<div class="empty">Pronto te presentaremos a quienes pasarán por El Refugio.</div>';
+ }catch(e){/* Keep the published fallback if the content API is unavailable. */}
+}
+renderUpcomingGuests();
 render('noticias','news',{image:'imagen',link:''});
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
 render('making-of','making-grid',{image:'',link:'video'});

@@ -219,12 +219,30 @@ content:
       - name: fecha
         label: Fecha prevista
         type: date
+        required: false
       - name: fotografia
         label: Fotografía
         type: image
+      - name: alias
+        label: Nombre artístico
+        type: string
+        required: false
+      - name: especialidad
+        label: Temática o profesión
+        type: string
+        required: false
+      - name: entradilla
+        label: Entradilla breve (visible en la ficha)
+        type: text
+        required: false
+      - name: body
+        label: Presentación completa (Seguir leyendo)
+        type: rich-text
+        required: false
       - name: descripcion
         label: Presentación
         type: text
+        required: false
       - name: publicado
         label: Mostrar en la web
         type: boolean
