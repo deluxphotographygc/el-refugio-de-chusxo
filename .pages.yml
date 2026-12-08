@@ -247,6 +247,26 @@ content:
         label: Mostrar en la web
         type: boolean
 
+  - name: proximos-estrenos
+    label: Próximos estrenos
+    type: collection
+    path: content/proximos-estrenos
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Título del capítulo
+        type: string
+      - name: orden
+        label: Posición en la marquesina (1, 2 o 3)
+        type: number
+      - name: fecha
+        label: Fecha de estreno en YouTube
+        type: date
+        required: false
+      - name: publicado
+        label: Mostrar en la marquesina
+        type: boolean
+
   - name: making-of
     label: Making of
     type: collection

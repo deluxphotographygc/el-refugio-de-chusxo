@@ -317,11 +317,42 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .guest-bio{text-align:left;border-top:1px solid #b58a6355;padding:14px 5px 0;margin-top:12px;color:#eee0d5;font:.94rem/1.65 Arial,sans-serif}
 .guest-bio p{margin:0 0 12px}.guest-bio p:last-child{margin-bottom:0}
 @media(max-width:350px){.guest-marquee{padding:9px}.guest-marquee::before{inset:5px}.guest-poster-copy{gap:4px}}
+#estrenos{background:radial-gradient(ellipse at 50% 27%,#672a222b,transparent 71%)}
+.premiere-wrap{max-width:970px}
+.premiere-sign{--rail:clamp(20px,4.2vw,41px);--bulb:clamp(6px,1.35vw,13px);padding-top:14px;filter:drop-shadow(0 10px 24px #000a)}
+.premiere-crown{position:relative;z-index:1;width:max-content;max-width:92%;margin:0 auto -2px;padding:8px clamp(15px,4vw,36px) 7px;border:2px solid #c18b48;border-radius:20px 20px 2px 2px;background:linear-gradient(180deg,#55221c,#210d0d 80%);box-shadow:0 0 0 3px #261310,0 0 0 4px #a44f35,0 0 18px #ffa72b38;text-align:center}
+.premiere-crown span{display:block;color:#ffdc91;text-shadow:0 2px #8e3c18,0 0 12px #bd672b94;font:900 clamp(.94rem,4vw,2.38rem)/1.12 Georgia,serif;letter-spacing:.055em;text-transform:uppercase;text-wrap:balance}
+.premiere-case{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:var(--rail) auto var(--rail);border:1px solid #d87c4d;border-radius:clamp(12px,2.6vw,22px);background:repeating-linear-gradient(180deg,#481613 0 4px,#a8492d 4px 6px,#d17d42 6px 7px,#240f13 7px 10px);box-shadow:0 0 0 3px #2c1311,0 0 0 5px #a34632,0 0 24px #cb583238,inset 0 0 10px #080305}
+.premiere-board{grid-area:2/2;position:relative;min-width:0;padding:clamp(10px,2.6vw,26px) clamp(10px,4vw,38px);border:2px solid #533326;border-radius:3px;background:repeating-linear-gradient(180deg,#fff8e9 0 9px,#f9f0e2 9px 10px);color:#1e1514;text-align:center;box-shadow:inset 0 0 24px #ba97763b,0 0 19px #ffcd6359}
+#estrenos h2{margin:0 0 7px;color:#221817;font:900 clamp(1.33rem,5.55vw,3.8rem)/1.04 "Arial Black",Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+#estrenos h2::after{display:none}
+.premiere-list{list-style:none;padding:0;margin:0}
+.premiere-list li{position:relative;padding:9px 19px;border-top:1px solid #b1a395;display:grid;align-items:center;min-height:44px}
+.premiere-list li:last-child{border-bottom:1px solid #b1a395}
+.premiere-num{position:absolute;inset:auto auto auto 0;color:#7a6152;font:800 clamp(.6rem,1.08vw,.78rem)/1 monospace}
+.premiere-name{display:block;color:#241918;font:850 clamp(.97rem,2.55vw,1.44rem)/1.22 Arial,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:balance}
+.pending-premiere{color:#665044;font-size:clamp(.86rem,2.2vw,1.19rem);font-weight:700}
+.premiere-date{display:block;margin-top:3px;color:#644234;font:700 .72rem/1.3 Arial,sans-serif}
+.prem-bulbs{z-index:1;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none;min-width:0;min-height:0}
+.prem-bulbs-top{grid-area:1/1/2/4;padding-inline:5px}
+.prem-bulbs-bottom{grid-area:3/1/4/4;padding-inline:5px}
+.prem-bulbs-left{grid-area:2/1;flex-direction:column}
+.prem-bulbs-right{grid-area:2/3;flex-direction:column}
+.prem-bulbs i{flex:none;width:var(--bulb);aspect-ratio:1;border-radius:50%;border:1px solid #bd7a2d;background:radial-gradient(circle at 38% 30%,#fffbd1 2%,#ffe39a 39%,#ffb541 72%,#bb6415);box-shadow:0 0 0 1px #452320,0 0 8px #fbb132;animation:refugio-bulb 3.2s ease-in-out infinite alternate}
+.prem-bulbs i:nth-child(even){animation-direction:alternate-reverse}
+@keyframes refugio-bulb{0%,32%{filter:brightness(.62);opacity:.69;box-shadow:0 0 0 1px #452320,0 0 2px #fa9629}68%,100%{filter:brightness(1.34);opacity:1;box-shadow:0 0 0 1px #835019,0 0 9px #ffd36a,0 0 15px #f59a31aa}}
+.premiere-sign.lights-still .prem-bulbs i{animation:none}
+.premiere-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 21px;margin:17px auto 0;font:700 .82rem/1.4 Arial,sans-serif;text-align:center}
+.premiere-footer a{color:#f7d7a1;text-decoration:underline;text-underline-offset:.2em}
+.premiere-motion{min-height:44px;border:1px solid #7d5c3a;border-radius:4px;padding:0 12px;background:#281a16;color:#ffdeb0;font:inherit;cursor:pointer}
+.premiere-motion:focus-visible,.premiere-footer a:focus-visible{outline:2px solid #ffd783;outline-offset:3px}
+.premiere-motion[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.prem-bulbs i{animation:none}.premiere-motion{display:none}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
 <body>
-<header><div class="wrap"><nav><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#estrenos">Estrenos</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn primary" id="latest-episode-link" data-episode="25" href="https://www.youtube.com/watch?v=itevfIPBbPg" target="_blank" rel="noopener">▶ &nbsp; VER EL ÚLTIMO EPISODIO</a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>
 <a class="hero-platform youtube" href="https://youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="2" width="38" height="24" rx="7" fill="#ff1717"/><path d="M17 8v12l10-6z" fill="#fff"/></svg><b>YouTube</b></a>
@@ -365,6 +396,26 @@ html:has(.gallery-dialog[open]){overflow:hidden}
  
  <details class="guest-details"><summary><span class="guest-read-more">Seguir leyendo</span><span class="guest-read-less">Leer menos</span><span class="guest-more-icon" aria-hidden="true"></span></summary><div class="guest-bio"><p>A sus 28 años, Adrián compagina su trabajo como auxiliar de servicios con su gran pasión: la creación de contenido sobre el terror, el misterio y lo desconocido.</p><p>Humilde, soñador y constante, busca construir una comunidad que comparta su fascinación por este universo.</p><p>En su paso por El Refugio conoceremos el origen de Adragar13, sus inquietudes, sus sueños y, sobre todo, a la persona que existe detrás de la pantalla.</p><p>Una historia entre el miedo y los sueños.</p></div></details>
  </article></div></div></section>
+<section id="estrenos" aria-labelledby="prem-title">
+<div class="wrap premiere-wrap">
+  <div class="premiere-sign" id="premiere-sign">
+    <div class="premiere-crown"><span>El Refugio de Chusxo</span></div>
+    <div class="premiere-case">
+      <div class="prem-bulbs prem-bulbs-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="prem-bulbs prem-bulbs-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="premiere-board">
+        <h2 id="prem-title">Próximos estrenos</h2>
+        <ol class="premiere-list" id="premiere-list" aria-label="Los próximos tres capítulos">
+          <li><span class="premiere-num" aria-hidden="true">01</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
+          <li><span class="premiere-num" aria-hidden="true">02</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
+          <li><span class="premiere-num" aria-hidden="true">03</span><div class="premiere-row"><span class="premiere-name pending-premiere">Por anunciar</span></div></li>
+        </ol>
+      </div>
+      <div class="prem-bulbs prem-bulbs-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="prem-bulbs prem-bulbs-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="premiere-footer"><a href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener">En nuestro canal de YouTube ↗</a><button type="button" class="premiere-motion" id="premiere-motion" aria-controls="premiere-sign" hidden>Pausar luces</button></div>
+</div>
+</section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
 <section class="dark" id="making" aria-labelledby="making-title"><div class="wrap tiktok-panel"><div class="section-label">Lo que no siempre se ve</div><h2 id="making-title">Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="tiktok-follow" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener" aria-label="Síguenos en TikTok"><span>Síguenos en</span><img src="/media/tiktok-logo.png" width="320" height="133" alt=""><span aria-hidden="true">↗</span></a></div><h3 class="tiktok-heading">Últimos vídeos de TikTok</h3>
 <div id="tiktok-clips" class="tiktok-clips">
@@ -566,12 +617,13 @@ async function collection(folder,strict=false){
  try{
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':''}`;
+  const isPremiereFolder=folder==='proximos-estrenos';
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=marquesina':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
   const md=files.filter(f=>f.type==='file'&&f.name.endsWith('.md')&&f.name.toLowerCase()!=='readme.md');
-  const items=(await Promise.all(md.map(async f=>{const rawUrl=(isPartnerFolder||isGuestFolder)?`${f.download_url}?v=${encodeURIComponent(f.sha)}`:f.download_url;const r=await fetch(rawUrl);if(strict&&!r.ok)throw new Error('Content record unavailable');return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
+  const items=(await Promise.all(md.map(async f=>{const rawUrl=(isPartnerFolder||isGuestFolder||isPremiereFolder)?`${f.download_url}?v=${encodeURIComponent(f.sha)}`:f.download_url;const r=await fetch(rawUrl);if(strict&&!r.ok)throw new Error('Content record unavailable');return r.ok?parseFrontmatter(await r.text()):null;}))).filter(x=>x&&x.publicado!==false&&x.disponible!==false);
   if(folder!=='episodios')return items;
   const backup=await fallbackEpisodes();
   const merged=new Map();
@@ -714,6 +766,35 @@ async function renderUpcomingGuests(){
  }catch(e){/* Keep the published fallback if the content API is unavailable. */}
 }
 renderUpcomingGuests();
+{
+ const sign=document.getElementById('premiere-sign');
+ const motion=document.getElementById('premiere-motion');
+ motion.hidden=false;
+ motion.addEventListener('click',()=>{
+  const stopped=sign.classList.toggle('lights-still');
+  motion.textContent=stopped?'Animar luces':'Pausar luces';
+ });
+ const rows=[...document.querySelectorAll('#premiere-list li')];
+ collection('proximos-estrenos').then(entries=>{
+  const selected=new Map();
+  entries.forEach(e=>{
+   const n=Number(e.orden);
+   if(Number.isInteger(n)&&n>=1&&n<=3&&String(e.title||'').trim()&&!selected.has(n))selected.set(n,e);
+  });
+  rows.forEach((row,i)=>{
+   const e=selected.get(i+1);if(!e)return;
+   const name=row.querySelector('.premiere-name');
+   name.textContent=String(e.title).trim();
+   name.classList.remove('pending-premiere');
+   const d=String(e.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(d){
+    const time=document.createElement('time');time.className='premiere-date';time.dateTime=d[0];
+    time.textContent=d[3]+'/'+d[2]+'/'+d[1];row.querySelector('.premiere-row').append(time);
+   }
+  });
+ });
+}
+
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
 render('making-of','making-grid',{image:'',link:'video'});
 {
