@@ -339,7 +339,10 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .estrenos-copy{min-width:0}
 .estrenos-copy h3{margin:0 0 8px;color:#fff0d5;font:600 clamp(1.08rem,2.8vw,1.52rem)/1.18 Georgia,serif;overflow-wrap:anywhere;text-wrap:pretty}
 .estrenos-desc{margin:0;color:#e8d8c6;font:.89rem/1.5 Arial,sans-serif;overflow-wrap:anywhere}
-.estrenos-date{display:block;margin:10px 0 0;color:#ffdca5;font:700 .77rem/1.3 Arial,sans-serif}
+.estrenos-date{display:block;margin:0 0 9px;color:#ffdca5;font:700 .77rem/1.3 Arial,sans-serif}
+.estrenos-poster-link{display:block;width:100%;height:100%}
+.estrenos-poster-link:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.estrenos-poster-link:hover{filter:brightness(1.09)}
 .estrenos-card .youtube-watch{align-self:center;margin-top:auto;text-align:center}
 @media(max-width:720px){.estrenos-paths{gap:15px}.estrenos-card-main{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.estrenos-copy{align-self:start}}
 @media(max-width:475px){.estrenos-paths{grid-template-columns:1fr;gap:23px}.estrenos-card-main{grid-template-columns:minmax(0,103px) minmax(0,1fr);justify-items:stretch;text-align:left}.estrenos-arrow{min-height:45px}.estrenos-invitation{font-size:.92rem}}
@@ -438,8 +441,8 @@ html:has(.gallery-dialog[open]){overflow:hidden}
   <p class="estrenos-invitation">Suscríbete al canal y activa la campanilla para no perderte los próximos capítulos.</p>
   <div class="estrenos-paths"><article class="estrenos-slot estrenos-left" data-premiere="1"><p class="estrenos-arrow wood-carved" aria-label="Primer estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">P</span><span class="wood-letter">r</span><span class="wood-letter">i</span><span class="wood-letter">m</span><span class="wood-letter">e</span><span class="wood-letter">r</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
-    <figure class="estrenos-poster"><span class="estrenos-poster-placeholder">Cartel<br>por anunciar</span></figure>
-    <div class="estrenos-copy"><h3>Capítulo por anunciar</h3><p class="estrenos-desc">Aquí verás quién nos visita y de qué hablaremos.</p></div>
+    <figure class="estrenos-poster"><a class="estrenos-poster-link" href="/media/estrenos/ansiedad-alejandra-izquierdo.webp" target="_blank" rel="noopener" aria-label="Ampliar el cartel de Ansiedad, con Alejandra Izquierdo"><img src="/media/estrenos/ansiedad-alejandra-izquierdo.webp" width="960" height="1440" loading="lazy" decoding="async" alt="Cartel de Ansiedad con Alejandra Izquierdo, psicóloga"></a></figure>
+    <div class="estrenos-copy"><h3>Ansiedad, con Alejandra Izquierdo</h3><time class="estrenos-date" datetime="2026-12-12">Sábado, 12 de diciembre</time><p class="estrenos-desc">Abrimos una serie sobre salud mental con la psicóloga Alejandra Izquierdo. En cada capítulo hablaremos de un tema distinto. Empezamos por la ansiedad: cómo se puede sentir en el cuerpo y en la mente, por qué a veces cuesta reconocerla y cómo hablar de ella sin minimizar lo que nos pasa.</p></div>
   </div><a class="btn youtube-watch" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ir al canal de YouTube</span></a></div>
 </article><article class="estrenos-slot estrenos-right" data-premiere="2"><p class="estrenos-arrow wood-carved" aria-label="Segundo estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">S</span><span class="wood-letter">e</span><span class="wood-letter">g</span><span class="wood-letter">u</span><span class="wood-letter">n</span><span class="wood-letter">d</span><span class="wood-letter">o</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
@@ -651,7 +654,7 @@ async function collection(folder,strict=false){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
   const isPremiereFolder=folder==='proximos-estrenos';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=tablon':''}`;
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-v2':isPremiereFolder?'&v=estrenos-20261212':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
@@ -801,31 +804,41 @@ async function renderUpcomingGuests(){
 renderUpcomingGuests();
 {
  const slots=[...document.querySelectorAll('#estrenos [data-premiere]')];
- collection('proximos-estrenos').then(entries=>{
+ collection('proximos-estrenos',true).then(entries=>{
   const selected=new Map();
   entries.forEach(e=>{
    const n=Number(e.orden);
    if(Number.isInteger(n)&&n>=1&&n<=2&&String(e.title||'').trim()&&!selected.has(n))selected.set(n,e);
   });
   slots.forEach((card,i)=>{
-   const e=selected.get(i+1);if(!e)return;
-   const title=String(e.title).trim();
-   card.querySelector('h3').textContent=title;
+   const e=selected.get(i+1);
+   const title=String(e?.title||'Capítulo por anunciar').trim();
+   const heading=card.querySelector('h3');
+   heading.textContent=title;
    const desc=card.querySelector('.estrenos-desc');
-   const description=String(e.descripcion||e.body||'').trim();
+   const description=e?String(e.descripcion||e.body||'').trim():'Aquí verás quién nos visita y de qué hablaremos.';
    desc.textContent=description;desc.hidden=!description;
-   const src=partnerUrl(e.cartel,true);
+   const src=partnerUrl(e?.cartel,true), poster=card.querySelector('.estrenos-poster');
    if(src){
-    const img=document.createElement('img');img.src=src;img.alt='Cartel de '+title;img.loading='lazy';img.decoding='async';
-    card.querySelector('.estrenos-poster').replaceChildren(img);
+    const link=document.createElement('a');link.className='estrenos-poster-link';link.href=src;link.target='_blank';link.rel='noopener';
+    link.setAttribute('aria-label','Ampliar el cartel de '+title);
+    const img=document.createElement('img');img.src=src;img.alt='Cartel de '+title;img.width=960;img.height=1440;img.loading='lazy';img.decoding='async';
+    link.append(img);poster.replaceChildren(link);
+   }else{
+    const placeholder=document.createElement('span');placeholder.className='estrenos-poster-placeholder';placeholder.textContent='Cartel por anunciar';
+    poster.replaceChildren(placeholder);
    }
-   const d=String(e.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+   card.querySelector('.estrenos-date')?.remove();
+   const d=String(e?.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
    if(d){
+    const date=new Date(d[0]+'T12:00:00Z');
+    if(Number.isNaN(date.getTime()))return;
     const time=document.createElement('time');time.className='estrenos-date';time.dateTime=d[0];
-    time.textContent=d[3]+'/'+d[2]+'/'+d[1];card.querySelector('.estrenos-copy').append(time);
+    const label=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(date);
+    time.textContent=label[0].toUpperCase()+label.slice(1);heading.after(time);
    }
   });
- });
+ }).catch(()=>{ /* Keep the pre-rendered board if the CMS is unreachable. */ });
 }
 render('sorteos','giveaways',{image:'imagen',link:'',extra:x=>x.ganador?`Ganador: ${safe(x.ganador)}`:`Premio: ${safe(x.premio||'')}`});
 render('making-of','making-grid',{image:'',link:'video'});
