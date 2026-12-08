@@ -1,7 +1,7 @@
 ---
 title: "Adrián Ramírez García"
 alias: "Adragar13"
-especialidad: "Creador de contenido · Terror, misterio y fenómenos paranormales"
+especialidad: "Streaming de videojuegos de terror, misterio y temática paranormal"
 entradilla: "Una historia entre el miedo y los sueños."
 fotografia: /media/invitados/adragar13.webp
 publicado: true

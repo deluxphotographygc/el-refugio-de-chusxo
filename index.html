@@ -357,7 +357,7 @@ html:has(.gallery-dialog[open]){overflow:hidden}
  <div class="guest-marquee"><div class="guest-print">
  <div class="guest-portrait"><img src="/media/invitados/adragar13.webp" alt="Retrato de Adrián Ramírez García" width="640" height="640" loading="lazy" decoding="async"></div>
  <p class="guest-kicker">El Refugio de Chusxo presenta</p><div class="guest-poster-copy">
- <p class="guest-specialty">Terror, misterio y fenómenos paranormales</p>
+ <p class="guest-specialty">Streaming de videojuegos de terror, misterio y temática paranormal</p>
  <h3>Adragar13</h3>
  <p class="guest-preview">Una historia entre el miedo y los sueños.</p>
  <span class="guest-credit-rule" aria-hidden="true"></span><p class="guest-name">Adrián Ramírez García</p>
@@ -700,7 +700,12 @@ async function renderUpcomingGuests(){
   const items=fresh.filter(x=>String(x.title||'').trim());
   const grid=document.getElementById('guests');
   // Keep the new poster copy if the contents API briefly serves its previous revision.
-  const cards=items.map(x=>guestCard(x.alias==='Adragar13'&&x.entradilla==='Conoceremos cómo nació Adragar13 y a la persona que está detrás de la pantalla.'?{...x,entradilla:'Una historia entre el miedo y los sueños.'}:x));
+  const cards=items.map(x=>{
+   if(x.alias!=='Adragar13')return guestCard(x);
+   const entradilla=x.entradilla==='Conoceremos cómo nació Adragar13 y a la persona que está detrás de la pantalla.'?'Una historia entre el miedo y los sueños.':x.entradilla;
+   const especialidad=x.especialidad==='Creador de contenido · Terror, misterio y fenómenos paranormales'?'Streaming de videojuegos de terror, misterio y temática paranormal':x.especialidad;
+   return guestCard({...x,entradilla,especialidad});
+  });
   const rendered=document.createElement('template');
   rendered.innerHTML=cards.join('')||'<div class="empty">Pronto te presentaremos a quienes pasarán por El Refugio.</div>';
   if(rendered.innerHTML.trim()===grid.innerHTML.trim())return;
