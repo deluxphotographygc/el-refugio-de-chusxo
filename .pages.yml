@@ -107,8 +107,28 @@ content:
         label: Descripción
         type: text
 
+  - name: colaboradores
+    label: Colaboradores
+    type: collection
+    path: content/colaboradores
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Nombre
+        type: string
+      - name: logo
+        label: Logotipo
+        type: image
+        required: false
+      - name: web
+        label: Web o perfil social
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+
   - name: patrocinadores
-    label: Patrocinadores y colaboradores
+    label: Patrocinadores
     type: collection
     path: content/patrocinadores
     filename: "{primary}.md"
