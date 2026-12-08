@@ -343,6 +343,19 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .estrenos-card .youtube-watch{align-self:center;margin-top:auto;text-align:center}
 @media(max-width:720px){.estrenos-paths{gap:15px}.estrenos-card-main{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.estrenos-copy{align-self:start}}
 @media(max-width:475px){.estrenos-paths{grid-template-columns:1fr;gap:23px}.estrenos-card-main{grid-template-columns:minmax(0,103px) minmax(0,1fr);justify-items:stretch;text-align:left}.estrenos-arrow{min-height:45px}.estrenos-invitation{font-size:.92rem}}
+@font-face{font-family:"Refugio Tallado";src:url("/media/fonts/IMFeENsc28P.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+#estrenos .estrenos-board{background-image:linear-gradient(180deg,#c59b5e60,#a76e354c 82%,#2b140a43),var(--estrenos-wood)}
+#estrenos .estrenos-arrow{background-image:linear-gradient(180deg,#c59b5e5c,#ad77424d 78%,#2b170a45),var(--estrenos-wood)}
+#estrenos .wood-carved{color:#1b0903;font-family:"Refugio Tallado",Georgia,serif;font-weight:400;font-synthesis:none;text-shadow:0 -1px 1px #170801,0 1px 0 #f4bc78,0 2px 2px #e6a658b8;letter-spacing:.038em;-webkit-text-stroke:.25px #211007}
+#estrenos h2.wood-carved{font-size:clamp(2rem,7.5vw,4.9rem);line-height:1.04;letter-spacing:.015em}
+#estrenos .estrenos-kicker.wood-carved{font-size:clamp(.83rem,2.7vw,1.08rem);letter-spacing:.12em}
+#estrenos .estrenos-arrow.wood-carved{font-size:clamp(1rem,3.2vw,1.45rem);letter-spacing:.08em}
+#estrenos .wood-word{display:inline-block;white-space:nowrap}
+#estrenos .wood-letter{display:inline-block;transform:translateY(var(--cut,0)) rotate(var(--chip,0deg))}
+#estrenos .wood-letter:nth-child(5n+1){--cut:-.022em;--chip:-1.6deg}
+#estrenos .wood-letter:nth-child(5n+2){--cut:.015em;--chip:.7deg}
+#estrenos .wood-letter:nth-child(5n+3){--chip:-.6deg}
+#estrenos .wood-letter:nth-child(5n+4){--cut:.017em;--chip:1.35deg}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -393,14 +406,14 @@ html:has(.gallery-dialog[open]){overflow:hidden}
  </article></div></div></section>
 <section id="estrenos" aria-labelledby="prem-title">
 <div class="wrap estrenos-wrap">
-  <div class="estrenos-board"><span class="estrenos-kicker">El Refugio de Chusxo</span><h2 id="prem-title">Próximos estrenos</h2></div>
+  <div class="estrenos-board"><span class="estrenos-kicker wood-carved" aria-label="El Refugio de Chusxo"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">E</span><span class="wood-letter">l</span></span> <span class="wood-word"><span class="wood-letter">R</span><span class="wood-letter">e</span><span class="wood-letter">f</span><span class="wood-letter">u</span><span class="wood-letter">g</span><span class="wood-letter">i</span><span class="wood-letter">o</span></span> <span class="wood-word"><span class="wood-letter">d</span><span class="wood-letter">e</span></span> <span class="wood-word"><span class="wood-letter">C</span><span class="wood-letter">h</span><span class="wood-letter">u</span><span class="wood-letter">s</span><span class="wood-letter">x</span><span class="wood-letter">o</span></span></span></span><h2 id="prem-title" class="wood-carved" aria-label="Próximos estrenos"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">P</span><span class="wood-letter">r</span><span class="wood-letter">ó</span><span class="wood-letter">x</span><span class="wood-letter">i</span><span class="wood-letter">m</span><span class="wood-letter">o</span><span class="wood-letter">s</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span><span class="wood-letter">s</span></span></span></h2></div>
   <p class="estrenos-invitation">Suscríbete al canal y activa la campanilla para no perderte los próximos capítulos.</p>
-  <div class="estrenos-paths"><article class="estrenos-slot estrenos-left" data-premiere="1"><p class="estrenos-arrow">Primer estreno</p>
+  <div class="estrenos-paths"><article class="estrenos-slot estrenos-left" data-premiere="1"><p class="estrenos-arrow wood-carved" aria-label="Primer estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">P</span><span class="wood-letter">r</span><span class="wood-letter">i</span><span class="wood-letter">m</span><span class="wood-letter">e</span><span class="wood-letter">r</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
     <figure class="estrenos-poster"><span class="estrenos-poster-placeholder">Cartel<br>por anunciar</span></figure>
     <div class="estrenos-copy"><h3>Capítulo por anunciar</h3><p class="estrenos-desc">Aquí verás quién nos visita y de qué hablaremos.</p></div>
   </div><a class="btn youtube-watch" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ir al canal de YouTube</span></a></div>
-</article><article class="estrenos-slot estrenos-right" data-premiere="2"><p class="estrenos-arrow">Segundo estreno</p>
+</article><article class="estrenos-slot estrenos-right" data-premiere="2"><p class="estrenos-arrow wood-carved" aria-label="Segundo estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">S</span><span class="wood-letter">e</span><span class="wood-letter">g</span><span class="wood-letter">u</span><span class="wood-letter">n</span><span class="wood-letter">d</span><span class="wood-letter">o</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
     <figure class="estrenos-poster"><span class="estrenos-poster-placeholder">Cartel<br>por anunciar</span></figure>
     <div class="estrenos-copy"><h3>Capítulo por anunciar</h3><p class="estrenos-desc">Aquí verás quién nos visita y de qué hablaremos.</p></div>
