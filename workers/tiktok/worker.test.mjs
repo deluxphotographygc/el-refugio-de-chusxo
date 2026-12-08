@@ -22,7 +22,15 @@ test('owner authorization, single-use state, public read, refresh and account pi
   };
   const call=(path,init)=>worker.fetch(new Request(env.ORIGIN+path,init),env);
   async function start(){
-    const r=await call('/admin/connect',{method:'POST',headers:{Origin:env.ORIGIN},body:new URLSearchParams({password:env.SETUP_PASSWORD})});
+    const view=await call('/admin/connect');
+    assert.equal(view.headers.get('Referrer-Policy'),'same-origin');
+    assert.match(view.headers.get('Set-Cookie'),/HttpOnly; SameSite=Strict/);
+    const cookie=view.headers.get('Set-Cookie').split(';')[0];
+    const challenge=(await view.text()).match(/name="challenge" value="([a-f0-9]{64})"/)[1];
+    const body=new URLSearchParams({password:env.SETUP_PASSWORD,challenge});
+    assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'https://evil.example',Cookie:cookie},body})).status,403);
+    assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'null'},body})).status,403);
+    const r=await call('/admin/connect',{method:'POST',headers:{Origin:'null',Cookie:cookie},body});
     assert.equal(r.status,303);
     const auth=new URL(r.headers.get('Location'));
     const state=auth.searchParams.get('state');

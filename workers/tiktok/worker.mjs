@@ -3,6 +3,7 @@ const HANDLE = 'elrefugiodechusxo';
 const SCOPES = 'user.info.basic,video.list';
 const API = 'https://open.tiktokapis.com';
 const STATE_COOKIE = '__Host-tt-setup';
+const FORM_COOKIE = '__Host-tt-form';
 const SECURITY = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const SITE_ORIGINS = [SITE,'https://www.elrefugiodechusxo.com'];
 const COOKIE_ATTRS = 'Path=/; Secure; HttpOnly; SameSite=Lax';
@@ -43,12 +44,20 @@ export default {async fetch(req,env) {
       return json(await result.json(),result.status,{...cors(req),'Cache-Control':result.ok?'public, max-age=120':'no-store'});
     }
     if(url.pathname==='/admin/connect'&&req.method==='GET'){
+      const challenge=nonce();
       return html(msg('Conectar TikTok','Solo para la persona que administra El Refugio de Chusxo.')+
-        '<form method="post"><label>Clave de configuración <input type="password" name="password" required maxlength="256"></label><button>Continuar a TikTok</button></form>');
+        '<form method="post" action="/admin/connect"><input type="hidden" name="challenge" value="'+challenge+'"><label>Clave de configuración <input type="password" name="password" required maxlength="256"></label><button>Continuar a TikTok</button></form>',
+        200,{'Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
     }
     if(url.pathname==='/admin/connect'&&req.method==='POST'){
-      if(req.headers.get('Origin')!==env.ORIGIN||Number(req.headers.get('Content-Length')??0)>4096) return json({error:'forbidden'},403);
+      const origin=req.headers.get('Origin');
+      if((origin&&origin!=='null'&&origin!==env.ORIGIN)||Number(req.headers.get('Content-Length')??0)>4096) return json({error:'forbidden'},403);
       const form=await req.formData();
+      const challenge=form.get('challenge');
+      if(typeof challenge!=='string'||!validNonce(challenge)||!await equal(challenge,cookie(req,FORM_COOKIE))){
+        return html(msg('Abre de nuevo el formulario','La sesión de configuración no está disponible. Vuelve a abrir la página para continuar.')+
+          '<p><a href="/admin/connect">Volver a conectar TikTok</a></p>',403);
+      }
       if(!await equal(form.get('password'),env.SETUP_PASSWORD)) return html(msg('Clave incorrecta','Vuelve a la página de configuración.'),403);
       const state=nonce();
       const saved=await service(env,'begin',{state});
