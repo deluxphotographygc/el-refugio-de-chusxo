@@ -128,7 +128,7 @@ content:
         type: text
 
   - name: patrocinadores
-    label: Patrocinadores
+    label: Patrocinadores oficiales
     type: collection
     path: content/patrocinadores
     filename: "{primary}.md"
