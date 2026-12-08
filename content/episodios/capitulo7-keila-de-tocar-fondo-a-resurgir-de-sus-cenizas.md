@@ -59,4 +59,5 @@ descripcion: >-
   conversaciones sin filtros.
 imagen: /media/34BA148F-F7A9-4957-B557-E0068780D24A.PNG
 enlace: https://youtu.be/ufNSowhYoDU?si=MU8WIzt1j07kC4Y9
+spotify: https://open.spotify.com/episode/2wWauXtsHcyXP5nqGzRNoN
 ---

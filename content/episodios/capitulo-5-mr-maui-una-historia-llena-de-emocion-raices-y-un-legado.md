@@ -9,4 +9,5 @@ descripcion: >-
   el corazón y sus raíces.
 imagen: /media/A5156615-DFD2-4D2D-A071-98F73DA2E449.PNG
 enlace: https://youtu.be/nq5aYp1Mabk?si=PR-4Mb_9CFWl-bcz
+spotify: https://open.spotify.com/episode/6qdfBxwM1V8IJXBUPvVDz2
 ---

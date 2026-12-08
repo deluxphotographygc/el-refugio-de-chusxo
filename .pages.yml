@@ -28,6 +28,9 @@ content:
       - name: enlace
         label: Enlace del episodio
         type: string
+      - name: spotify
+        label: Enlace del capítulo en Spotify (opcional)
+        type: string
       - name: body
         label: Contenido
         type: rich-text

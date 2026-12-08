@@ -9,4 +9,5 @@ descripcion: >-
   fotografía… va de alma.
 imagen: /media/1F259960-36F6-437D-B840-18D3AB71A3EF.PNG
 enlace: https://youtu.be/XemC3ejGPCI?si=BLFrgy0bX59aHFnf
+spotify: https://open.spotify.com/episode/78jXyr2QeAhWpSAjJkEOGD
 ---

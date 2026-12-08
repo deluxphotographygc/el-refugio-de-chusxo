@@ -10,4 +10,5 @@ descripcion: >-
   en día.
 imagen: /media/D3A5DD2A-003C-463C-A234-7FC0F8694C24.PNG
 enlace: https://youtu.be/1ECmMZteeYs?si=9kIDxsbIkHw8SXqf
+spotify: https://open.spotify.com/episode/6XlBjPcg9LXrFdxgdAyQf7
 ---

@@ -27,4 +27,5 @@ descripcion: >-
   🔔 Suscríbete a El Refugio de Chusxo para no perderte los próximos invitados.
 imagen: /media/FA9FBD29-87B1-471F-8E69-A753B28072D9.PNG
 enlace: https://youtu.be/cKOvSOHKaLY?si=fa8Ym-l_9M7q02Tn
+spotify: https://open.spotify.com/episode/7pmPX1cHnmdhbMqHpbSkfc
 ---

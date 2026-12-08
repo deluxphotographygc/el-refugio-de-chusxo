@@ -1,0 +1,5 @@
+.btn.spotify-listen{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;margin:4px 0;padding:10px 12px;border:1px solid #29df78;border-radius:6px;background:#1ed760;color:#0c1a11;text-decoration:none;vertical-align:middle;line-height:1.2}
+.btn.spotify-listen:hover{background:#5ce991;color:#0c1a11;border-color:#76f6a4;text-decoration:none}
+.btn.spotify-listen:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.spotify-listen-icon{display:block;width:19px;height:19px;flex:none}
+#episodes .spotify-listen{margin-inline-start:4px}

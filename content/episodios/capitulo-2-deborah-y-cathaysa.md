@@ -35,4 +35,5 @@ descripcion: >-
   📲 Instagram: @elrefugiodechusxo
 imagen: /media/61EA6F02-F743-4177-BB78-4CBB62A8EBE0.PNG
 enlace: https://youtu.be/4m8Jf1aovRY?si=_CnTldW4wbOuvqdk
+spotify: https://open.spotify.com/episode/1jxB4GR3IfiGB3z2MSBcyo
 ---
