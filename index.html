@@ -261,6 +261,8 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 @media(min-width:1050px){#collaborators{grid-template-columns:repeat(4,minmax(0,1fr))}}
 :is(#collaborators,#sponsors) .card p{margin-bottom:18px}
 :is(#collaborators,#sponsors) :is(.partner-instagram,.btn){margin-top:auto}
+#galeria .gallery-heading{text-align:center;margin-bottom:28px}
+#galeria .gallery-heading .copy{max-width:57ch;margin-inline:auto;text-wrap:pretty}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -344,7 +346,7 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 <a class="instagram-reader-link" id="instagram-reader-link" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Ver en Instagram</span></a>
 </dialog>
 </div></section>
-<section id="galeria"><div class="wrap"><div class="section-label">Momentos para recordar</div><h2>Fotografías.</h2><div id="photos" class="grid"><div class="empty">Cargando fotografías…</div></div></div></section>
+<section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><div id="photos" class="grid"><div class="empty">Cargando fotografías…</div></div></div></section>
 <section class="dark" id="colaboradores" aria-labelledby="colaboradores-titulo">
   <div class="wrap">
     <div class="section-label">Proyectos que suman</div>
