@@ -2,7 +2,7 @@
 title: "Adrián Ramírez García"
 alias: "Adragar13"
 especialidad: "Creador de contenido · Terror, misterio y fenómenos paranormales"
-entradilla: "Conoceremos cómo nació Adragar13 y a la persona que está detrás de la pantalla."
+entradilla: "Una historia entre el miedo y los sueños."
 fotografia: /media/invitados/adragar13.webp
 publicado: true
 ---
