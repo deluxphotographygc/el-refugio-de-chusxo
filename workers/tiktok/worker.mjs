@@ -23,6 +23,7 @@ const SCOPES = 'user.info.basic,video.list';
 const API = 'https://open.tiktokapis.com';
 const STATE_COOKIE = '__Host-tt-setup';
 const FORM_COOKIE = '__Host-tt-form';
+const PREVIEW_COOKIE = '__Host-tt-preview';
 const SECURITY = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const SITE_ORIGINS = [SITE,'https://www.elrefugiodechusxo.com'];
 const COOKIE_ATTRS = 'Path=/; Secure; HttpOnly; SameSite=Lax';
@@ -42,6 +43,11 @@ async function equal(a,b) {
   return v===0;
 }
 const callbackPath = '/auth/callback';
+const present = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const previewHTML = posts => '<style>body{margin:0;background:#17110e;color:#fff4e5;font:1rem/1.5 system-ui}main{max-width:820px;margin:auto;padding:2rem 1rem}h1{font:2.4rem Georgia;margin:.4em 0}main>a,.small{color:#f2b77b}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{display:block;color:inherit;text-decoration:none;background:#221611;border:1px solid #735336;border-radius:12px;overflow:hidden}.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#2c1e19}.card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:.6rem;line-height:1.35;min-height:2.7em;font-size:.95rem}@media(max-width:550px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>'+
+  '<p class="small">El Refugio de Chusxo · Vista de prueba</p><h1>Detrás de bastidores</h1><p>Últimos '+posts.length+' vídeos públicos de @elrefugiodechusxo, cargados desde TikTok.</p><div class="grid">'+
+  posts.map(p=>'<a class="card" href="'+present(p.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+present(p.cover)+'" alt="" referrerpolicy="no-referrer"><span>'+present(p.title)+'</span></a>').join('')+
+  '</div><p><a class="small" href="'+SITE+'/#making">Volver a la web pública</a></p>';
 function configured(env) {
   return Boolean(env.TIKTOK_CLIENT_KEY && env.TIKTOK_CLIENT_SECRET && env.SETUP_PASSWORD && env.ORIGIN && env.TIKTOK_STATE);
 }
@@ -66,11 +72,18 @@ export default {async fetch(req,env) {
       const result=await service(env,'videos');
       return json(await result.json(),result.status,{...cors(req),'Cache-Control':result.ok?'public, max-age=120':'no-store'});
     }
+    if(url.pathname==='/sandbox/preview'&&req.method==='GET'&&env.ORIGIN.includes('-prueba.')){
+      const session=cookie(req,PREVIEW_COOKIE);
+      const result=validNonce(session)?await service(env,'preview',{session}):null;
+      if(!result?.ok)return html(msg('Vista de prueba','Autoriza el perfil para acceder a la vista de prueba.')+'<p><a href="/admin/connect">Conectar TikTok</a></p>',403,{'X-Robots-Tag':'noindex, nofollow'});
+      const {posts}=await result.json();
+      return html(previewHTML(posts),200,{'X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; img-src https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com https://*.tiktokv.com https://*.byteoversea.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"});
+    }
     if(url.pathname==='/admin/connect'&&req.method==='GET'){
       const challenge=nonce();
       return html(msg('Conectar TikTok','Solo para la persona que administra El Refugio de Chusxo.')+
         '<form method="post" action="/admin/connect"><input type="hidden" name="challenge" value="'+challenge+'"><label>Clave de configuración <input type="password" name="password" required maxlength="256"></label><button>Continuar a TikTok</button></form>',
-        200,{'X-Refugio-Setup-Revision':'6','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
+        200,{'X-Refugio-Setup-Revision':'7','Referrer-Policy':'same-origin','Content-Security-Policy':SECURITY['Content-Security-Policy'].replace("form-action 'self'","form-action 'self' https://www.tiktok.com"),'Set-Cookie':FORM_COOKIE+'='+challenge+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=600'});
     }
     if(url.pathname==='/admin/connect'&&req.method==='POST'){
       const origin=req.headers.get('Origin');
@@ -100,6 +113,15 @@ export default {async fetch(req,env) {
         const {error}=await result.json();
         const notice=Object.hasOwn(SETUP_ERRORS,error)?SETUP_ERRORS[error]:SETUP_ERRORS.service_error;
         return html(msg('Conexión no completada',notice)+'<p><a href="/admin/connect">Volver a conectar TikTok</a></p>',result.status,clear);
+      }
+      if(env.ORIGIN.includes('-prueba.')){
+        const {preview}=await result.json();
+        if(validNonce(preview)){
+          const page=html(msg('Cuenta conectada','Se han verificado los vídeos públicos de @elrefugiodechusxo.')+
+            '<p><a href="/sandbox/preview">Ver los vídeos de la prueba</a></p>',200,clear);
+          page.headers.append('Set-Cookie',PREVIEW_COOKIE+'='+preview+'; '+COOKIE_ATTRS+'; Max-Age=3600');
+          return page;
+        }
       }
       return html(msg('Cuenta conectada','Se han verificado los vídeos públicos de @elrefugiodechusxo.')+
         '<p><a href="'+SITE+'/#making">Volver a Detrás de bastidores</a></p>',200,clear);
@@ -201,13 +223,19 @@ export class TikTokState {
         const account=await token(this.env,{grant_type:'authorization_code',code,redirect_uri:this.env.ORIGIN+callbackPath});
         if(current&&current.openId!==account.openId) throw new Error('unverified_account');
         const posts=await list(account,!current);
-        try {await this.storage.put({account,feed:{posts,until:Date.now()+300000}});}
+        const preview=this.env.ORIGIN.includes('-prueba.')?nonce():null;
+        try {await this.storage.put({account,feed:{posts,until:Date.now()+300000},...(preview?{preview:{session:preview,until:Date.now()+3600000}}:{})});}
         catch {throw new Error('account_storage');}
-        return json({ok:true});
+        return json({ok:true,preview});
       } catch(e) {
         const reason=Object.hasOwn(SETUP_ERRORS,e?.message)?e.message:'service_error';
         return json({error:reason},reason==='unverified_account'||reason==='missing_permissions'?403:502);
       }
+    }
+    if(path==='/preview'&&r.method==='POST'&&this.env.ORIGIN.includes('-prueba.')){
+      const {session}=await r.json(), saved=await this.storage.get('preview');
+      if(!saved||saved.until<Date.now()||!await equal(session,saved.session)) return json({error:'not_found'},403);
+      return this.handle('/videos',new Request('https://internal.invalid/videos'));
     }
     if(path==='/videos'&&r.method==='GET'){
       const now=Date.now(), cached=await this.storage.get('feed');

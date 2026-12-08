@@ -45,7 +45,14 @@ test('owner authorization, single-use state, public read, refresh and account pi
     assert.equal((await call('/admin/connect',{method:'POST',headers:{Origin:'https://evil.example'},body:new URLSearchParams({password:env.SETUP_PASSWORD})})).status,403);
     const [state,cookie]=await start(), cb='/auth/callback?state='+state+'&code=mock_code';
     assert.equal((await call(cb)).status,400);
-    assert.equal((await call(cb,{headers:{Cookie:cookie}})).status,200);
+    const connected=await call(cb,{headers:{Cookie:cookie}});
+    assert.equal(connected.status,200);
+    const previewCookie=connected.headers.getSetCookie().find(c=>c.startsWith('__Host-tt-preview=')).split(';')[0];
+    assert.equal((await call('/sandbox/preview')).status,403);
+    const preview=await call('/sandbox/preview',{headers:{Cookie:previewCookie}});
+    assert.equal(preview.status,200);
+    assert.equal(preview.headers.get('X-Robots-Tag'),'noindex, nofollow');
+    assert.equal((await preview.text()).match(/class="card"/g).length,6);
     assert.equal((await call(cb,{headers:{Cookie:cookie}})).status,400);
     assert.equal(exchanges,1);
     const feed=await call('/api/tiktok',{headers:{Origin:'https://elrefugiodechusxo.com'}});
