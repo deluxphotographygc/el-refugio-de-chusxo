@@ -381,6 +381,31 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 @media(min-width:761px) and (max-width:950px){.listen-platforms .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.listen-platforms .platform-grid{grid-template-columns:1fr}}
 @media(max-width:630px){.episode-route{grid-template-columns:1fr;gap:10px;margin-top:24px}.episode-route .episode-archive-cta,.episode-route .episode-channel-cta{min-height:67px}}
+
+/* IsleñX Wear × El Refugio */
+.islenx-promo{--promo-cream:#fff0d6;--promo-accent:#f0b666;scroll-margin-top:24px;margin-top:30px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,47px);padding:clamp(19px,4vw,36px);border:1px solid #6f6356;border-radius:12px;background:radial-gradient(ellipse at 2% 12%,#56504560,transparent 58%),linear-gradient(130deg,#171716,#151815 70%,#2b2c21);color:var(--promo-cream);box-shadow:0 12px 26px #0006;font-family:Arial,sans-serif}
+.islenx-promo-logo,.islenx-promo-story,.islenx-promo-controls{min-width:0}
+.islenx-promo-logos{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.islenx-promo-logos img{display:block;width:clamp(66px,12vw,93px);height:auto;aspect-ratio:1;object-fit:contain;background:#000;border:1px solid #74695a;border-radius:7px}
+.islenx-promo-logos span{color:var(--promo-accent);font:500 1.17rem/1 Arial,sans-serif}
+.islenx-promo .islenx-promo-eyebrow{margin:0 0 6px;color:var(--promo-accent);font-weight:750;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
+.islenx-promo h3{margin:0;display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap;font:800 clamp(1.18rem,2.4vw,1.55rem)/1.16 Arial,sans-serif}
+.islenx-promo h3 strong{color:var(--promo-cream);font:700 clamp(3rem,7vw,5.25rem)/.95 Georgia,serif;letter-spacing:-.06em;white-space:nowrap}
+.islenx-promo .islenx-promo-description{margin:10px 0 0;color:#e3dacd;font:.94rem/1.55 Arial,sans-serif}
+.islenx-promo-controls{display:grid;gap:9px}
+.islenx-promo-controls label{margin:0;color:var(--promo-cream);font-weight:750;letter-spacing:.09em}
+.islenx-promo-code-row{display:flex;gap:8px;flex-wrap:wrap}
+.islenx-promo-code-row input{min-width:min(100%,170px);flex:1 1 175px;width:auto;border:1px solid #b6a58c;background:#111412;color:var(--promo-cream);min-height:44px;padding:8px 10px;border-radius:6px;letter-spacing:.005em;font:700 clamp(.9rem,2.5vw,1.08rem)/1.2 Arial,sans-serif}
+.islenx-promo .btn{min-height:44px;border-radius:6px;font-size:.8rem;line-height:1.25}
+.islenx-promo .islenx-copy{padding:9px 10px;color:var(--promo-cream);background:#333329;border-color:#a48c6a}
+.islenx-promo .islenx-copy:hover{background:#494232;color:#fff4e1}
+.islenx-copy[hidden]{display:none}
+.islenx-promo .islenx-store{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--promo-accent);color:#211709;border-color:var(--promo-accent);text-align:center}
+.islenx-promo .islenx-store:hover{background:#ffd293;color:#211709}
+.islenx-promo :is(a,button,input):focus-visible{outline:2px solid #fff3da;outline-offset:3px}
+.islenx-promo-status{min-height:1em;font:.75rem/1.35 Arial,sans-serif;color:var(--promo-cream)}
+@media(max-width:680px){.islenx-promo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.islenx-promo-code-row .islenx-copy{flex:1 1 100%}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 </head>
@@ -554,6 +579,27 @@ html:has(.gallery-dialog[open]){overflow:hidden}
         <a class="partner-instagram instagram-reader-link" href="https://www.instagram.com/baratoencanarias/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Conoce Barato en Canarias</span></a>
       </div></article>
     </div>
+    <aside id="descuento-islenx" class="islenx-promo" aria-labelledby="islenx-promo-title">
+      <div class="islenx-promo-story">
+        <div class="islenx-promo-logos">
+          <img src="/media/islenx-wear-logo.jpg" width="150" height="150" loading="lazy" decoding="async" alt="IsleñX Wear">
+          <span aria-hidden="true">×</span>
+          <img src="/media/el-refugio-de-chusxo-logo.webp" width="360" height="360" loading="lazy" decoding="async" alt="El Refugio de Chusxo">
+        </div>
+        <p class="islenx-promo-eyebrow">Una colaboración canaria</p>
+        <h3 id="islenx-promo-title"><strong>10&nbsp;%</strong><span> de descuento en IsleñX Wear</span></h3>
+        <p class="islenx-promo-description">Copia el código de El Refugio, elige lo que te guste y escríbelo al finalizar tu compra.</p>
+      </div>
+      <div class="islenx-promo-controls">
+        <label for="islenx-code">Tu código de descuento</label>
+        <div class="islenx-promo-code-row">
+          <input type="text" id="islenx-code" value="elrefugiodechusxo" readonly spellcheck="false" autocapitalize="off" autocomplete="off">
+          <button type="button" class="btn islenx-copy" id="islenx-copy" hidden>Copiar código</button>
+        </div>
+        <a class="btn islenx-store" href="https://islenxwear.com/" target="_blank" rel="noopener sponsored">Ir a la tienda de IsleñX Wear <span aria-hidden="true">↗</span></a>
+        <span class="islenx-promo-status" id="islenx-status" role="status" aria-live="polite"></span>
+      </div>
+    </aside>
     <aside id="apoya-al-refugio" class="bec-support" aria-labelledby="bec-support-title">
       <div>
         <div class="section-label">Colaboración con Barato en Canarias · BEC Comunidad</div>
@@ -946,10 +992,11 @@ async function renderPartners(folder,target){
 renderPartners('colaboradores','collaborators');
 renderPartners('patrocinadores','sponsors');
 {
- const code=document.getElementById('bec-support-code');
- const copy=document.getElementById('bec-support-copy');
- const status=document.getElementById('bec-support-status');
- if(code&&copy&&status){
+ for(const prefix of ['bec-support','islenx']){
+  const code=document.getElementById(prefix+'-code');
+  const copy=document.getElementById(prefix+'-copy');
+  const status=document.getElementById(prefix+'-status');
+  if(!code||!copy||!status)continue;
   copy.hidden=false;
   copy.addEventListener('click',async()=>{
    try{
