@@ -48,4 +48,5 @@ descripcion: >-
     / deluxphotographygc  
 imagen: /media/1995F8DC-EC88-4544-AC26-CCC16EE7E52B.PNG
 enlace: https://youtu.be/6q17XEE_7sY?si=L6ScZu3e_b5xQ3Hq
+spotify: https://open.spotify.com/episode/6jFxGzntXmzaqQy8Jq8dw3
 ---
