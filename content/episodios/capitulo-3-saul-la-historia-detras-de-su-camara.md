@@ -2,6 +2,7 @@
 title: "Capitulo 3: Saul, la historia detrás de su cámara. "
 numero: 3
 fecha: 2026-05-23
+resumen: "El fotógrafo Saúl Rodríguez cuenta cómo la cámara le ayudó a guardar recuerdos y a encontrar calma en medio de las pérdidas y el miedo."
 descripcion: >-
   Saúl no solo hace fotografías… captura emociones, recuerdos y partes de la
   vida que el tiempo intenta borrar. Una conversación real sobre arte, pérdidas,

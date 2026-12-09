@@ -2,6 +2,7 @@
 title: "Capitulo 6: Tatiana,Aprendí a Brillar cuando dejé de gustarle a todo el Mundo"
 numero: 6
 fecha: 2026-06-13
+resumen: "Tatiana Pérez Santana habla de sus comienzos en el modelaje y el tatuaje, del acoso y de dejar de vivir pendiente de las opiniones ajenas."
 descripcion: >-
   🎙️ TATIANA PÉREZ SANTANA | Modelo, Tatuadora, creadora de contenido y una
   Historia de Superación | El Refugio de Chusxo

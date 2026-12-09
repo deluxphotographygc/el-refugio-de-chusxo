@@ -2,6 +2,7 @@
 title: "Capitulo 1: El refugio y su historia"
 numero: 1
 fecha: 2026-05-09
+resumen: "Suso cuenta cómo la fotografía marcó su vida y por qué creó El Refugio de Chusxo, un podcast de entrevistas nacido en Gran Canaria."
 descripcion: >-
   Bienvenidos al Refugio de Chusxo,  un lugar donde entrevistaremos a diferentes
   invitados donde nos contaran su historia, sus momentos, sus caídas y sobre

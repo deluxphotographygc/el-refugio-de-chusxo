@@ -2,6 +2,7 @@
 title: "Capitulo 4: Ainhoa y su arte"
 numero: 4
 fecha: 2026-05-30
+resumen: "La ilustradora Ainhoa Bordón habla de ansiedad, retratos digitales y de cómo encontró en el dibujo una forma de expresar lo que sentía."
 descripcion: >-
   Bienvenidos a un nuevo capitulo de El Refugio de Chusxo. Hoy entrevistaremos a
   Ainhoa, una chica que desde muy joven a tenido que lidiar con ansiedad y

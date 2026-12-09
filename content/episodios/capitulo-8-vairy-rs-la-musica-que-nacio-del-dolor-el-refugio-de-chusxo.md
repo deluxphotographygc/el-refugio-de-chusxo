@@ -2,6 +2,7 @@
 title: Capítulo 8:VAIRY RS | La música que nació del dolor | El Refugio de Chusxo
 numero: 8
 fecha: 2026-12-06
+resumen: "Vairy RS habla del miedo antes de subir al escenario, de salud mental y de por qué la música se convirtió en su refugio."
 descripcion: >-
   ¿Qué ocurre cuando la música deja de ser un hobby y se convierte en la única
   forma de seguir adelante?

@@ -2,6 +2,7 @@
 title: "Capitulo7: Keila,De tocar fondo a resurgir de sus cenizas"
 numero: 7
 fecha: 2026-06-20
+resumen: "Keila habla de maternidad joven, trastornos de la conducta alimentaria y del lugar que tuvo el fitness al reconstruir su confianza."
 descripcion: >-
   Hay heridas que no se ven… pero que pueden llegar a romperte por dentro.
 

@@ -2,6 +2,7 @@
 title: "Capítulo 17: Patricia Jiménez · La danza del éxito"
 numero: 17
 fecha: 2026-10-17
+resumen: "Patti Jiménez habla de competir en danza oriental, ganar el primer premio amateur en 2024 y convivir con el síndrome del impostor."
 descripcion: >-
   Patti Jiménez repasa su recorrido hasta encontrar su sitio en la danza oriental, incluida la competición regional en la que ganó el primer premio amateur en 2024. También cuenta cómo convive con la inseguridad y el síndrome del impostor, incluso cuando las cosas salen bien.
 imagen: /media/episodios/capitulo-17-patricia-jimenez.webp

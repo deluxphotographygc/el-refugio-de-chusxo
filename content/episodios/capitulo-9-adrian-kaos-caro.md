@@ -2,6 +2,7 @@
 title: "Capitulo 9: Adrian // Kaos Caro"
 numero: 9
 fecha: 2026-07-11
+resumen: "Kaos Caro cuenta qué le hizo elegir el arte y qué hay detrás de esa decisión: disciplina, inseguridades y el esfuerzo de seguir creando."
 descripcion: >-
   Hay personas que no solo crean arte… lo convierten en una forma de sobrevivir.
 

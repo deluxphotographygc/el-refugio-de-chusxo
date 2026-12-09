@@ -2,6 +2,7 @@
 title: "Capítulo 11: Jonkou · Cuando la música te salva"
 numero: 11
 fecha: 2026-08-01
+resumen: "Jonkou habla de cómo la música urbana se convirtió en su refugio y de lo que le costó encontrar su propia voz sin dejar de ser él."
 descripcion: >-
   El artista de música urbana Jonkou cuenta cuándo la música dejó de ser un pasatiempo y se convirtió en su refugio. Hablamos de inseguridades, de amistades que quedaron atrás y de encontrar una voz propia sin dejar de ser uno mismo.
 imagen: /media/episodios/capitulo-11-jonkou.webp

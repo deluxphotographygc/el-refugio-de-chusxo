@@ -2,6 +2,7 @@
 title: "Capítulo 2: Cathaysa y Deborah | Detrás de cada manicura hay una historia"
 numero: 2
 fecha: 2026-05-16
+resumen: "Las manicuristas Cathaysa y Deborah hablan de emprender, criar en solitario y reunir el valor para reabrir un negocio dos años después."
 descripcion: >-
   🔥 ¡NUEVO EPISODIO DE EL REFUGIO DE CHUSXO! 🔥
 

@@ -3,14 +3,14 @@
 <head>
   <meta name="google-site-verification" content="B2xZZf_vEi4Zxw1G50HnXj954PfmdhFT9-JqcPzYXLM" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="El Refugio de Chusxo: historias sin filtros desde Gran Canaria. Entrevistas, personas reales y conversaciones honestas. Descubre el podcast.">
+<meta name="description" content="El Refugio de Chusxo es un podcast de entrevistas de Gran Canaria. Escucha historias reales sobre creatividad, salud mental y cómo volver a empezar.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://elrefugiodechusxo.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="El Refugio de Chusxo">
 <meta property="og:title" content="El Refugio de Chusxo | Podcast en Gran Canaria">
-<meta property="og:description" content="Historias sin filtros desde Gran Canaria. Conoce El Refugio de Chusxo, sus invitados y cada episodio.">
+<meta property="og:description" content="El Refugio de Chusxo es un podcast de entrevistas de Gran Canaria. Escucha historias reales sobre creatividad, salud mental y cómo volver a empezar.">
 <meta property="og:url" content="https://elrefugiodechusxo.com/">
 <meta property="og:image" content="https://elrefugiodechusxo.com/media/el-refugio-de-chusxo-compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://elrefugiodechusxo.com/media/el-refugio-de-chusxo-compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="El Refugio de Chusxo | Podcast oficial">
-<meta name="twitter:description" content="El Refugio de Chusxo: historias sin filtros, entrevistas y personas reales.">
+<meta name="twitter:description" content="El Refugio de Chusxo es un podcast de entrevistas de Gran Canaria. Escucha historias reales sobre creatividad, salud mental y cómo volver a empezar.">
 <meta name="theme-color" content="#11100f">
 <title>El Refugio de Chusxo | Podcast en Gran Canaria</title>
 <link rel="preload" as="image" href="/media/refugio-portada-v1.webp" media="(width > 760px)" fetchpriority="high">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "PodcastSeries",
   "name": "El Refugio de Chusxo",
-  "description": "El Refugio de Chusxo: historias sin filtros desde Gran Canaria. Podcast de entrevistas con personas reales.",
+  "description": "El Refugio de Chusxo es un podcast de entrevistas de Gran Canaria. Escucha historias reales sobre creatividad, salud mental y cómo volver a empezar.",
   "url": "https://elrefugiodechusxo.com/",
   "sameAs": [
     "https://www.instagram.com/elrefugiodechusxo/",
@@ -855,7 +855,7 @@ function isYouTubeChapter(href){
 }
 function card(x,{date='fecha',image='imagen',link='enlace',extra='',chapter=false}={}){
  const img=x[image]||x.fotografia||x.logo||(Array.isArray(x.imagenes)?x.imagenes[0]:'')||'';const href=x[link]||x.video||'';const description=x.descripcion||x.body||x.premio||'';
- const descriptionHtml=description?`<p class="episode-description-preview">${safe(description)}</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">${safe(description)}</p></details>`:'';
+ const descriptionHtml=description?`<p class="episode-description-preview">${safe(chapter?(x.resumen||description):description)}</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">${safe(description)}</p></details>`:'';
  return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title||'')}" loading="lazy">`:''}<div class="card-body"><div class="meta">${safe(x[date]||'')}</div><h3>${safe(x.title||'')}</h3>${descriptionHtml}${extra?`<p>${extra(x)}</p>`:''}${href?`<a class="btn${chapter&&isYouTubeChapter(href)?' youtube-watch':''}" href="${safe(href)}" target="_blank" rel="noopener">${chapter&&isYouTubeChapter(href)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗'}</a>`:''}</div></article>`;
 }
 async function render(folder,target,opts={}){

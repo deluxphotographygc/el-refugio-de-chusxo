@@ -7,10 +7,10 @@ permalink: /episodios.html
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11100f">
-<meta name="description" content="Descubre todos los episodios de El Refugio de Chusxo: entrevistas, historias reales y conversaciones sin filtros desde Gran Canaria.">
+<meta name="description" content="Encuentra los episodios de El Refugio de Chusxo por invitado y tema. Ve las entrevistas en YouTube o escucha los capítulos disponibles en audio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Todos los episodios | El Refugio de Chusxo">
-<meta property="og:description" content="El archivo de entrevistas e historias sin filtros de El Refugio, desde Gran Canaria.">
+<meta property="og:description" content="Encuentra los episodios de El Refugio de Chusxo por invitado y tema. Ve las entrevistas en YouTube o escucha los capítulos disponibles en audio.">
 <meta property="og:url" content="https://elrefugiodechusxo.com/episodios.html">
 <meta property="og:image" content="https://elrefugiodechusxo.com/media/el-refugio-de-chusxo-compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -39,6 +39,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:.
 <link rel="stylesheet" href="/spotify-listen.css">
 <link rel="canonical" href="https://elrefugiodechusxo.com/episodios.html">
 <link rel="stylesheet" href="/episode-audio-platforms.css">
+<meta name="twitter:description" content="Encuentra los episodios de El Refugio de Chusxo por invitado y tema. Ve las entrevistas en YouTube o escucha los capítulos disponibles en audio.">
 </head>
 <body>
 <header><div class="wrap archive-nav"><a class="brand" href="/">El Refugio <span>de Chusxo</span></a><a class="archive-home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Volver al inicio</span></a></div></header>
@@ -110,7 +111,7 @@ async function load(){
   const items=await publishedEpisodes()||await remoteEpisodes();
   items.sort((a,b)=>Number(a.numero||0)-Number(b.numero||0));
   if(!items.length)return;
-  el.innerHTML=items.map(x=>{const filenameSlug=(x._filename||'').replace(/\.md$/i,'');const slug=filenameSlug==='capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo'?'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor':filenameSlug;const desc=safe(x.descripcion||'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2>'+(desc?'<p class="description-preview">'+desc+'</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">'+desc+'</p></details>':'')+'<a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn'+(isYouTubeChapter(x.enlace)?' youtube-watch':'')+'" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">'+(isYouTubeChapter(x.enlace)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗')+'</a>':'')+spotifyEpisodeButton(x.spotify)+moreEpisodeAudio(x.apple,x.ivoox)+'</div></article>';}).join('');
+  el.innerHTML=items.map(x=>{const filenameSlug=(x._filename||'').replace(/\.md$/i,'');const slug=filenameSlug==='capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo'?'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor':filenameSlug;const desc=safe(x.descripcion||'');const preview=safe(x.resumen||x.descripcion||'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2>'+(desc?'<p class="description-preview">'+preview+'</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">'+desc+'</p></details>':'')+'<a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn'+(isYouTubeChapter(x.enlace)?' youtube-watch':'')+'" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">'+(isYouTubeChapter(x.enlace)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗')+'</a>':'')+spotifyEpisodeButton(x.spotify)+moreEpisodeAudio(x.apple,x.ivoox)+'</div></article>';}).join('');
  }catch(e){/* Keep the accessible static links. */}
 }
 load();
