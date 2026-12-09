@@ -28,4 +28,6 @@ descripcion: >-
 imagen: /media/FA9FBD29-87B1-471F-8E69-A753B28072D9.PNG
 enlace: https://youtu.be/cKOvSOHKaLY?si=fa8Ym-l_9M7q02Tn
 spotify: https://open.spotify.com/episode/7pmPX1cHnmdhbMqHpbSkfc
+apple: "https://podcasts.apple.com/es/podcast/capitulo-6-tatiana-aprend%C3%AD-a-brillar-cuando-dej%C3%A9/id6843795256?i=1000806060092"
+ivoox: "https://www.ivoox.com/capitulo-6-tatiana-aprendi-a-brillar-cuando-deje-audios-mp3_rf_184926969_1.html"
 ---

@@ -60,4 +60,6 @@ descripcion: >-
 imagen: /media/34BA148F-F7A9-4957-B557-E0068780D24A.PNG
 enlace: https://youtu.be/ufNSowhYoDU?si=MU8WIzt1j07kC4Y9
 spotify: https://open.spotify.com/episode/2wWauXtsHcyXP5nqGzRNoN
+apple: "https://podcasts.apple.com/es/podcast/capitulo-7-de-tocar-fondo-a-resurgir-de-sus/id6843795256?i=1000806060145"
+ivoox: "https://www.ivoox.com/capitulo-7-de-tocar-fondo-a-resurgir-de-audios-mp3_rf_184926968_1.html"
 ---

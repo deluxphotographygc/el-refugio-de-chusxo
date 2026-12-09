@@ -10,4 +10,6 @@ descripcion: >-
 imagen: /media/A5156615-DFD2-4D2D-A071-98F73DA2E449.PNG
 enlace: https://youtu.be/nq5aYp1Mabk?si=PR-4Mb_9CFWl-bcz
 spotify: https://open.spotify.com/episode/6qdfBxwM1V8IJXBUPvVDz2
+apple: "https://podcasts.apple.com/es/podcast/capitulo-5-mr-maui-donde-nace-el-ritmo/id6843795256?i=1000806059930"
+ivoox: "https://www.ivoox.com/capitulo-5-mr-maui-donde-nace-ritmo-audios-mp3_rf_184926970_1.html"
 ---

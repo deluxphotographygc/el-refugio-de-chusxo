@@ -49,4 +49,6 @@ descripcion: >-
 imagen: /media/1995F8DC-EC88-4544-AC26-CCC16EE7E52B.PNG
 enlace: https://youtu.be/6q17XEE_7sY?si=L6ScZu3e_b5xQ3Hq
 spotify: https://open.spotify.com/episode/6jFxGzntXmzaqQy8Jq8dw3
+apple: "https://podcasts.apple.com/es/podcast/capitulo-8-vairy-rs-la-m%C3%BAsica-que-naci%C3%B3-del-dolor-el/id6843795256?i=1000806463078"
+ivoox: "https://www.ivoox.com/capitulo-8-vairy-rs-la-musica-nacio-audios-mp3_rf_185065238_1.html"
 ---

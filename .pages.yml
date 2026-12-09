@@ -31,6 +31,12 @@ content:
       - name: spotify
         label: Enlace del capítulo en Spotify (opcional)
         type: string
+      - name: apple
+        label: Enlace del capítulo en Apple Podcasts (opcional)
+        type: string
+      - name: ivoox
+        label: Enlace del capítulo en iVoox (opcional)
+        type: string
       - name: body
         label: Contenido
         type: rich-text

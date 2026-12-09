@@ -11,4 +11,6 @@ descripcion: >-
 imagen: /media/D3A5DD2A-003C-463C-A234-7FC0F8694C24.PNG
 enlace: https://youtu.be/1ECmMZteeYs?si=9kIDxsbIkHw8SXqf
 spotify: https://open.spotify.com/episode/6XlBjPcg9LXrFdxgdAyQf7
+apple: "https://podcasts.apple.com/es/podcast/capitulo-4-ainhoa-y-su-arte/id6843795256?i=1000806060071"
+ivoox: "https://www.ivoox.com/capitulo-4-ainhoa-su-arte-audios-mp3_rf_184926971_1.html"
 ---

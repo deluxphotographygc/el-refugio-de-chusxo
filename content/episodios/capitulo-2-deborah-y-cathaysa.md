@@ -36,4 +36,6 @@ descripcion: >-
 imagen: /media/61EA6F02-F743-4177-BB78-4CBB62A8EBE0.PNG
 enlace: https://youtu.be/4m8Jf1aovRY?si=_CnTldW4wbOuvqdk
 spotify: https://open.spotify.com/episode/1jxB4GR3IfiGB3z2MSBcyo
+apple: "https://podcasts.apple.com/es/podcast/capitulo-2-cathaysa-y-deborah-el-arte-de-la-manicura/id6843795256?i=1000806060117"
+ivoox: "https://www.ivoox.com/capitulo-2-cathaysa-deborah-el-arte-de-audios-mp3_rf_184926973_1.html"
 ---

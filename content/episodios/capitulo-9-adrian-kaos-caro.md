@@ -46,4 +46,6 @@ descripcion: >-
 imagen: /media/66CDB3F2-15A6-4DBC-96CB-840E28D9C8F9.PNG
 enlace: https://youtu.be/881wygXWoAI?si=9M6Y8Dw9vtSIXJeX
 spotify: https://open.spotify.com/episode/5HcegUpiTTL1wB7pxHBu93
+apple: "https://podcasts.apple.com/es/podcast/capitulo-9-adrian-kaos-caro/id6843795256?i=1000806618380"
+ivoox: "https://www.ivoox.com/capitulo-9-adrian-kaos-caro-audios-mp3_rf_185128083_1.html"
 ---

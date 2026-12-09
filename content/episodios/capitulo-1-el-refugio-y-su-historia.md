@@ -11,4 +11,6 @@ descripcion: >-
 imagen: /media/39506B24-5D7D-418B-A7E8-B0E80CDA857B.PNG
 enlace: https://youtu.be/tkL-UIk3sy4?si=FvXg_menvjw8-Azd
 spotify: https://open.spotify.com/episode/4DydQ10QUqRZVUSWlqTkRX
+apple: "https://podcasts.apple.com/es/podcast/capitulo-1-el-refugio-y-su-historia/id6843795256?i=1000806059891"
+ivoox: "https://www.ivoox.com/capitulo-1-el-refugio-su-historia-audios-mp3_rf_184926974_1.html"
 ---

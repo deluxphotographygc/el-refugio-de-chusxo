@@ -10,7 +10,7 @@ permalink: /episodios-publicados.json
     {%- assign src_file = p.path | split: '/' | last -%}
     {%- if src_file != 'README.md' -%}
       {{- comma -}}
-      {"_filename":{{ src_file | jsonify }},"title":{{ p.title | jsonify }},"numero":{{ p.numero | jsonify }},"fecha":{{ p.fecha | jsonify }},"imagen":{{ p.imagen | jsonify }},"enlace":{{ p.enlace | jsonify }},"spotify":{{ p.spotify | jsonify }},"descripcion":{{ p.descripcion | jsonify }},"body":{{ p.content | strip_html | strip | jsonify }}}
+      {"_filename":{{ src_file | jsonify }},"title":{{ p.title | jsonify }},"numero":{{ p.numero | jsonify }},"fecha":{{ p.fecha | jsonify }},"imagen":{{ p.imagen | jsonify }},"enlace":{{ p.enlace | jsonify }},"spotify":{{ p.spotify | jsonify }},"apple":{{ p.apple | jsonify }},"ivoox":{{ p.ivoox | jsonify }},"descripcion":{{ p.descripcion | jsonify }},"body":{{ p.content | strip_html | strip | jsonify }}}
       {%- assign comma = ',' -%}
     {%- endif -%}
   {%- endif -%}
