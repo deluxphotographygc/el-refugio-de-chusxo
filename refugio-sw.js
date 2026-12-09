@@ -1,0 +1,4 @@
+// No se almacenan páginas, solicitudes privadas ni respuestas con datos de usuarios.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.mode==='navigate'&&u.origin===self.location.origin&&u.pathname==='/'){e.respondWith(fetch(e.request).catch(()=>new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>El Refugio</title><body style="background:#11100f;color:#f3eadc;font:18px system-ui;padding:30px"><h1>El Refugio de Chusxo</h1><p>No hay conexión. Vuelve a abrir la aplicación cuando tengas internet.</p></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})))}});
