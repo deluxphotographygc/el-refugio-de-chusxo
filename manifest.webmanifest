@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "El Refugio de Chusxo",
+  "short_name": "El Refugio",
+  "description": "Historias sin filtros desde Gran Canaria",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#11100f",
+  "background_color": "#11100f",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/media/el-refugio-de-chusxo-logo.webp",
+      "sizes": "360x360",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
