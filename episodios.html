@@ -1,9 +1,23 @@
+---
+layout: null
+permalink: /episodios.html
+---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11100f">
 <meta name="description" content="Descubre todos los episodios de El Refugio de Chusxo: entrevistas, historias reales y conversaciones sin filtros desde Gran Canaria.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Todos los episodios | El Refugio de Chusxo">
+<meta property="og:description" content="El archivo de entrevistas e historias sin filtros de El Refugio, desde Gran Canaria.">
+<meta property="og:url" content="https://elrefugiodechusxo.com/episodios.html">
+<meta property="og:image" content="https://elrefugiodechusxo.com/media/el-refugio-de-chusxo-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La cabaña de El Refugio de Chusxo. Historias sin filtros, podcast en Gran Canaria.">
+<meta name="twitter:image" content="https://elrefugiodechusxo.com/media/el-refugio-de-chusxo-compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>Todos los episodios | El Refugio de Chusxo</title>
 <style>
 :root{--bg:#11100f;--panel:#1b1917;--cream:#f3eadc;--muted:#b9ad9e;--gold:#d4a65f;--line:#39332d}
@@ -19,6 +33,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:.
 .archive-home svg{width:17px;height:17px;flex:none}
 .archive-home:hover{background:var(--gold);color:var(--bg)}
 .archive-home:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.archive-static{grid-column:1/-1;margin:0;padding:12px 12px 12px 32px;columns:2;column-gap:35px}.archive-static li{padding:5px 0;break-inside:avoid}.archive-static a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}.archive-static a:hover{color:var(--gold)}@media(max-width:670px){.archive-static{columns:1}}
 </style>
 <link rel="stylesheet" href="/youtube-watch.css">
 <link rel="stylesheet" href="/spotify-listen.css">
@@ -26,7 +41,19 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:.
 </head>
 <body>
 <header><div class="wrap archive-nav"><a class="brand" href="/">El Refugio <span>de Chusxo</span></a><a class="archive-home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>Volver al inicio</span></a></div></header>
-<main class="wrap"><div class="eyebrow">El archivo del refugio</div><h1>Todos los episodios.</h1><p class="intro">Bienvenido al archivo de El Refugio de Chusxo, un podcast de entrevistas creado en Gran Canaria para escuchar las historias que hay detrás de cada persona. Aquí encontrarás conversaciones cercanas, experiencias de vida y relatos contados sin máscaras ni filtros. Cada invitado comparte su recorrido, sus aprendizajes, sus dificultades y aquello que le hace único. Si buscas un podcast en Gran Canaria con entrevistas humanas, temas que invitan a reflexionar y voces diferentes, este es tu lugar. Explora los capítulos, descubre nuevas perspectivas y vuelve a escuchar esas historias que merecen quedarse contigo.</p><h2 class="archive-heading">Historias, entrevistas y conversaciones sin filtros</h2><p class="archive-copy">El Refugio es un espacio para conocer a artistas, creadores, profesionales y personas con mucho que contar. Los episodios abordan proyectos personales, creatividad, superación, cultura, emociones y experiencias cotidianas. Puedes ver cada capítulo desde su ficha y acceder directamente al vídeo para disfrutar de la conversación completa.</p><div id="episodes" class="grid"><div class="empty">Cargando episodios…</div></div></main>
+<main class="wrap"><div class="eyebrow">El archivo del refugio</div><h1>Todos los episodios.</h1><p class="intro">Bienvenido al archivo de El Refugio de Chusxo, un podcast de entrevistas creado en Gran Canaria para escuchar las historias que hay detrás de cada persona. Aquí encontrarás conversaciones cercanas, experiencias de vida y relatos contados sin máscaras ni filtros. Cada invitado comparte su recorrido, sus aprendizajes, sus dificultades y aquello que le hace único. Si buscas un podcast en Gran Canaria con entrevistas humanas, temas que invitan a reflexionar y voces diferentes, este es tu lugar. Explora los capítulos, descubre nuevas perspectivas y vuelve a escuchar esas historias que merecen quedarse contigo.</p><h2 class="archive-heading">Historias, entrevistas y conversaciones sin filtros</h2><p class="archive-copy">El Refugio es un espacio para conocer a artistas, creadores, profesionales y personas con mucho que contar. Los episodios abordan proyectos personales, creatividad, superación, cultura, emociones y experiencias cotidianas. Puedes ver cada capítulo desde su ficha y acceder directamente al vídeo para disfrutar de la conversación completa.</p><div id="episodes" class="grid">{% assign archivos = site.pages | where_exp: "p", "p.numero != nil" | sort: "numero" %}
+<ul class="archive-static" aria-label="Fichas de los episodios">
+{% for p in archivos %}
+  {% assign directorio = p.path | split: '/' | slice: 0, 2 | join: '/' %}
+  {% if directorio == 'content/episodios' and p.title and p.publicado != false and p.disponible != false %}
+    {% assign slug = p.path | split: '/' | last | remove: '.md' %}
+    {% if slug == 'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo' %}{% assign slug = 'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor' %}{% endif %}
+    {% assign ficha = '/episodios/' | append: slug | append: '.html' %}
+    {% assign publicado = site.static_files | where: "path", ficha | first %}
+    {% if publicado %}<li><a href="{{ ficha | escape }}">{{ p.title | escape }}</a></li>{% endif %}
+  {% endif %}
+{% endfor %}
+</ul></div></main>
 <footer><div class="wrap">© <span id="year"></span> El Refugio de Chusxo · <a href="/">Volver a la página principal</a></div></footer>
 <script>
 const OWNER='deluxphotographygc',REPO='el-refugio-de-chusxo',BRANCH='main';
@@ -74,9 +101,9 @@ async function load(){
  try{
   const items=await publishedEpisodes()||await remoteEpisodes();
   items.sort((a,b)=>Number(a.numero||0)-Number(b.numero||0));
-  if(!items.length){el.innerHTML='<div class="empty">Todavía no hay episodios publicados.</div>';return;}
+  if(!items.length)return;
   el.innerHTML=items.map(x=>{const filenameSlug=(x._filename||'').replace(/\.md$/i,'');const slug=filenameSlug==='capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor-el-refugio-de-chusxo'?'capitulo-8-vairy-rs-la-musica-que-nacio-del-dolor':filenameSlug;const desc=safe(x.descripcion||'');return '<article class="card">'+(x.imagen?'<a href="/episodios/'+safe(slug)+'.html"><img src="'+safe(x.imagen)+'" alt="'+safe(x.title||'')+'" loading="lazy"></a>':'')+'<div class="body"><div class="meta">'+safe(x.fecha||'')+'</div><h2><a href="/episodios/'+safe(slug)+'.html">'+safe(x.title||'')+'</a></h2>'+(desc?'<p class="description-preview">'+desc+'</p><details class="description-more"><summary>LEER DESCRIPCIÓN COMPLETA</summary><p class="full-description">'+desc+'</p></details>':'')+'<a class="btn" href="/episodios/'+safe(slug)+'.html">VER FICHA DEL EPISODIO ↗</a>'+(x.enlace?' <a class="btn'+(isYouTubeChapter(x.enlace)?' youtube-watch':'')+'" href="'+safe(x.enlace)+'" target="_blank" rel="noopener">'+(isYouTubeChapter(x.enlace)?youtubeChapterIcon+'<span>VER CAPÍTULO</span>':'VER ENTREVISTA COMPLETA ↗')+'</a>':'')+spotifyEpisodeButton(x.spotify)+'</div></article>';}).join('');
- }catch(e){el.innerHTML='<div class="empty">No se han podido cargar los episodios. Vuelve a intentarlo más tarde.</div>';}
+ }catch(e){/* Keep the accessible static links. */}
 }
 load();
 </script>
