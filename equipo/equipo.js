@@ -1,0 +1,177 @@
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const show = (id, on) => { $(id).hidden = !on; };
+const tell = (s = '') => { $('status').textContent = s; };
+const node = (tag, text, cls) => { const el = document.createElement(tag); if (text) el.textContent = text; if (cls) el.className = cls; return el; };
+const url = 'https://diebzfdswsucuipkxaol.supabase.co';
+const key = 'sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5';
+if (!window.supabase?.createClient) { tell('No se pudo cargar el acceso. Recarga la página para volver a intentarlo.'); return; }
+const db = window.supabase.createClient(url, key, {auth:{storageKey:'refugio-equipo-v1'},global:{fetch:(u,o)=>fetch(u,{...o,cache:'no-store'})}});
+const intro = new URLSearchParams(location.hash.slice(1)).get('type');
+let user = null, member = null, epoch=0, guests=[], events=[], selected='', monthVersion=0, edit=null;
+const now = new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary'}).format(new Date());
+let [year, month] = now.startsWith('2026') ? [2027,1] : now.split('-').map(Number);
+const pad = n => String(n).padStart(2,'0');
+const iso = (y,m,d) => y+'-'+pad(m)+'-'+pad(d);
+const dateText = value => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+const guestStates=['Por contactar','Contactado','Confirmado','Grabado','Archivado'];
+const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
+const types=['Grabación','Publicación'];
+function clearData() {
+ guests=[]; events=[]; selected=''; edit=null; monthVersion++; 
+ ['guest-list','event-list','calendar','fields'].forEach(id=>$(id).replaceChildren());
+ $('member').textContent=''; $('query').value=''; $('type-filter').value='';
+ if($('edit').open)$('edit').close();
+}
+async function authView(session, setPassword = false) {
+ const change = ++epoch;
+ member=null; user=session?.user?.id??null; clearData();
+ ['login','workspace','setpass'].forEach(id=>show(id,false));
+ if(!user){tell('');show('login',true);return;}
+ tell('Comprobando los permisos del equipo…');
+ try {
+  const {data,error}=await db.from('refugio_miembros').select('nombre').eq('usuario',user).maybeSingle();
+  if(change!==epoch)return;
+  if(error)throw error;
+  if(!data){user=null;await db.auth.signOut({scope:'local'});if(change!==epoch)return;user=null;show('login',true);tell('Esta cuenta aún no tiene permiso para entrar en el equipo.');return;}
+  member=data.nombre;
+  if(setPassword){tell('');show('setpass',true);return;}
+  $('member').textContent='Sesión de '+member;show('workspace',true);
+  await loadAll(change);
+ }catch{if(change===epoch){show('login',true);tell('No pude comprobar el acceso. Vuelve a intentarlo.');}}
+}
+async function loadAll(change = epoch) {
+ if(!member)return;
+ tell('Cargando agenda y fichas…');
+ const g=await db.from('refugio_invitados').select('id,nombre,telefono,correo,redes,estado,observaciones,anotaciones').order('nombre').limit(1000);
+ if(change!==epoch)return;
+ if(g.error){tell('No se pudieron cargar las fichas. Pulsa Actualizar para intentarlo de nuevo.');return;}
+ guests=g.data;renderGuests();
+ await loadEvents();
+}
+async function loadEvents() {
+ if(!member)return;
+ const rev=++monthVersion, end = new Date(Date.UTC(year,month,1));
+ const q=await db.from('refugio_agenda').select('id,titulo,fecha,hora,tipo,estado,invitado').gte('fecha',iso(year,month,1)).lt('fecha',iso(end.getUTCFullYear(),end.getUTCMonth()+1,1)).order('fecha').order('hora',{nullsFirst:false});
+ if(rev!==monthVersion||!member)return;
+ if(q.error){tell('No se pudo cargar el mes. Pulsa Actualizar.');return;}
+ events=q.data;renderCalendar();tell('');
+}
+function renderCalendar(focusDay='') {
+ const filter=$('type-filter').value;
+ const visible=events.filter(e=>!filter||e.tipo===filter);
+ const marked=new Set(visible.map(e=>e.fecha));
+ const cal=$('calendar');cal.replaceChildren();
+ $('month-label').textContent=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,1)));
+ for(const s of ['L','M','X','J','V','S','D'])cal.append(node('span',s,'cal-label'));
+ const offset=(new Date(Date.UTC(year,month-1,1)).getUTCDay()+6)%7;
+ for(let i=0;i<offset;i++)cal.append(node('span'));
+ const last=new Date(Date.UTC(year,month,0)).getUTCDate();
+ for(let d=1;d<=last;d++){
+  const day=iso(year,month,d), b=node('button',String(d),marked.has(day)?'marked':'');
+  b.type='button';b.setAttribute('aria-pressed',String(day===selected));b.setAttribute('aria-label',dateText(day)+(marked.has(day)?', con actividad':''));
+  b.dataset.day=day;b.addEventListener('click',()=>{selected=selected===day?'':day;renderCalendar(day);});cal.append(b);
+ }
+ if(focusDay)cal.querySelector('[data-day="'+focusDay+'"]')?.focus({preventScroll:true});
+ const list=$('event-list');list.replaceChildren();
+ const rows=visible.filter(e=>!selected||e.fecha===selected);
+ if(!rows.length)list.append(node('li', selected?'No hay fechas para este día.':'No hay fechas para este mes.'));
+ for(const e of rows) {
+  const guest=guests.find(g=>g.id===e.invitado);
+  list.append(record(e.titulo,[dateText(e.fecha),e.hora?.slice(0,5),e.tipo,e.estado,guest?.nombre],()=>openEditor('event',e)));
+ }
+}
+function record(title, details, open) {
+ const li=node('li'), copy=node('div'), b=node('button','Abrir','small');
+ copy.append(node('strong',title),node('small',details.filter(Boolean).join(' · ')));
+ b.type='button';b.setAttribute('aria-label','Abrir '+title);b.addEventListener('click',open);
+ li.append(copy,b);return li;
+}
+function renderGuests() {
+ const normalize=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const search=normalize($('query').value.trim()), l=$('guest-list');l.replaceChildren();
+ const filtered=guests.filter(g=>normalize(g.nombre).includes(search));
+ if(!filtered.length)l.append(node('li',search?'No hay coincidencias.':'Todavía no hay invitados guardados.'));
+ for(const g of filtered)l.append(record(g.nombre,[g.estado],()=>openEditor('guest',g)));
+}
+function field(name,label,options={}) {
+ const l=node('label',label); let el;
+ if(options.choices){
+  el=node('select');for(const opt of options.choices){const [label,value]=Array.isArray(opt)?opt:[opt,opt];const o=node('option',label);o.value=value;el.append(o);}
+ }else if(options.textarea){el=node('textarea');el.rows=3;}
+ else{el=node('input');el.type=options.type||'text';}
+ el.name=name;el.required=!!options.required;if(options.max)el.maxLength=options.max;
+ if(options.value!=null)el.value=options.value;
+ l.append(el);$('fields').append(l);
+}
+function openEditor(type,row={}) {
+ if(!member)return;
+ edit={type,id:row.id||null};
+ $('edit-title').textContent=type==='guest'?(row.id?'Ficha del invitado':'Nuevo invitado'):(row.id?'Editar fecha':'Añadir fecha');
+ $('editor-status').textContent='';$('fields').replaceChildren(); 
+ if(type==='guest'){
+  field('nombre','Nombre',{value:row.nombre,required:true,max:160});
+  field('telefono','Teléfono',{value:row.telefono,type:'tel',max:40});
+  field('correo','Correo',{value:row.correo,type:'email',max:254});
+  field('redes','Redes sociales',{value:row.redes,textarea:true,max:500});
+  field('estado','Estado',{value:row.estado,choices:guestStates});
+  field('observaciones','Observaciones',{value:row.observaciones,textarea:true,max:3000});
+  field('anotaciones','Anotaciones internas',{value:row.anotaciones,textarea:true,max:6000});
+ }else{
+  field('titulo','Título',{value:row.titulo,required:true,max:180});
+  field('fecha','Fecha',{value:row.fecha||selected||iso(year,month,1),type:'date',required:true});
+  field('hora','Hora (Canarias)',{value:row.hora?.slice(0,5),type:'time'});
+  field('tipo','Tipo',{value:row.tipo,choices:types});field('estado','Estado',{value:row.estado,choices:eventStates});
+  field('invitado','Invitado',{value:row.invitado??'',choices:[['Sin asignar',''],...guests.map(g=>[g.nombre,g.id])]});
+ }
+ $('edit').showModal();
+}
+$('edit-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!edit||!member)return;
+ const {type,id}=edit,f=e.currentTarget, b=f.querySelector('button[type=submit]');
+ const row=Object.fromEntries(Array.from(new FormData(f),([k,v])=>[k,String(v).trim()]));
+ if(type==='event'){row.hora ||= null;row.invitado ||= null;}
+ if(!(row.nombre||row.titulo)){ $('editor-status').textContent='Escribe un nombre o título.';return; }
+ b.disabled=true;$('editor-status').textContent='Guardando…';
+ try{
+  const tbl=db.from(type==='guest'?'refugio_invitados':'refugio_agenda');
+  const q=id?tbl.update(row).eq('id',id):tbl.insert(row);
+  const {data,error}=await q.select('id').single();
+  if(error||!data)throw error||Error('Sin confirmación');
+  $('edit').close();if(type==='event'){[year,month]=row.fecha.split('-').map(Number);selected=row.fecha;}
+  await loadAll();
+ }catch{$('editor-status').textContent='No se guardó. Comprueba los campos o vuelve a intentarlo.';}
+ finally{b.disabled=false;}
+});
+$('cancel').addEventListener('click',()=>$('edit').close());
+$('signin').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;tell('Iniciando sesión…');
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});
+  f.elements.password.value='';if(error)throw error;
+  await authView(data.session);
+ }catch{tell('No se pudo entrar. Revisa tu correo y contraseña.');}
+ finally{b.disabled=false;}
+});
+$('setform').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.currentTarget,b=f.querySelector('button');b.disabled=true;
+ try{
+  const {error}=await db.auth.updateUser({password:f.elements.password.value});f.elements.password.value='';
+  if(error)throw error;const {data}=await db.auth.getSession();await authView(data.session);
+ }catch{tell('No se pudo guardar la contraseña. Prueba otra de al menos 12 caracteres.');}
+ finally{b.disabled=false;}
+});
+$('signout').addEventListener('click',async()=>{await authView(null);await db.auth.signOut({scope:'local'});});
+$('refresh').addEventListener('click',()=>loadAll());
+for(const [id,panel] of [['show-agenda','agenda'],['show-invitados','invitados']]){
+ $(id).addEventListener('click',()=>{for(const other of ['agenda','invitados']){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}});
+}
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{const d=new Date(Date.UTC(year,month-1+delta,1));year=d.getUTCFullYear();month=d.getUTCMonth()+1;selected='';events=[];renderCalendar();void loadEvents();});
+$('type-filter').addEventListener('change',()=>renderCalendar());
+$('query').addEventListener('input',renderGuests);
+$('new-event').addEventListener('click',()=>openEditor('event'));
+$('new-guest').addEventListener('click',()=>openEditor('guest'));
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&user)void authView(null);if(event==='PASSWORD_RECOVERY')setTimeout(()=>authView(session,true),0);});
+db.auth.getSession().then(({data,error})=>{if(error){show('login',true);tell('No se pudo comprobar la sesión.');return;}void authView(data.session,intro==='invite'||intro==='recovery');}).catch(()=>{show('login',true);tell('No se pudo comprobar la sesión.');});
+})();
