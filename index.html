@@ -454,8 +454,8 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="El Refugio">
 <style>#refugio-install[hidden]{display:none!important}#refugio-install-dialog{width:min(440px,90%);background:var(--panel);color:var(--cream);border:1px solid var(--gold);padding:24px;border-radius:12px;font:1rem/1.6 Arial,sans-serif}#refugio-install-dialog::backdrop{background:#000a}#refugio-install-dialog h3{color:var(--gold);margin-top:0}</style>
-<link rel="stylesheet" href="/opiniones.css?v=1">
-<script src="/opiniones.js?v=1" defer></script>
+<link rel="stylesheet" href="/opiniones.css?v=2">
+<script src="/opiniones.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="wrap"><nav class="site-nav" aria-label="Navegación principal"><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><a class="team-entry" href="/equipo/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Acceso equipo</a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#estrenos">Estrenos</a><a href="#opiniones">Opiniones</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
@@ -537,18 +537,22 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 </article></div>
 </div>
 </section>
-<section id="opiniones" class="dark" aria-labelledby="opiniones-title"><div class="wrap">
-<div class="review-heading"><div class="section-label">Desde el sofá y desde casa</div><h2 id="opiniones-title">El Refugio, según tú.</h2><p>Si te has sentado en nuestro sofá o nos has visto desde casa, cuéntanos qué te pareció. También queremos saber qué podemos mejorar.</p></div>
-<div class="review-grid"><div class="review-panel"><h3>Deja tu valoración</h3>
-<form id="review-form" aria-describedby="review-note"><fieldset><legend>¿Cómo conoces el Refugio?</legend><div class="review-roles"><label><input type="radio" name="perfil" value="invitado" required> He pasado como invitado/a</label><label><input type="radio" name="perfil" value="publico" required> He visto el podcast</label></div></fieldset>
-<fieldset><legend>Tu valoración</legend><div class="review-stars" id="review-stars"><label><input type="radio" name="estrellas" value="1" required aria-label="1 estrella"><span aria-hidden="true">★</span></label><label><input type="radio" name="estrellas" value="2" required aria-label="2 estrellas"><span aria-hidden="true">★</span></label><label><input type="radio" name="estrellas" value="3" required aria-label="3 estrellas"><span aria-hidden="true">★</span></label><label><input type="radio" name="estrellas" value="4" required aria-label="4 estrellas"><span aria-hidden="true">★</span></label><label><input type="radio" name="estrellas" value="5" required aria-label="5 estrellas"><span aria-hidden="true">★</span></label></div></fieldset>
+<section id="opiniones" aria-labelledby="opiniones-title"><div class="wrap">
+<div class="review-invite">
+<div class="section-label">Desde el sofá y desde casa</div><h2 id="opiniones-title">El Refugio, según tú.</h2><p class="review-intro">¿Te sentaste en el sofá o viste el podcast desde casa? Cuéntanos qué te pareció.</p>
+<form id="review-form" aria-describedby="review-note">
+<fieldset class="review-rating"><legend>¿Cuántas estrellas le das?</legend><div class="review-stars" id="review-stars"><label class="review-star"><input type="radio" name="estrellas" value="1" required aria-label="1 estrella"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.5-4.4 6.3-.9Z"/></svg></label><label class="review-star"><input type="radio" name="estrellas" value="2" required aria-label="2 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.5-4.4 6.3-.9Z"/></svg></label><label class="review-star"><input type="radio" name="estrellas" value="3" required aria-label="3 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.5-4.4 6.3-.9Z"/></svg></label><label class="review-star"><input type="radio" name="estrellas" value="4" required aria-label="4 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.5-4.4 6.3-.9Z"/></svg></label><label class="review-star"><input type="radio" name="estrellas" value="5" required aria-label="5 estrellas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.5-4.4 6.3-.9Z"/></svg></label></div></fieldset>
+<fieldset class="review-profile"><legend class="review-sr">¿Cómo conoces el Refugio?</legend><div class="review-roles"><label><input type="radio" name="perfil" value="invitado" required><span>Fui invitado/a</span></label><label><input type="radio" name="perfil" value="publico" required><span>Vi el podcast</span></label></div></fieldset>
+<details class="review-extra"><summary>Añadir un comentario <small>(opcional)</small></summary><div class="review-fields">
 <label class="review-field">Nombre o alias <small>(opcional)</small><input type="text" name="alias" maxlength="40" autocomplete="off"></label>
-<label class="review-field">Tu opinión <small>(opcional)</small><textarea name="comentario" rows="4" maxlength="750" placeholder="¿Con qué te quedas?"></textarea></label>
-<p id="review-note" class="review-note">No pongas teléfonos, correos ni datos de otras personas. Tu valoración pasa por revisión antes de mostrarse.</p>
-<label class="review-consent"><input type="checkbox" name="permiso" required> Acepto que se publique mi aportación si se aprueba.</label>
-<p class="review-note"><a href="/privacidad.html#opiniones-privacidad">Cómo tratamos tu opinión</a></p>
-<button type="submit" class="btn" disabled>Enviar valoración</button><p class="review-status" id="review-submit-status" role="status"></p></form><noscript>Activa JavaScript para dejar una valoración.</noscript></div>
-<div class="review-panel"><h3>Lo que dice la gente</h3><p class="review-score" id="review-score" role="status">Las valoraciones aparecen aquí cuando se aprueban.</p><div id="review-list" class="review-list"></div></div></div>
+<label class="review-field">Tu opinión<textarea name="comentario" rows="3" maxlength="750" placeholder="¿Con qué te quedas?"></textarea></label>
+<p class="review-note">No incluyas teléfonos, correos ni datos de otras personas.</p></div></details>
+<label class="review-consent"><input type="checkbox" name="permiso" required><span>Acepto que se publique mi aportación si se aprueba.</span></label>
+<button type="submit" class="btn review-submit" disabled>Enviar valoración</button>
+<p id="review-note" class="review-note">Se revisa antes de publicarse. <a href="/privacidad.html#opiniones-privacidad">Privacidad</a></p>
+<p class="review-status" id="review-submit-status" role="status"></p></form><noscript>Activa JavaScript para dejar una valoración.</noscript>
+</div>
+<div class="review-published" id="review-published" hidden><div class="review-published-head"><h3>Lo que dice la gente</h3><p class="review-score" id="review-score" role="status"></p></div><div id="review-list" class="review-list"></div></div>
 </div></section>
 <section id="sorteos"><div class="wrap"><div class="section-label">La comunidad participa</div><h2>Sorteos.</h2><div id="giveaways" class="grid"><div class="empty">Cargando sorteos…</div></div></div></section>
 <section class="dark" id="making" aria-labelledby="making-title"><div class="wrap tiktok-panel"><div class="section-label">Lo que no siempre se ve</div><h2 id="making-title">Detrás de bastidores.</h2><p class="copy">Momentos de las grabaciones, preparativos, anécdotas y todo lo que ocurre alrededor de cada episodio. Queremos compartir contigo también lo que pasa cuando las cámaras no están enfocando la entrevista.</p><div class="actions"><a class="tiktok-follow" href="https://www.tiktok.com/@elrefugiodechusxo" target="_blank" rel="noopener" aria-label="Síguenos en TikTok"><span>Síguenos en</span><img src="/media/tiktok-logo.png" width="320" height="133" alt=""><span aria-hidden="true">↗</span></a></div><h3 class="tiktok-heading">Últimos vídeos de TikTok</h3>

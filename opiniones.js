@@ -12,7 +12,8 @@
  async function load(){
   try{
    const data=await rpc('refugio_opiniones_publicas',{});
-   if(!data.total){score.textContent='Todavía no hay valoraciones publicadas. ¿Te animas a dejar la primera?';return;}
+   if(!data.total)return;
+   document.querySelector('#review-published').hidden=false;
    const average=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(data.media);
    score.textContent=average+' / 5 · '+data.total+(data.total===1?' valoración':' valoraciones');
    for(const review of data.opiniones){
@@ -21,7 +22,7 @@
     card.append(stars,el('small',(review.alias||'Anónimo')+' · '+(review.perfil==='invitado'?'Invitado/a':'Público')));
     if(review.comentario)card.append(el('p',review.comentario));list.append(card);
    }
-  }catch{score.textContent='No pudimos cargar las valoraciones ahora mismo.';}
+  }catch{document.querySelector('#review-published').hidden=true;}
  }
  let pending=false, id=null;
  send.disabled=false;
