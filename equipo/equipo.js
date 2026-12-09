@@ -18,6 +18,7 @@ const dateText = value => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',time
 const guestStates=['Por contactar','Contactado','Confirmado','Grabado','Archivado'];
 const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
 const types=['Grabación','Publicación'];
+const yesNo=[['No','false'],['Sí','true']];
 function clearData() {
  guests=[]; events=[]; selected=''; edit=null; monthVersion++; 
  ['guest-list','event-list','calendar','fields'].forEach(id=>$(id).replaceChildren());
@@ -44,7 +45,7 @@ async function authView(session, setPassword = false) {
 async function loadAll(change = epoch) {
  if(!member)return;
  tell('Cargando agenda y fichas…');
- const g=await db.from('refugio_invitados').select('id,nombre,telefono,correo,redes,estado,observaciones,anotaciones').order('nombre').limit(1000);
+ const g=await db.from('refugio_invitados').select('id,nombre,telefono,correo,redes,estado,observaciones,anotaciones,formulario_recibido,fotos_enviadas').order('nombre').limit(1000);
  if(change!==epoch)return;
  if(g.error){tell('No se pudieron cargar las fichas. Pulsa Actualizar para intentarlo de nuevo.');return;}
  guests=g.data;renderGuests();
@@ -116,6 +117,8 @@ function openEditor(type,row={}) {
   field('correo','Correo',{value:row.correo,type:'email',max:254});
   field('redes','Redes sociales',{value:row.redes,textarea:true,max:500});
   field('estado','Estado',{value:row.estado,choices:guestStates});
+  field('formulario_recibido','Formulario recibido',{value:String(row.formulario_recibido===true),choices:yesNo});
+  field('fotos_enviadas','Fotos enviadas',{value:String(row.fotos_enviadas===true),choices:yesNo});
   field('observaciones','Observaciones',{value:row.observaciones,textarea:true,max:3000});
   field('anotaciones','Anotaciones internas',{value:row.anotaciones,textarea:true,max:6000});
  }else{
@@ -132,6 +135,7 @@ $('edit-form').addEventListener('submit',async e=>{
  const {type,id}=edit,f=e.currentTarget, b=f.querySelector('button[type=submit]');
  const row=Object.fromEntries(Array.from(new FormData(f),([k,v])=>[k,String(v).trim()]));
  if(type==='event'){row.hora ||= null;row.invitado ||= null;}
+ else {row.formulario_recibido=row.formulario_recibido==='true';row.fotos_enviadas=row.fotos_enviadas==='true';}
  if(!(row.nombre||row.titulo)){ $('editor-status').textContent='Escribe un nombre o título.';return; }
  b.disabled=true;$('editor-status').textContent='Guardando…';
  try{
