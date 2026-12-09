@@ -20,8 +20,9 @@ const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
 const types=['Grabación','Publicación'];
 const yesNo=[['No','false'],['Sí','true']];
 function clearData() {
- guests=[]; events=[]; selected=''; edit=null; monthVersion++; 
- ['guest-list','event-list','calendar','fields'].forEach(id=>$(id).replaceChildren());
+ guests=[]; events=[]; selected=''; edit=null; monthVersion++; reviewRevision++; reviewPage=0;
+ $('review-status').textContent=''; $('review-state').value='pendiente'; show('opiniones',false); show('agenda',true); show('invitados',false); for(const panel of ['agenda','invitados','opiniones'])$('show-'+panel).setAttribute('aria-pressed',String(panel==='agenda')); 
+ ['guest-list','event-list','calendar','fields','review-results'].forEach(id=>$(id).replaceChildren());
  $('member').textContent=''; $('query').value=''; $('type-filter').value='';
  if($('edit').open)$('edit').close();
 }
@@ -168,8 +169,55 @@ $('setform').addEventListener('submit',async e=>{
 });
 $('signout').addEventListener('click',async()=>{await authView(null);await db.auth.signOut({scope:'local'});});
 $('refresh').addEventListener('click',()=>loadAll());
-for(const [id,panel] of [['show-agenda','agenda'],['show-invitados','invitados']]){
- $(id).addEventListener('click',()=>{for(const other of ['agenda','invitados']){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}});
+let reviewRevision=0, reviewPage=0;
+const reviewLabels={pendiente:'No hay opiniones pendientes.',publicada:'Todavía no hay opiniones publicadas.',archivada:'No hay opiniones archivadas.'};
+async function loadReviews(){
+ if(!member)return;
+ const rev=++reviewRevision, who=epoch, estado=$('review-state').value, list=$('review-results'), status=$('review-status'), offset=20*reviewPage;
+ list.replaceChildren();status.textContent='Cargando…';$('review-prev').disabled=true;$('review-next').disabled=true;
+ try{
+  const {data,error}=await db.from('refugio_opiniones').select('id,perfil,estrellas,alias,comentario').eq('estado',estado).order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+20);
+  if(rev!==reviewRevision||who!==epoch||!member)return;
+  if(error)throw error;
+  if(!data.length&&reviewPage>0){reviewPage--;return void loadReviews();}
+  status.textContent=data.length?'':reviewLabels[estado];
+  $('review-prev').disabled=reviewPage===0;$('review-next').disabled=data.length<21;
+  for(const entry of data.slice(0,20)){
+   const li=node('li'), title=node('strong',(entry.alias||'Anónimo')+' · '+(entry.perfil==='invitado'?'Invitado/a':'Público')+' · '+entry.estrellas+'/5 estrellas');
+   li.append(title,node('p',entry.comentario||'Sin comentario.'));
+   const controls=node('div',null,'bar');
+   for(const [to,label] of [['publicada','Publicar'],['archivada','Archivar']]){
+    if(estado===to)continue;
+    const b=node('button',label);b.type='button';
+    b.addEventListener('click',async()=>{
+     if(!member||epoch!==who||rev!==reviewRevision)return;
+     for(const btn of controls.querySelectorAll('button'))btn.disabled=true;
+     try{
+      const {data,error}=await db.from('refugio_opiniones').update({estado:to}).eq('id',entry.id).eq('estado',estado).select('id').maybeSingle();
+      if(epoch!==who||rev!==reviewRevision||!member)return;
+      if(error||!data)throw Error('Not updated');
+      void loadReviews();
+     }catch{
+      if(epoch!==who||rev!==reviewRevision||!member)return;
+      status.textContent='No se pudo guardar el cambio. Actualiza la lista e inténtalo otra vez.';
+      for(const btn of controls.querySelectorAll('button'))btn.disabled=false;
+     }
+    });
+    controls.append(b);
+   }
+   li.append(controls);list.append(li);
+  }
+ }catch{if(rev===reviewRevision&&who===epoch&&member)status.textContent='No se pudieron cargar las opiniones.';}
+}
+$('review-state').addEventListener('change',()=>{reviewPage=0;void loadReviews();});
+$('review-refresh').addEventListener('click',()=>void loadReviews());
+$('review-prev').addEventListener('click',()=>{if(reviewPage>0){reviewPage--;void loadReviews();}});
+$('review-next').addEventListener('click',()=>{reviewPage++;void loadReviews();});
+for(const panel of ['agenda','invitados','opiniones']){
+ $('show-'+panel).addEventListener('click',()=>{
+  for(const other of ['agenda','invitados','opiniones']){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}
+  if(panel==='opiniones')void loadReviews();else reviewRevision++;
+ });
 }
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{const d=new Date(Date.UTC(year,month-1+delta,1));year=d.getUTCFullYear();month=d.getUTCMonth()+1;selected='';events=[];renderCalendar();void loadEvents();});
 $('type-filter').addEventListener('change',()=>renderCalendar());

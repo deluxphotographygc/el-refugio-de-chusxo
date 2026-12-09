@@ -69,25 +69,6 @@ content:
         label: Mostrar en la web
         type: boolean
 
-  - name: noticias
-    label: Noticias y novedades
-    type: collection
-    path: content/noticias
-    filename: "{primary}.md"
-    fields:
-      - name: title
-        label: Título
-        type: string
-      - name: fecha
-        label: Fecha
-        type: date
-      - name: imagen
-        label: Fotografía
-        type: image
-      - name: descripcion
-        label: Texto
-        type: rich-text
-
   - name: merchandising
     label: Merchandising
     type: collection

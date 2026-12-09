@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://diebzfdswsucuipkxaol.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#13100e"><title>Equipo · El Refugio de Chusxo</title><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/equipo/equipo.css">
-<script src="/equipo/supabase.js" defer></script><script src="/equipo/equipo.js?v=seguimiento-1" defer></script></head>
+<script src="/equipo/supabase.js" defer></script><script src="/equipo/equipo.js?v=opiniones-1" defer></script></head>
 <body><main>
 <header><a href="/">← Volver a El Refugio</a><img src="/media/el-refugio-de-chusxo-logo.webp" alt="" width="58" height="58"><div><p class="eyebrow">EL REFUGIO DE CHUSXO · PRODUCCIÓN</p><h1>La zona del equipo</h1></div></header>
 <p id="status" role="status" aria-live="polite">Comprobando el acceso…</p>
@@ -17,12 +17,13 @@
 </section>
 <section id="workspace" hidden>
 <div class="bar"><strong id="member"></strong><button id="refresh" type="button" class="small">Actualizar</button><button id="signout" type="button" class="small">Cerrar sesión</button></div>
-<nav aria-label="Secciones del equipo"><button id="show-agenda" type="button" aria-pressed="true">Agenda</button><button id="show-invitados" type="button" aria-pressed="false">Invitados y contactos</button></nav>
+<nav aria-label="Secciones del equipo"><button id="show-agenda" type="button" aria-pressed="true">Agenda</button><button id="show-invitados" type="button" aria-pressed="false">Invitados y contactos</button><button id="show-opiniones" type="button" aria-pressed="false">Opiniones</button></nav>
 <section id="agenda" class="panel"><div class="bar"><h2>Agenda</h2><button id="new-event" type="button">Añadir fecha</button></div>
 <p class="muted">Horarios de Canarias</p><div class="bar calendar-controls"><button id="prev" type="button" aria-label="Mes anterior">‹</button><strong id="month-label"></strong><button id="next" type="button" aria-label="Mes siguiente">›</button></div>
 <div id="calendar" aria-label="Calendario del mes"></div>
 <label>Mostrar <select id="type-filter"><option value="">Todo</option><option>Grabación</option><option>Publicación</option></select></label><ul id="event-list" class="records" aria-label="Fechas del mes"></ul></section>
 <section id="invitados" class="panel" hidden><div class="bar"><h2>Invitados y contactos</h2><button id="new-guest" type="button">Añadir invitado</button></div><label>Buscar invitado <input id="query" type="search" autocomplete="off"></label><ul id="guest-list" class="records"></ul></section>
+<section id="opiniones" class="panel" hidden><div class="bar"><h2>Opiniones del podcast</h2><button id="review-refresh" type="button">Actualizar</button></div><p>Revisa las aportaciones antes de que aparezcan en la web. Publica también las críticas respetuosas; archiva el spam, los insultos y las que incluyan datos privados.</p><label>Ver opiniones <select id="review-state"><option value="pendiente">Pendientes</option><option value="publicada">Publicadas</option><option value="archivada">Archivadas</option></select></label><p id="review-status" role="status"></p><ul id="review-results" class="records" style="overflow-wrap:anywhere"></ul><div class="bar"><button id="review-prev" type="button" disabled>Anterior</button><button id="review-next" type="button" disabled>Siguiente</button></div></section>
 </section>
 <dialog id="edit" aria-labelledby="edit-title"><form id="edit-form" method="post"><h2 id="edit-title"></h2><div id="fields"></div><p id="editor-status" role="status"></p><div class="bar"><button id="cancel" type="button" class="small">Cancelar</button><button type="submit">Guardar</button></div></form></dialog>
 </main></body></html>
