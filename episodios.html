@@ -5,6 +5,14 @@ permalink: /episodios.html
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Estreno temporal: se desactiva en la hora anunciada. -->
+<script>
+if (Date.now() < Date.parse('2026-12-12T12:00:00Z')) {
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/');
+}
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#11100f">
 <meta name="description" content="Encuentra los episodios de El Refugio de Chusxo por invitado y tema. Ve las entrevistas en YouTube o escucha los capítulos disponibles en audio.">

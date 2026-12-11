@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11100f">
+<html lang="es"><head>
+<!-- Estreno temporal: se desactiva en la hora anunciada. -->
+<script>
+if (Date.now() < Date.parse('2026-12-12T12:00:00Z')) {
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/');
+}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11100f">
 <title>Capítulo 4: Ainhoa y su arte | El Refugio de Chusxo</title>
 <meta name="description" content="La ilustradora Ainhoa Bordón habla de ansiedad, retratos digitales y de cómo encontró en el dibujo una forma de expresar lo que sentía.">
 <link rel="canonical" href="https://elrefugiodechusxo.com/episodios/capitulo-4-ainhoa-y-su-arte.html"><meta name="robots" content="index,follow">

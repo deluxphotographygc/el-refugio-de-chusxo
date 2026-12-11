@@ -1,6 +1,38 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Estreno temporal: caduca automáticamente el 12 de diciembre a las 12:00 en Canarias. -->
+<script>
+(function () {
+  var opens = Date.parse('2026-12-12T12:00:00Z');
+  if (Date.now() < opens) document.documentElement.classList.add('refugio-preestreno');
+}());
+</script>
+<style>
+#refugio-apertura { display:none !important; }
+html.refugio-preestreno { background:#15110f; }
+html.refugio-preestreno body { overflow:auto !important; margin:0; }
+html.refugio-preestreno body > :not(#refugio-apertura) { display:none !important; }
+html.refugio-preestreno #refugio-apertura {
+  box-sizing:border-box; display:grid !important; place-items:center; text-align:center;
+  min-height:100vh; min-height:100svh; padding:clamp(20px,5vw,60px);
+  color:#fff1d9; background:linear-gradient(180deg,rgba(18,12,10,.65),rgba(17,11,9,.87)), url('/media/el-refugio-de-chusxo-compartir.jpg') center / cover no-repeat, #17110e;
+  font:500 16px/1.5 system-ui,sans-serif;
+}
+#refugio-apertura .apertura-contenido {
+  box-sizing:border-box; width:min(100%,590px); padding:clamp(20px,5vw,50px);
+  background:rgba(22,15,12,.92); border:1px solid #a17344; border-radius:14px;
+  box-shadow:0 12px 45px #090503;
+}
+#refugio-apertura .apertura-marca { color:#efbd81; font-size:.75rem; font-weight:750; letter-spacing:.18em; margin:0 0 1rem; text-wrap:balance; }
+#refugio-apertura h1 { margin:0; font:700 clamp(2.2rem,7vw,4.65rem)/1.01 Georgia,serif; color:#fff1d9; text-wrap:balance; }
+#refugio-apertura .apertura-fecha { margin:1.15rem 0 1.35rem; font-size:clamp(.88rem,3.8vw,1.1rem); color:#f9ddba; }
+#refugio-apertura .apertura-contador { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(3px,1.5vw,10px); margin:0; }
+#refugio-apertura .apertura-unidad { padding:.65rem .12rem; border-radius:7px; background:#32241b; border:1px solid #704f34; }
+#refugio-apertura .apertura-numero { display:block; font-size:clamp(1.05rem,5.4vw,2.4rem); line-height:1.1; color:#ffd398; font-variant-numeric:tabular-nums; }
+#refugio-apertura .apertura-etiqueta { font-size:clamp(.53rem,2.3vw,.74rem); color:#f4dfc3; }
+</style>
+
   <meta name="google-site-verification" content="B2xZZf_vEi4Zxw1G50HnXj954PfmdhFT9-JqcPzYXLM" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="El Refugio de Chusxo es un podcast de entrevistas de Gran Canaria. Escucha historias reales sobre creatividad, salud mental y cómo volver a empezar.">
@@ -475,6 +507,47 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <script src="/opiniones.js?v=2" defer></script>
 </head>
 <body>
+<main id="refugio-apertura" aria-labelledby="apertura-titulo">
+  <div class="apertura-contenido">
+    <p class="apertura-marca">EL REFUGIO DE CHUSXO</p>
+    <h1 id="apertura-titulo">El Refugio ya tiene casa.</h1>
+    <p class="apertura-fecha">Estrenamos web el <strong>sábado 12 de diciembre</strong><br>a las <time datetime="2026-12-12T12:00:00Z"><strong>12:00</strong> (hora canaria)</time>.</p>
+    <div class="apertura-contador" aria-hidden="true">
+      <div class="apertura-unidad"><b class="apertura-numero" id="apertura-dias">00</b><span class="apertura-etiqueta">Días</span></div>
+      <div class="apertura-unidad"><b class="apertura-numero" id="apertura-horas">00</b><span class="apertura-etiqueta">Horas</span></div>
+      <div class="apertura-unidad"><b class="apertura-numero" id="apertura-minutos">00</b><span class="apertura-etiqueta">Minutos</span></div>
+      <div class="apertura-unidad"><b class="apertura-numero" id="apertura-segundos">00</b><span class="apertura-etiqueta">Segundos</span></div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('refugio-preestreno')) return;
+  var opens = Date.parse('2026-12-12T12:00:00Z');
+  var timer;
+  var names = ['dias','horas','minutos','segundos'];
+  var fields = names.map(function (name) { return document.getElementById('apertura-' + name); });
+  function tick() {
+    var seconds = Math.ceil((opens - Date.now()) / 1000);
+    if (seconds <= 0) {
+      root.classList.remove('refugio-preestreno');
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+      window.removeEventListener('pageshow', tick);
+      window.dispatchEvent(new Event('resize'));
+      return;
+    }
+    var parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+    fields.forEach(function (field, i) { field.textContent = parts[i] < 10 ? '0' + parts[i] : String(parts[i]); });
+  }
+  timer = window.setInterval(tick, 250);
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+}());
+</script>
+
 <header><div class="wrap"><nav class="site-nav" aria-label="Navegación principal"><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><a class="team-entry" href="/equipo/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Acceso equipo</a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#estrenos">Estrenos</a><a href="#opiniones">Opiniones</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn youtube-watch" id="latest-episode-link" data-episode="25" href="https://www.youtube.com/watch?v=itevfIPBbPg" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>VER EL ÚLTIMO EPISODIO</span></a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a><button type="button" class="btn" id="refugio-install" style="background:transparent;color:var(--gold)">INSTALAR APP</button></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>

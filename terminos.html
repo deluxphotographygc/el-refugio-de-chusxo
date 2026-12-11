@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16110e"><title>Términos de uso | El Refugio de Chusxo</title><style>
+<html lang="es"><head>
+<!-- Estreno temporal: se desactiva en la hora anunciada. -->
+<script>
+if (Date.now() < Date.parse('2026-12-12T12:00:00Z')) {
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/');
+}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16110e"><title>Términos de uso | El Refugio de Chusxo</title><style>
 :root{color-scheme:dark;--bg:#16110e;--panel:#211813;--ink:#fff7e8;--accent:#f2b77b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
 main{width:min(46rem,calc(100% - 2rem));margin:2rem auto 3rem}article{padding:clamp(1rem,5vw,2.4rem);background:var(--panel);border:1px solid #5b4230;border-radius:1rem}
