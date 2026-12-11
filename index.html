@@ -283,14 +283,6 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
  box-shadow:inset 0 2px 3px #ffd19f30,inset 0 -7px 10px #0e07059c,0 5px 0 #21140e,0 16px 46px #0008;
 }
 .polaroid-table::after{content:"";position:absolute;inset:5px;border:1px solid #db9f5d2f;border-radius:8px;pointer-events:none}
-.polaroid-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:46px 0;list-style:none;padding:clamp(39px,6.1vw,76px) clamp(17px,4.2vw,52px);margin:0}
-.polaroid-grid li{min-width:0;position:relative;z-index:var(--photo-layer,1)}
-.polaroid-grid li:nth-child(5n+1){--photo-turn:-12deg;--photo-y:10px;--photo-layer:2}
-.polaroid-grid li:nth-child(5n+2){--photo-turn:9deg;--photo-y:-17px;--photo-layer:3}
-.polaroid-grid li:nth-child(5n+3){--photo-turn:-8deg;--photo-y:15px;--photo-layer:4}
-.polaroid-grid li:nth-child(5n+4){--photo-turn:13deg;--photo-y:-14px;--photo-layer:3}
-.polaroid-grid li:nth-child(5n+5){--photo-turn:-10deg;--photo-y:10px;--photo-layer:2}
-.polaroid-grid li:focus-within{z-index:10}
 .gallery-photo{display:block;width:106%;margin-inline:-3%;transform:translateY(var(--photo-y,0px)) rotate(var(--photo-turn,0deg));color:inherit;cursor:zoom-in}
 .gallery-photo img{
  display:block;width:100%;height:auto;border-radius:2px;box-shadow:2px 6px 6px #0006,8px 14px 20px #0006;
@@ -300,7 +292,6 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 }
 .gallery-photo:focus-visible img{filter:none;transform:translateY(-3px) rotate(calc(-1 * var(--photo-turn,0deg))) scale(1.085);box-shadow:6px 17px 26px #000a}
 @media(hover:hover) and (pointer:fine){
- .polaroid-grid li:hover{z-index:10}
  .gallery-photo:hover img{filter:none;transform:translateY(-3px) rotate(calc(-1 * var(--photo-turn,0deg))) scale(1.085);box-shadow:6px 17px 26px #000a}
 }
 .gallery-photo:active img{filter:none}
@@ -314,13 +305,6 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 .gallery-view-body img{display:block;width:auto;height:auto;max-width:min(86vw,900px);max-height:calc(100dvh - 135px);object-fit:contain;margin:auto}
 .gallery-view-body figcaption{font:.9rem/1.4 Arial,sans-serif;margin:8px 0 2px}
 html:has(.gallery-dialog[open]){overflow:hidden}
-@media(max-width:900px){.polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:43px 0;padding-inline:clamp(30px,6vw,48px)}}
-@media(max-width:550px){
- .polaroid-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:31px 0;padding:40px 23px 42px}
- .polaroid-grid li:nth-child(2n+1){--photo-turn:-9deg;--photo-y:7px}
- .polaroid-grid li:nth-child(2n){--photo-turn:9deg;--photo-y:-7px}
- .polaroid-grid li:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center;--photo-turn:-7deg;--photo-y:1px}
-}
 @media(prefers-reduced-motion:reduce){
  .gallery-photo img{transition:none}
  .gallery-photo:is(:hover,:focus-visible) img{transform:none}
@@ -452,13 +436,21 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 .team-entry:focus-visible{outline:2px solid #e4b979;outline-offset:3px}
 @media(min-width:1001px){header .site-nav{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(12px,1.4vw,24px)}}
 @media(max-width:1000px){header .site-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}header .site-nav .brand{border:0;padding:0;white-space:normal}header .site-nav .navlinks{grid-column:1/-1;min-width:0;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:18px;padding-bottom:5px}}
-#galeria .polaroid-table{max-width:560px;margin:0 auto}
-#galeria .polaroid-table .polaroid-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:clamp(23px,5vw,41px) clamp(18px,5vw,44px)}
-#galeria .polaroid-table .polaroid-grid li:last-child{grid-column:auto;width:auto;justify-self:stretch}
-#galeria .polaroid-table .gallery-photo{display:grid;place-items:center}
-#galeria .polaroid-table img{max-height:clamp(113px,31vw,190px);width:auto;max-width:106%;height:auto}
-#galeria .gallery-album-actions{text-align:center;margin:17px 0 0}
+#galeria .gallery-hint{margin-bottom:13px}
+#galeria .polaroid-table{max-width:730px;margin:0 auto}
+#galeria .polaroid-strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(97px,29vw,122px);gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:12px;scrollbar-color:#b38656 #281b14;scrollbar-width:thin;margin:0;padding:12px 12px 10px;list-style:none;border-radius:inherit}
+#galeria .polaroid-strip li{min-width:0;scroll-snap-align:start}
+#galeria .polaroid-strip .gallery-photo{width:100%;margin:0;display:grid;place-items:center;min-height:clamp(116px,32vw,147px);border-radius:4px;transform:none}
+#galeria .polaroid-strip .gallery-photo:focus-visible{outline-offset:-2px}
+#galeria .polaroid-strip img{max-width:calc(100% - 10px);width:auto;height:auto;max-height:clamp(108px,30vw,137px);object-fit:contain;box-shadow:2px 4px 8px #0009}
+#galeria .polaroid-strip .gallery-photo:is(:hover,:focus-visible) img{transform:none}
+#galeria .polaroid-strip .album-label{display:none}
+#galeria .gallery-album-actions{max-width:730px;margin:11px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;text-align:center}
 #galeria .gallery-album-actions button{min-height:44px;background:#1f1611;color:#ffdda5;border-radius:6px}
+#galeria .gallery-step{min-width:44px;padding:0;border:1px solid #795735;font-size:1.1rem;cursor:pointer}
+#galeria .gallery-step:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#galeria .gallery-step:disabled{opacity:.45;cursor:default}
+#galeria .gallery-scroll-buttons:not([hidden]){display:inline-flex;gap:6px}
 #gallery-album{width:min(800px,calc(100vw - 20px));overscroll-behavior:contain}
 .album-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;padding:12px 14px;background:#201810;border-bottom:1px solid #735336}
 .album-bar h3{margin:0;color:#ffdda5;font-size:clamp(1.05rem,3vw,1.5rem)}
@@ -624,18 +616,8 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <a class="instagram-reader-link" id="instagram-reader-link" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Ver en Instagram</span></a>
 </dialog>
 </div></section>
-<section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><p class="gallery-hint"><span class="gallery-pointer">Pasa el ratón por una foto para devolverle el color. Haz clic para ampliarla.</span><span class="gallery-touch">Toca una foto para verla en color y de cerca.</span></p>
-<div class="polaroid-table"><ul id="photos" class="polaroid-grid" role="list">
-<li><a class="gallery-photo" href="/media/polaroids/la-beuchi-2026-10-31.webp" data-guest="La Beuchi" data-date="31/10/2026" aria-label="Ampliar Polaroid de La Beuchi, 31/10/2026"><img src="/media/polaroids/la-beuchi-2026-10-31-mini.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de La Beuchi en El Refugio, 31/10/2026"></a></li>
-<li><a class="gallery-photo" href="/media/polaroids/alejandro-2026-10-24.webp" data-guest="Alejandro" data-date="24/10/2026" aria-label="Ampliar Polaroid de Alejandro, 24/10/2026"><img src="/media/polaroids/alejandro-2026-10-24-mini.webp" width="1178" height="1335" loading="lazy" decoding="async" alt="Polaroid de Alejandro en El Refugio, 24/10/2026"></a></li>
-<li><a class="gallery-photo" href="/media/polaroids/carolina-2026-10-22.webp" data-guest="Carolina" data-date="22/10/2026" aria-label="Ampliar Polaroid de Carolina, 22/10/2026"><img src="/media/polaroids/carolina-2026-10-22-mini.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Polaroid de Carolina en El Refugio, 22/10/2026"></a></li>
-</ul></div>
-<p class="gallery-album-actions"><button type="button" class="btn" id="gallery-album-open" aria-haspopup="dialog">Ver todas las Polaroids</button></p>
-<dialog class="gallery-dialog" id="gallery-album" aria-labelledby="gallery-album-title">
- <div class="album-bar"><h3 id="gallery-album-title">El álbum del Refugio</h3><form method="dialog"><button class="gallery-close" type="submit" autofocus>Cerrar álbum</button></form></div>
- <ul class="album-grid" id="gallery-album-list" role="list"></ul>
-</dialog>
-<template id="gallery-album-template">
+<section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><p class="gallery-hint"><span class="gallery-pointer">Recorre la fila con las flechas y haz clic en una Polaroid para ampliarla.</span><span class="gallery-touch">Desliza la fila y toca una Polaroid para verla en grande y en color.</span></p>
+<div class="polaroid-table"><ul id="photos" class="polaroid-strip" role="list" aria-label="Polaroids del Refugio">
 <li><a class="gallery-photo" href="/media/polaroids/la-beuchi-2026-10-31.webp" data-guest="La Beuchi" data-date="31/10/2026" aria-label="Ampliar Polaroid de La Beuchi, 31/10/2026"><img src="/media/polaroids/la-beuchi-2026-10-31-mini.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de La Beuchi en El Refugio, 31/10/2026"><span class="album-label">La Beuchi</span></a></li>
 <li><a class="gallery-photo" href="/media/polaroids/alejandro-2026-10-24.webp" data-guest="Alejandro" data-date="24/10/2026" aria-label="Ampliar Polaroid de Alejandro, 24/10/2026"><img src="/media/polaroids/alejandro-2026-10-24-mini.webp" width="1178" height="1335" loading="lazy" decoding="async" alt="Polaroid de Alejandro en El Refugio, 24/10/2026"><span class="album-label">Alejandro</span></a></li>
 <li><a class="gallery-photo" href="/media/polaroids/angel-y-david-2026-10-24.webp" data-guest="Ángel y David" data-date="24/10/2026" aria-label="Ampliar Polaroid de Ángel y David, 24/10/2026"><img src="/media/polaroids/angel-y-david-2026-10-24-mini.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Ángel y David en El Refugio, 24/10/2026"><span class="album-label">Ángel y David</span></a></li>
@@ -651,7 +633,18 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <li><a class="gallery-photo" href="/media/polaroids/madeleine-2026-06-06.webp" data-guest="Madeleine" data-date="06/06/2026" aria-label="Ampliar Polaroid de Madeleine, 06/06/2026"><img src="/media/polaroids/madeleine-2026-06-06-mini.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="Polaroid de Madeleine en El Refugio, 06/06/2026"><span class="album-label">Madeleine</span></a></li>
 <li><a class="gallery-photo" href="/media/polaroids/patricia-2026-05-23.webp" data-guest="Patricia" data-date="23/05/2026" aria-label="Ampliar Polaroid de Patricia, 23/05/2026"><img src="/media/polaroids/patricia-2026-05-23-mini.webp" width="1086" height="1448" loading="lazy" decoding="async" alt="Polaroid de Patricia en El Refugio, 23/05/2026"><span class="album-label">Patricia</span></a></li>
 <li><a class="gallery-photo" href="/media/polaroids/deborah-y-cathaysa-2026-04-25.webp" data-guest="Deborah y Cathaysa" data-date="25/04/2026" aria-label="Ampliar Polaroid de Deborah y Cathaysa, 25/04/2026"><img src="/media/polaroids/deborah-y-cathaysa-2026-04-25-mini.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de Deborah y Cathaysa en El Refugio, 25/04/2026"><span class="album-label">Deborah y Cathaysa</span></a></li>
-</template>
+</ul></div>
+<div class="gallery-album-actions">
+  <div class="gallery-scroll-buttons" id="gallery-scroll-buttons" hidden>
+    <button class="gallery-step" id="gallery-prev" type="button" aria-controls="photos" aria-label="Polaroids anteriores" disabled>‹</button>
+    <button class="gallery-step" id="gallery-next" type="button" aria-controls="photos" aria-label="Más Polaroids">›</button>
+  </div>
+  <button type="button" class="btn" id="gallery-album-open" aria-haspopup="dialog">Ver todas las Polaroids</button>
+</div>
+<dialog class="gallery-dialog" id="gallery-album" aria-labelledby="gallery-album-title">
+ <div class="album-bar"><h3 id="gallery-album-title">El álbum del Refugio</h3><form method="dialog"><button class="gallery-close" type="submit" autofocus>Cerrar álbum</button></form></div>
+ <ul class="album-grid" id="gallery-album-list" role="list"></ul>
+</dialog>
 <dialog class="gallery-dialog" id="gallery-viewer" aria-label="Polaroid ampliada">
   <div class="gallery-view-body">
     <form method="dialog"><button class="gallery-close" type="submit" autofocus>Cerrar <span aria-hidden="true">×</span></button></form>
@@ -1062,12 +1055,33 @@ let galleryTrigger=null;
 const albumDialog=document.getElementById('gallery-album');
 const albumList=document.getElementById('gallery-album-list');
 const albumButton=document.getElementById('gallery-album-open');
+const galleryStrip=document.getElementById('photos');
+const galleryScrollButtons=document.getElementById('gallery-scroll-buttons');
+const galleryPrev=document.getElementById('gallery-prev');
+const galleryNext=document.getElementById('gallery-next');
+function syncGalleryArrows(){
+ const limit=galleryStrip.scrollWidth-galleryStrip.clientWidth;
+ galleryScrollButtons.hidden=limit<=2;
+ galleryPrev.disabled=galleryStrip.scrollLeft<=2;
+ galleryNext.disabled=galleryStrip.scrollLeft>=limit-2;
+}
+function stepGallery(direction){
+ const items=galleryStrip.children;
+ if(items.length<2)return;
+ const step=items[1].offsetLeft-items[0].offsetLeft;
+ galleryStrip.scrollBy({left:step*direction,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+galleryPrev.addEventListener('click',()=>stepGallery(-1));
+galleryNext.addEventListener('click',()=>stepGallery(1));
+galleryStrip.addEventListener('scroll',syncGalleryArrows,{passive:true});
+window.addEventListener('resize',syncGalleryArrows,{passive:true});
+syncGalleryArrows();
 let albumLoaded=false;
 albumButton.addEventListener('click',()=>{
  if(typeof albumDialog.showModal!=='function')return;
  if(!albumLoaded){
   albumLoaded=true;
-  albumList.append(document.getElementById('gallery-album-template').content.cloneNode(true));
+  albumList.append(...Array.from(galleryStrip.children,item=>item.cloneNode(true)));
   void loadExtraPolaroids();
  }
  albumDialog.showModal();
