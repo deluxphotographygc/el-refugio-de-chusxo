@@ -636,8 +636,8 @@ html:has(.gallery-dialog[open]){overflow:hidden}
   <div class="estrenos-paths"><article class="estrenos-slot estrenos-left" data-premiere="1"><p class="estrenos-arrow wood-carved" aria-label="Primer estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">P</span><span class="wood-letter">r</span><span class="wood-letter">i</span><span class="wood-letter">m</span><span class="wood-letter">e</span><span class="wood-letter">r</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
     <figure class="estrenos-poster"><a class="estrenos-poster-link" href="/media/estrenos/ansiedad-alejandra-izquierdo.webp" target="_blank" rel="noopener" aria-label="Ampliar el cartel de Ansiedad, con Alejandra Izquierdo"><img src="/media/estrenos/ansiedad-alejandra-izquierdo.webp" width="960" height="1440" loading="lazy" decoding="async" alt="Cartel de Ansiedad con Alejandra Izquierdo, psicóloga"></a></figure>
-    <div class="estrenos-copy"><h3>Ansiedad, con Alejandra Izquierdo</h3><time class="estrenos-date" datetime="2026-12-12">Sábado, 12 de diciembre</time><p class="estrenos-desc">Abrimos una serie sobre salud mental con la psicóloga Alejandra Izquierdo. En cada capítulo hablaremos de un tema distinto. Empezamos por la ansiedad: cómo se puede sentir en el cuerpo y en la mente, por qué a veces cuesta reconocerla y cómo hablar de ella sin minimizar lo que nos pasa.</p></div>
-  </div><a class="btn youtube-watch" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ir al canal de YouTube</span></a></div>
+    <div class="estrenos-copy"><h3>Ansiedad, con Alejandra Izquierdo</h3><time class="estrenos-date" datetime="2026-12-12T19:30:00+00:00">Sábado, 12 de diciembre · 19:30 h canaria</time><p class="estrenos-desc">Abrimos una serie sobre salud mental con la psicóloga Alejandra Izquierdo. En cada capítulo hablaremos de un tema distinto. Empezamos por la ansiedad: cómo se puede sentir en el cuerpo y en la mente, por qué a veces cuesta reconocerla y cómo hablar de ella sin minimizar lo que nos pasa.</p></div>
+  </div><a class="btn youtube-watch" href="https://www.youtube.com/watch?v=kMdDn_h1Jrk" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>Ver estreno en YouTube</span></a></div>
 </article><article class="estrenos-slot estrenos-right" data-premiere="2"><p class="estrenos-arrow wood-carved" aria-label="Segundo estreno"><span aria-hidden="true"><span class="wood-word"><span class="wood-letter">S</span><span class="wood-letter">e</span><span class="wood-letter">g</span><span class="wood-letter">u</span><span class="wood-letter">n</span><span class="wood-letter">d</span><span class="wood-letter">o</span></span> <span class="wood-word"><span class="wood-letter">e</span><span class="wood-letter">s</span><span class="wood-letter">t</span><span class="wood-letter">r</span><span class="wood-letter">e</span><span class="wood-letter">n</span><span class="wood-letter">o</span></span></span></p>
   <div class="estrenos-card"><div class="estrenos-card-main">
     <figure class="estrenos-poster"><a class="estrenos-poster-link" href="/media/estrenos/hoy-responde-chusxo-en-el-refugio.webp" target="_blank" rel="noopener" aria-label="Ampliar el cartel de Hoy responde Chusxo"><img src="/media/estrenos/hoy-responde-chusxo-en-el-refugio.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Cartel de Hoy responde Chusxo, entrevista especial con Vero"></a></figure>
@@ -920,7 +920,7 @@ async function collection(folder,strict=false){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
   const isPremiereFolder=folder==='proximos-estrenos';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-lys':isPremiereFolder?'&v=estrenos-20261219-luz':''}`;
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-lys':isPremiereFolder?'&v=estrenos-enlace-20261212':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
@@ -1088,7 +1088,18 @@ nearSection('estrenos',()=>{
    const e=selected.get(i+1);
    const title=String(e?.title||'Capítulo por anunciar').trim();
    const heading=card.querySelector('h3');
+   if(!e)return; // Keep the published card if the collection omits this slot.
+   const sameTitle=heading.textContent.trim()===title;
    heading.textContent=title;
+   const watch=card.querySelector('a.youtube-watch');
+   const direct=String(e.youtube||'').trim();
+   if(watch&&direct&&isYouTubeChapter(direct)){
+    watch.href=direct;
+    watch.querySelector('span').textContent='Ver estreno en YouTube';
+   }else if(watch&&!sameTitle){
+    watch.href='https://www.youtube.com/@elrefugiodechusxopodcast';
+    watch.querySelector('span').textContent='Ir al canal de YouTube';
+   }
    const desc=card.querySelector('.estrenos-desc');
    const description=e?String(e.descripcion||e.body||'').trim():'Aquí verás quién nos visita y de qué hablaremos.';
    desc.textContent=description;desc.hidden=!description;
@@ -1103,14 +1114,19 @@ nearSection('estrenos',()=>{
     const placeholder=document.createElement('span');placeholder.className='estrenos-poster-placeholder';placeholder.textContent='Cartel por anunciar';
     poster.replaceChildren(placeholder);
    }
-   card.querySelector('.estrenos-date')?.remove();
-   const d=String(e?.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+   const oldDate=card.querySelector('.estrenos-date');
+   const hour=String(e.hora||'').trim();
+   if(sameTitle&&!hour&&oldDate?.dateTime.includes('T'))return;
+   oldDate?.remove();
+   const d=String(e.fecha||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
    if(d){
     const date=new Date(d[0]+'T12:00:00Z');
     if(Number.isNaN(date.getTime()))return;
     const time=document.createElement('time');time.className='estrenos-date';time.dateTime=d[0];
     const label=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(date);
-    time.textContent=label[0].toUpperCase()+label.slice(1);heading.after(time);
+    const showHour=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hour);
+    if(showHour)time.dateTime=d[0]+'T'+hour;
+    time.textContent=label[0].toUpperCase()+label.slice(1)+(showHour?' · '+hour+' h canaria':'');heading.after(time);
    }
   });
  }).catch(()=>{ /* Keep the pre-rendered board if the CMS is unreachable. */ });
