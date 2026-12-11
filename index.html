@@ -522,6 +522,25 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 </main>
 <script>
 (function () {
+  if (!document.documentElement.classList.contains('refugio-preestreno')) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) return;
+  function registrarEntrada() {
+    if (Date.now() >= Date.parse('2026-12-12T12:00:00Z')) return;
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', registrarEntrada);
+    fetch('https://diebzfdswsucuipkxaol.supabase.co/rest/v1/rpc/refugio_contar_visita_previa', {
+      method:'POST', headers:{'apikey':"sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5",'Content-Type':'application/json'},
+      body:'{}', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+    }).catch(function () {});
+  }
+  if (document.visibilityState === 'visible') registrarEntrada();
+  else document.addEventListener('visibilitychange', registrarEntrada);
+}());
+</script>
+<script>
+(function () {
   var root = document.documentElement;
   if (!root.classList.contains('refugio-preestreno')) return;
   var opens = Date.parse('2026-12-12T12:00:00Z');
