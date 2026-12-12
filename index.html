@@ -507,6 +507,40 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="/opiniones.css?v=2">
 <script src="/opiniones.js?v=2" defer></script>
 <link rel="stylesheet" href="/historias.css?v=5"><script src="/historias.js?v=5" defer></script>
+<style id="refugio-marquee-style">
+.refugio-masthead{padding:0;background:#100d0b;border-bottom:1px solid #9a6e40;box-shadow:0 12px 30px #0005}
+header.refugio-masthead .wrap{width:min(1360px,94%)}
+header.refugio-masthead .refugio-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 18px;font:700 .77rem/1.2 Arial,sans-serif}
+.refugio-nav .brand{border:0;padding:0;white-space:normal;line-height:1.28;color:#fff4e5;letter-spacing:.085em}
+.refugio-nav .brand span{color:#efbd77}
+.refugio-nav .team-entry{grid-column:3;grid-row:1;min-height:44px;background:transparent;border-color:#785c43;border-radius:4px;color:#edcfab;font-size:.67rem;letter-spacing:.08em}
+.refugio-nav :is(.refugio-primary,.refugio-directory,.refugio-menu-links){display:flex;align-items:stretch}
+.refugio-nav .refugio-primary{grid-column:2;grid-row:1;gap:6px;padding:8px 0}
+.refugio-nav :is(.refugio-primary a,.refugio-directory a,.refugio-menu-links a,.refugio-menu summary){display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;letter-spacing:.09em;padding:6px 12px;color:#f5e7d7;border-radius:4px}
+.refugio-nav .refugio-primary a:first-child{background:#e8bc83;color:#1b1009}
+.refugio-nav .refugio-directory{grid-column:1/-1;justify-content:space-between;border-top:1px solid #5b4532;gap:3px}
+.refugio-nav .refugio-directory a{font-size:.68rem;color:#e5cbb0;padding-inline:5px}
+.refugio-nav :is(.refugio-primary a,.refugio-directory a,.refugio-menu-links a,.refugio-menu summary):hover{background:#38271b;color:#ffdead}
+.refugio-nav :is(a,summary):focus-visible{outline:2px solid #ffc981;outline-offset:2px}
+.refugio-nav .refugio-menu{display:none}
+@media(max-width:1079px){
+ header.refugio-masthead{position:relative}
+ header.refugio-masthead .refugio-nav{grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-top:7px;position:relative}
+ .refugio-nav .team-entry{grid-column:2}
+ .refugio-nav .brand{font-size:clamp(.79rem,3.8vw,1.14rem)}
+ .refugio-nav .refugio-primary{grid-column:1;grid-row:2;gap:5px;padding:7px 0}
+ .refugio-nav .refugio-primary a{min-width:0;padding-inline:clamp(7px,2.4vw,16px);font-size:.72rem}
+ .refugio-nav .refugio-primary a:nth-child(3),.refugio-nav .refugio-directory{display:none}
+ .refugio-nav .refugio-menu{display:block;grid-column:1/-1;grid-row:3}
+ .refugio-nav .refugio-menu summary{cursor:pointer;list-style:none;border:1px solid #785c43;gap:6px;padding-inline:9px;font-size:.7rem;position:absolute;top:58px;right:0}
+ .refugio-nav .refugio-menu summary::-webkit-details-marker{display:none}
+ .refugio-nav .refugio-menu summary svg{width:12px;height:12px}
+ .refugio-nav .refugio-menu[open] summary svg{transform:rotate(180deg)}
+ .refugio-nav .refugio-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px 0 11px;border-top:1px solid #5b4532}
+ .refugio-nav .refugio-menu-links a{font-size:.68rem;letter-spacing:.055em;background:#211811;border:1px solid #4d3929;padding-inline:5px}
+}
+@media(min-width:761px) and (max-width:1079px){.hero{padding-top:0}}
+</style>
 </head>
 <body>
 <main id="refugio-apertura" aria-labelledby="apertura-titulo">
@@ -569,7 +603,13 @@ html:has(.gallery-dialog[open]){overflow:hidden}
 }());
 </script>
 
-<header><div class="wrap"><nav class="site-nav" aria-label="Navegación principal"><a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a><a class="team-entry" href="/equipo/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Acceso equipo</a><div class="navlinks"><a href="#sobre">El refugio</a><a href="#episodios">Episodios</a><a href="#conciencia">Conciencia y realidad</a><a href="#invitados">Invitados</a><a href="#quiero-contar-mi-historia">Cuenta tu historia</a><a href="#estrenos">Estrenos</a><a href="#opiniones">Opiniones</a><a href="#galeria">Fotos</a><a href="#making">Detrás de bastidores</a><a href="#instagram">Instagram</a><a href="#sorteos">Sorteos</a><a href="#tienda">Tienda</a></div></nav></div></header>
+<header class="refugio-masthead"><div class="wrap"><nav class="refugio-nav" aria-label="Navegación principal">
+<a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a>
+<a class="team-entry" href="/equipo/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ACCESO EQUIPO</a>
+<div class="refugio-primary"><a href="#episodios">EPISODIOS</a><a href="#estrenos">ESTRENOS</a><a href="#conciencia">CONCIENCIA Y REALIDAD</a></div>
+<div class="refugio-directory"><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div>
+<details class="refugio-menu"><summary>MENÚ <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg></summary><div class="refugio-menu-links"><a href="#conciencia">CONCIENCIA Y REALIDAD</a><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div></details>
+</nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn youtube-watch" id="latest-episode-link" data-episode="26" href="https://www.youtube.com/watch?v=kMdDn_h1Jrk" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>VER ESTRENO · CAPÍTULO 26</span></a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a><button type="button" class="btn" id="refugio-install" style="background:transparent;color:var(--gold)">INSTALAR APP</button></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>
 <a class="btn youtube-watch hero-youtube" href="https://www.youtube.com/@elrefugiodechusxopodcast" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>YouTube</span></a>
