@@ -13,6 +13,7 @@ function perfilSeguro(value) {
     return 'https://'+(({ 'instagram.com':'www.instagram.com','tiktok.com':'www.tiktok.com','facebook.com':'www.facebook.com','youtube.com':'www.youtube.com','linkedin.com':'www.linkedin.com','twitch.tv':'www.twitch.tv' })[host]||host)+path;
   } catch{return null}
 }
+const correoSeguro=value=>value.trim().length<=254&&/^[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(value.trim());
 const $=id=>document.getElementById(id),status=$('contact-status'),list=$('contact-list'), inbox=$('contact-inbox'),more=$('contact-next');
 const db=window.supabase.createClient('https://diebzfdswsucuipkxaol.supabase.co',"sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5",{auth:{storageKey:'refugio-equipo-v1'},global:{fetch:(u,o)=>fetch(u,{...o,cache:'no-store'})}});const owner='elrefugiodechusxo@gmail.com',limit=30;let page=0, busy=false, allowed=false;
 function node(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e;}
@@ -22,14 +23,15 @@ async function load(clear){
   try {
     const {data:auth,error:authError}=await db.auth.getUser();
     if(authError||auth?.user?.email?.toLowerCase()!==owner){reset();return;}
-    const p=clear?0:page,{data,error}=await db.from('refugio_historias').select('id,creado,nombre,origen,perfil').order('creado',{ascending:false}).order('id',{ascending:false}).range(p*limit,p*limit+limit-1);
+    const p=clear?0:page,{data,error}=await db.from('refugio_historias').select('id,creado,nombre,origen,perfil,correo').order('creado',{ascending:false}).order('id',{ascending:false}).range(p*limit,p*limit+limit-1);
     if(error)throw error;
     if(!allowed)return;
     if(clear)list.replaceChildren();
     for(const row of data){
       const li=node('li'),full=node('strong',row.nombre);li.append(full,node('p',row.origen+' · '+new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Atlantic/Canary'}).format(new Date(row.creado))));
-      const url=perfilSeguro(row.perfil);
+      const url=row.perfil?perfilSeguro(row.perfil):null;
       if(url){const a=node('a','Abrir perfil ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);}
+      if(row.correo&&correoSeguro(row.correo)){const a=node('a','Escribir por correo ↗');a.href='mailto:'+encodeURIComponent(row.correo).replace(/%40/i,'@');const wrapper=node('p');wrapper.append(a);li.append(wrapper);}
       list.append(li);
     }
     page=p+1;more.hidden=data.length<limit;status.textContent=list.childElementCount?'':'Todavía no hay solicitudes.';

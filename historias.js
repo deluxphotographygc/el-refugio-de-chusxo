@@ -13,17 +13,20 @@ function perfilSeguro(value) {
     return 'https://'+(({ 'instagram.com':'www.instagram.com','tiktok.com':'www.tiktok.com','facebook.com':'www.facebook.com','youtube.com':'www.youtube.com','linkedin.com':'www.linkedin.com','twitch.tv':'www.twitch.tv' })[host]||host)+path;
   } catch{return null}
 }
+const correoSeguro=value=>value.trim().length<=254&&/^[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(value.trim());
 const $=id=>document.getElementById(id),form=$('story-form');if(!form)return;const send=form.querySelector('button'),status=$('story-status');
 function show(text){status.hidden=false;status.textContent=text;}
 send.disabled=false;
 form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;
-  const n=$('story-name').value.trim(),o=$('story-origin').value.trim(),p=perfilSeguro($('story-profile').value);
+  const n=$('story-name').value.trim(),o=$('story-origin').value.trim(),raw=$('story-profile').value.trim(),p=perfilSeguro(raw),mail=$('story-email').value.trim();
   if(n.length<2||o.length<2){show('Escribe tu nombre y tu isla o municipio.');return;}
-  if(!p){show('Pega un enlace a tu perfil de Instagram, TikTok, Facebook, YouTube, X, Threads, LinkedIn o Twitch.');$('story-profile').focus();return;}
+  if(raw&&!p){show('Pega un enlace válido a tu perfil o deja ese campo en blanco y escribe tu correo.');$('story-profile').focus();return;}
+  if(mail&&!correoSeguro(mail)){show('Revisa tu correo electrónico.');$('story-email').focus();return;}
+  if(!p&&!mail){show('Indica un enlace a tu perfil o un correo electrónico.');$('story-profile').focus();return;}
   if($('story-website').value)return;
   send.disabled=true;send.textContent='Enviando…';status.hidden=true;
   try{
-    const r=await fetch('https://diebzfdswsucuipkxaol.supabase.co/rest/v1/rpc/refugio_enviar_historia',{method:'POST',headers:{apikey:"sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5",'Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),body:JSON.stringify({p_nombre:n,p_origen:o,p_perfil:p})});
+    const r=await fetch('https://diebzfdswsucuipkxaol.supabase.co/rest/v1/rpc/refugio_enviar_historia_contacto',{method:'POST',headers:{apikey:"sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5",'Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),body:JSON.stringify({p_nombre:n,p_origen:o,p_perfil:p,p_correo:mail||null})});
     if(!r.ok||await r.json()!==true)throw Error('not confirmed');
     form.reset();show('Solicitud recibida. Gracias por querer compartir tu historia con El Refugio.');
   }catch{show('No pudimos confirmar el envío. Vuelve a intentarlo en unos minutos.');}
