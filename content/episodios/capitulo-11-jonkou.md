@@ -9,4 +9,5 @@ imagen: /media/episodios/capitulo-11-jonkou.webp
 enlace: https://www.youtube.com/watch?v=Fn-ouUl4o_A
 spotify: https://open.spotify.com/episode/1sD4NJrbOtm9hatmEXLcH6
 ivoox: https://www.ivoox.com/capitulo-11-jonkou-cuando-musica-te-audios-mp3_rf_185236596_1.html
+apple: "https://podcasts.apple.com/es/podcast/capitulo-11-jonkou-cuando-la-m%C3%BAsica-te-salva-el/id6843795256?i=1000807065200"
 ---

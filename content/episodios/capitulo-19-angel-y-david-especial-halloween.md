@@ -8,4 +8,6 @@ descripcion: >-
 imagen: /media/episodios/capitulo-19-angel-y-david-especial-halloween.webp
 enlace: https://www.youtube.com/watch?v=5X_pnYe1tUE
 ivoox: https://www.ivoox.com/capitulo-19-entre-muerte-lo-paranormal-audios-mp3_rf_185260257_1.html
+apple: "https://podcasts.apple.com/es/podcast/capitulo-19-entre-la-muerte-y-lo-paranormal-te-atreves/id6843795256?i=1000807178951"
+spotify: https://open.spotify.com/episode/6EHIzz9LdRaiCrDo6FDVZY
 ---

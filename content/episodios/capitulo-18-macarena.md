@@ -8,4 +8,6 @@ descripcion: >-
 imagen: /media/episodios/capitulo-18-macarena.webp
 enlace: https://www.youtube.com/watch?v=bfDg6PK1aEA
 ivoox: https://www.ivoox.com/capitulo-18-macarena-pasion-disciplina-vida-audios-mp3_rf_185260259_1.html
+apple: "https://podcasts.apple.com/es/podcast/capitulo-18-macarena-pasi%C3%B3n-disciplina-y-una-vida-sin/id6843795256?i=1000807174554"
+spotify: https://open.spotify.com/episode/3DzORJ1k6T5bym43lauBan
 ---
