@@ -7,4 +7,5 @@ descripcion: >-
   El artista de música urbana Jonkou cuenta cuándo la música dejó de ser un pasatiempo y se convirtió en su refugio. Hablamos de inseguridades, de amistades que quedaron atrás y de encontrar una voz propia sin dejar de ser uno mismo.
 imagen: /media/episodios/capitulo-11-jonkou.webp
 enlace: https://www.youtube.com/watch?v=Fn-ouUl4o_A
+spotify: https://open.spotify.com/episode/1sD4NJrbOtm9hatmEXLcH6
 ---
