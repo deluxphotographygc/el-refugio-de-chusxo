@@ -11,3 +11,7 @@
 #story-form button{width:100%;min-height:44px;border-radius:6px;font-size:.9rem;letter-spacing:0}#story-form button:disabled{opacity:.68;cursor:default}
 #story-status{margin:0;padding:9px 12px;border-radius:6px;background:#2c2317;color:#ffe4b6;font:.9rem/1.4 Arial,sans-serif}
 @media(max-width:700px){#quiero-contar-mi-historia .story-card{grid-template-columns:1fr}.story-mark{width:44px;height:44px;margin-bottom:13px}#quiero-contar-mi-historia h2{max-width:none}}
+
+#story-form .story-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;margin:8px 0 0;min-height:32px;font-weight:400}
+#story-form .story-toggle input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;margin:0;padding:0;accent-color:#e4b976}
+#story-profile-field[hidden]{display:none}
