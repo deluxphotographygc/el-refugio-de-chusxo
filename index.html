@@ -297,6 +297,7 @@ body{background-color:#090706!important;background-image:linear-gradient(rgba(7,
 :is(#collaborators,#sponsors) .card .partner-logo{width:88px;height:88px;max-height:none;object-fit:contain;padding:0;border:1px solid var(--line);border-radius:50%;margin:0 0 12px;background:#000}
 #collaborators .card .partner-logo[src="/media/pixel-art-logo-perfil.jpg"]{background:#fff}
 #collaborators .card .partner-logo[src="/media/barato-en-canarias-logo.jpg"]{width:172px;max-width:100%;padding:8px;border-radius:12px;background:#fff}
+#collaborators .card .partner-logo[src="/media/afos-logo.webp"]{width:172px;max-width:100%;height:64px;padding:4px;border-radius:12px;background:#171515}
 @media(min-width:560px){#collaborators{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px){#collaborators{grid-template-columns:repeat(4,minmax(0,1fr))}}
 :is(#collaborators,#sponsors) .card p{margin-bottom:18px}
@@ -750,6 +751,12 @@ html:has(.gallery-dialog[open]){overflow:hidden}
     <p class="copy">Personas, marcas y proyectos que colaboran con El Refugio.</p>
     <div class="grid partner-grid" id="collaborators">
       <article class="card"><div class="card-body">
+        <img class="partner-logo" src="/media/afos-logo.webp" width="400" height="130" alt="" loading="lazy">
+        <h3>AFOS · Asociación Fotográfica Objetivo Sureste</h3>
+        <p>La Asociación Fotográfica Objetivo Sureste reúne a aficionados y profesionales de Gran Canaria. Desde el sureste de la isla, fomenta la fotografía analógica y digital con talleres y un espacio para compartir lo que aprendemos detrás de la cámara.</p>
+        <a class="partner-instagram instagram-reader-link" href="https://www.instagram.com/afobjetivosureste/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Conoce AFOS</span></a>
+      </div></article>
+      <article class="card"><div class="card-body">
         <img class="partner-logo" src="/media/islenx-wear-logo.jpg" width="150" height="150" alt="" loading="lazy">
         <h3>IsleñX Wear</h3>
         <p>Desde Puerto del Rosario, Fuerteventura, IsleñX Wear lleva el paisaje de las islas a la ropa de calle. El Atlántico y la tierra volcánica inspiran sus camisetas, sudaderas y gorras.</p>
@@ -920,7 +927,7 @@ async function collection(folder,strict=false){
   const isPartnerFolder=folder==='colaboradores'||folder==='patrocinadores';
   const isGuestFolder=folder==='proximos-invitados';
   const isPremiereFolder=folder==='proximos-estrenos';
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=a907d55':isGuestFolder?'&v=guest-poster-lys':isPremiereFolder?'&v=estrenos-enlace-20261212':''}`;
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/content/${folder}?ref=${BRANCH}${isPartnerFolder?'&v=colaboradores-afos-20261212':isGuestFolder?'&v=guest-poster-lys':isPremiereFolder?'&v=estrenos-enlace-20261212':''}`;
   const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
   if(!res.ok){if(strict)throw new Error('Content list unavailable');return await fallbackEpisodes();}
   const files=await res.json(); if(!Array.isArray(files)){if(strict)throw new Error('Invalid content list');return await fallbackEpisodes();}
@@ -1274,11 +1281,11 @@ async function renderPartners(folder,target){
  if(!items.length)return;
  const partnerCard=folder==='colaboradores'||folder==='patrocinadores';
  const cards=items.map(x=>{
-  const href=partnerUrl(x.web),name=safe(x.title);
+  const href=partnerUrl(x.web),name=safe(x.title),buttonName=safe(x.boton||x.title);
   const logo=partnerUrl(folder==='colaboradores'&&x.logo==='/media/pixel-art-logo.png'?'/media/pixel-art-logo-perfil.jpg':x.logo,true);
   const isInstagram=partnerCard&&href&&['www.instagram.com','instagram.com'].includes(new URL(href).hostname);
   const image=logo?`<img${partnerCard?' class="partner-logo" width="150" height="150"':''} src="${safe(logo)}" alt="" loading="lazy">`:'';
-  const link=href?`<a class="${isInstagram?'partner-instagram instagram-reader-link':'btn'}" href="${safe(href)}" target="_blank" rel="noopener">${isInstagram?partnerInstagramIcon+`<span>Conoce ${name}</span>`:`Conoce ${name} ↗`}</a>`:'';
+  const link=href?`<a class="${isInstagram?'partner-instagram instagram-reader-link':'btn'}" href="${safe(href)}" target="_blank" rel="noopener">${isInstagram?partnerInstagramIcon+`<span>Conoce ${buttonName}</span>`:`Conoce ${name} ↗`}</a>`:'';
   return `<article class="card">${partnerCard?'':image}<div class="card-body">${partnerCard?image:''}<h3>${name}</h3>${x.descripcion||x.body?`<p>${safe(x.descripcion||x.body)}</p>`:''}${link}</div></article>`;
  });
  document.getElementById(target).innerHTML=cards.join('');
