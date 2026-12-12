@@ -7,4 +7,5 @@ descripcion: >-
   Liz García cuenta cómo un vídeo sobre la realidad de los creadores canarios cambió su forma de entender las redes: ahora también las usa para dar visibilidad al comercio local. Hablamos de empezar de cero, de la presión por compararse y de aprender a confiar en su propia voz.
 imagen: /media/episodios/capitulo-15-liz-garcia.webp
 enlace: https://www.youtube.com/watch?v=QxccBSiZ6Mk
+spotify: https://open.spotify.com/episode/4ykKgBxxCAGX24OOyJ2Qc8
 ---

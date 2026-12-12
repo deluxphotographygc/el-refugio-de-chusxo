@@ -7,4 +7,5 @@ descripcion: >-
   Eleazar y Ariadna nos cuentan cómo nació Donki Beli Tattoo Shop en Ingenio. Ariadna habla de su trabajo como tatuadora y Eleazar de cómo compagina la creación de contenido con el láser. Una charla sobre lo que cuesta levantar un negocio juntos y lo que han aprendido por el camino.
 imagen: /media/episodios/capitulo-16-donki-beli-eleazar-y-ariadna.webp
 enlace: https://www.youtube.com/watch?v=AAS2MX26R6I
+spotify: https://open.spotify.com/episode/1iW6d7NEvCyWUCk3lcDW7B
 ---

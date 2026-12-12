@@ -7,4 +7,5 @@ descripcion: >-
   Patti Jiménez repasa su recorrido hasta encontrar su sitio en la danza oriental, incluida la competición regional en la que ganó el primer premio amateur en 2024. También cuenta cómo convive con la inseguridad y el síndrome del impostor, incluso cuando las cosas salen bien.
 imagen: /media/episodios/capitulo-17-patricia-jimenez.webp
 enlace: https://www.youtube.com/watch?v=GOZHzq9CaVc
+spotify: https://open.spotify.com/episode/3t0EZQ1c5du1L4vKczLBeL
 ---
