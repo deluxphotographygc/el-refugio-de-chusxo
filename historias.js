@@ -20,7 +20,7 @@ send.disabled=false;
 form.addEventListener('submit',async e=>{e.preventDefault();if(send.disabled)return;
   const n=$('story-name').value.trim(),o=$('story-origin').value.trim(),raw=$('story-profile').value.trim(),p=perfilSeguro(raw),mail=$('story-email').value.trim();
   if(n.length<2||o.length<2){show('Escribe tu nombre y tu isla o municipio.');return;}
-  if(!p){show('Pega un enlace válido a tu perfil en redes.');$('story-profile').focus();return;}
+  if(raw&&!p){show('Revisa el enlace a tu perfil o deja ese campo en blanco.');$('story-profile').focus();return;}
   if(!mail||!correoSeguro(mail)){show('Revisa tu correo electrónico.');$('story-email').focus();return;}
   if($('story-website').value)return;
   send.disabled=true;send.textContent='Enviando…';status.hidden=true;
