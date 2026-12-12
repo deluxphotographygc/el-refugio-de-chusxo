@@ -7,4 +7,5 @@ descripcion: >-
   La tatuadora y diseñadora colombiana Alejandra Ospina habla de empezar de nuevo en Gran Canaria y de encontrar su identidad artística. Para ella, tatuar es también una manera de escuchar, conectar y cerrar etapas. Además, nos adelanta su proyecto de ropa, Octara Clothing.
 imagen: /media/episodios/capitulo-13-alejandra-ospina.webp
 enlace: https://www.youtube.com/watch?v=jpVQtGKZYvA
+spotify: https://open.spotify.com/episode/3ypWXPVZ432Fmt5znk9cm0
 ---
