@@ -1324,4 +1324,25 @@ function order(product,opt1,opt2,qtyId){
 </script>
 <dialog id="refugio-install-dialog" aria-labelledby="refugio-install-title"><h3 id="refugio-install-title">Llévate el Refugio contigo</h3><p id="refugio-install-message"></p><form method="dialog"><button class="btn primary">Entendido</button></form></dialog>
 <script src="/pwa.js" defer></script>
+<script id="refugio-contador-web">
+(function () {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  if (document.documentElement.classList.contains('refugio-preestreno')) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) return;
+  var counted = false;
+  function registrarEntrada() {
+    if (counted || document.visibilityState !== 'visible') return;
+    counted = true;
+    document.removeEventListener('visibilitychange', registrarEntrada);
+    fetch('https://diebzfdswsucuipkxaol.supabase.co/rest/v1/rpc/refugio_contar_visita_web', {
+      method:'POST', headers:{'apikey':"sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5",'Content-Type':'application/json'},
+      body:'{}', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true
+    }).catch(function () {});
+  }
+  if (document.visibilityState === 'visible') registrarEntrada();
+  else document.addEventListener('visibilitychange', registrarEntrada);
+}());
+</script>
 </body></html>
