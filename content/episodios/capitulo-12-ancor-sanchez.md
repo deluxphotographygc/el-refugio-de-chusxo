@@ -7,4 +7,5 @@ descripcion: >-
   Ancor Sánchez nos cuenta qué hay detrás de su trabajo como video DJ, lejos del escenario y de las redes. Repasamos sus comienzos, los momentos difíciles que han marcado su trayectoria y los sueños que todavía le quedan por cumplir.
 imagen: /media/episodios/capitulo-12-ancor-sanchez.webp
 enlace: https://www.youtube.com/watch?v=99SGJHE-E0Q
+spotify: https://open.spotify.com/episode/7g4tdnUIQpznEOCIJkpc3Y
 ---
