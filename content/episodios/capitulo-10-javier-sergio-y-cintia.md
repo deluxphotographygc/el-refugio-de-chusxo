@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-10-javier-sergio-y-cintia.webp
 enlace: https://www.youtube.com/watch?v=ggP-UgFEwXQ
 spotify: https://open.spotify.com/episode/16Zvfpc6Vbw1mcT4nik4yh
+apple: "https://podcasts.apple.com/es/podcast/capitulo-10-javier-sergio-y-cintia-la-uni%C3%B3n-hizo-la-fuerza/id6843795256?i=1000807055131"
 ---
