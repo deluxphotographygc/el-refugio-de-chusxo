@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-14-aythami.webp
 enlace: https://www.youtube.com/watch?v=h7tMVK5-bTE
 spotify: https://open.spotify.com/episode/6HuqCV4pYaFXdcm1tibNPG
+ivoox: https://www.ivoox.com/capitulo-14-aythami-herrador-vocacion-audios-mp3_rf_185259298_1.html
 ---

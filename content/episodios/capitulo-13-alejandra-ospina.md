@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-13-alejandra-ospina.webp
 enlace: https://www.youtube.com/watch?v=jpVQtGKZYvA
 spotify: https://open.spotify.com/episode/3ypWXPVZ432Fmt5znk9cm0
+ivoox: https://www.ivoox.com/capitulo-13-128420-alejandra-dejando-su-arte-audios-mp3_rf_185250976_1.html
 ---

@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-11-jonkou.webp
 enlace: https://www.youtube.com/watch?v=Fn-ouUl4o_A
 spotify: https://open.spotify.com/episode/1sD4NJrbOtm9hatmEXLcH6
+ivoox: https://www.ivoox.com/capitulo-11-jonkou-cuando-musica-te-audios-mp3_rf_185236596_1.html
 ---

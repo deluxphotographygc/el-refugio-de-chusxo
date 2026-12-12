@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-16-donki-beli-eleazar-y-ariadna.webp
 enlace: https://www.youtube.com/watch?v=AAS2MX26R6I
 spotify: https://open.spotify.com/episode/1iW6d7NEvCyWUCk3lcDW7B
+ivoox: https://www.ivoox.com/capitulo-16-donki-beli-tattoo-shop-la-historia-audios-mp3_rf_185255838_1.html
 ---

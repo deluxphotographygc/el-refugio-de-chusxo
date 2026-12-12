@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-17-patricia-jimenez.webp
 enlace: https://www.youtube.com/watch?v=GOZHzq9CaVc
 spotify: https://open.spotify.com/episode/3t0EZQ1c5du1L4vKczLBeL
+ivoox: https://www.ivoox.com/capitulo-17-patricia-jimenez-la-danza-audios-mp3_rf_185259299_1.html
 ---

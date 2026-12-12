@@ -8,4 +8,5 @@ descripcion: >-
 imagen: /media/episodios/capitulo-15-liz-garcia.webp
 enlace: https://www.youtube.com/watch?v=QxccBSiZ6Mk
 spotify: https://open.spotify.com/episode/4ykKgBxxCAGX24OOyJ2Qc8
+ivoox: https://www.ivoox.com/refugio-de-chusxo-8212-capitulo-15-audios-mp3_rf_185252149_1.html
 ---
