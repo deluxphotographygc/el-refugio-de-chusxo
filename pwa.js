@@ -1,1 +1,44 @@
-(()=>{let deferred=null;const btn=document.getElementById('refugio-install'),dialog=document.getElementById('refugio-install-dialog'),msg=document.getElementById('refugio-install-message');if(!btn||!dialog||!msg)return;const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;function refresh(){btn.hidden=standalone()}refresh();window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;refresh()});window.addEventListener('appinstalled',()=>{deferred=null;refresh();if(dialog.open)dialog.close()});btn.addEventListener('click',async()=>{if(deferred){try{await deferred.prompt();await deferred.userChoice}catch{}deferred=null;return}const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);msg.textContent=ios?'En Safari, pulsa Compartir, elige Añadir a pantalla de inicio y confirma. Si aparece Abrir como app web, actívalo.':'Abre el menú de tu navegador y busca Instalar aplicación o Añadir a pantalla de inicio. Si no aparece, prueba Chrome o Edge actualizados.';if(typeof dialog.showModal==='function')dialog.showModal();else alert(msg.textContent)});if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/refugio-sw.js',{scope:'/'}).catch(()=>{});})();
+(() => {
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/refugio-sw.js', { scope: '/' }).catch(() => {});
+  }
+
+  const guideLink = document.getElementById('refugio-install');
+  const promptButton = document.getElementById('refugio-system-install');
+  const status = document.getElementById('refugio-install-status');
+  const installed = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (guideLink && installed()) guideLink.hidden = true;
+  if (!promptButton || !status) return;
+  let pending = null;
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    pending = event;
+    promptButton.hidden = installed();
+  });
+
+  promptButton.addEventListener('click', async () => {
+    if (!pending) return;
+    const event = pending;
+    pending = null;
+    promptButton.disabled = true;
+    try {
+      await event.prompt();
+      const choice = await event.userChoice;
+      status.textContent = choice.outcome === 'accepted'
+        ? 'Confirma la instalación si Chrome te lo pide y busca «El Refugio» en la pantalla de inicio.'
+        : 'Puedes volver a intentarlo con los pasos de abajo.';
+    } catch {
+      status.textContent = 'Sigue los pasos de abajo para instalarla desde Chrome.';
+    } finally {
+      promptButton.disabled = false;
+      promptButton.hidden = !pending || installed();
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    pending = null;
+    promptButton.hidden = true;
+    status.textContent = 'El Refugio ya está instalado.';
+  });
+})();
