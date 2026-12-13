@@ -9,13 +9,13 @@ const key = 'sb_publishable_O3L23K8uYnf8GgRVe2Wr_w_zVdgmjW5';
 if (!window.supabase?.createClient) { tell('No se pudo cargar el acceso. Recarga la página para volver a intentarlo.'); return; }
 const db = window.supabase.createClient(url, key, {auth:{storageKey:'refugio-equipo-v1'},global:{fetch:(u,o)=>fetch(u,{...o,cache:'no-store'})}});
 const intro = new URLSearchParams(location.hash.slice(1)).get('type');
-let templateKey=null, user = null, member = null, epoch=0, guests=[], events=[], selected='', monthVersion=0, edit=null;
+let user = null, member = null, epoch=0, guests=[], events=[], selected='', monthVersion=0, edit=null;
 const now = new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary'}).format(new Date());
 let [year, month] = now.startsWith('2026') ? [2027,1] : now.split('-').map(Number);
 const pad = n => String(n).padStart(2,'0');
 const iso = (y,m,d) => y+'-'+pad(m)+'-'+pad(d);
 const dateText = value => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
-const panels=['agenda','invitados','posibles','documentos','opiniones'];
+const panels=['agenda','invitados','posibles','opiniones'];
 const candidateStates=['Por contactar','Contactado'];
 const guestStates=['Por contactar','Contactado','Confirmado','Grabado','Archivado'];
 const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
@@ -25,7 +25,6 @@ function clearData() {
  guests=[]; events=[]; selected=''; edit=null; monthVersion++; reviewRevision++; reviewPage=0;
  $('review-status').textContent=''; $('review-state').value='pendiente'; for(const panel of panels){show(panel,panel==='agenda');$('show-'+panel).setAttribute('aria-pressed',String(panel==='agenda'));}
  ['guest-list','event-list','calendar','fields','review-results','candidate-list'].forEach(id=>$(id).replaceChildren());
- templateKey=null; $('template-unlock').reset(); show('template-files',false); show('template-unlock',true); $('template-status').textContent='';
  $('member').textContent=''; $('query').value=''; $('candidate-query').value=''; $('type-filter').value='';
  if($('edit').open)$('edit').close();
 }
@@ -239,62 +238,6 @@ $('setform').addEventListener('submit',async e=>{
 });
 $('signout').addEventListener('click',async()=>{await authView(null);await db.auth.signOut({scope:'local'});});
 $('refresh').addEventListener('click',()=>loadAll());
-const templateFiles=Object.freeze({
- 'entrevista':'Formulario_Entrevistas_El_Refugio.docx',
- 'salud-mental':'Formulario_Salud_Mental_El_Refugio.docx',
- 'consentimiento-pdf':'Consentimiento_El_Refugio_Rellenable.pdf',
- 'consentimiento-word':'Consentimiento_El_Refugio_Word.docx',
-});
-async function openTemplate(id, decryptionKey){
- const response=await fetch('/equipo/plantillas-v1/'+id+'.bin',{cache:'no-store',credentials:'omit'});
- if(!response.ok)throw new Error('descarga');
- const bytes=new Uint8Array(await response.arrayBuffer());
- if(bytes.length<28)throw new Error('formato');
- return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode('refugio-plantillas-v1:'+id),tagLength:128},decryptionKey,bytes.subarray(12));
-}
-$('template-unlock').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!member || $('documentos').hidden || templateKey)return;
- const who=epoch, field=$('template-key'), button=$('template-submit'), status=$('template-status');
- const pass=field.value.replace(/[\s-]/g,'');
- field.value='';
- if(!/^[A-Fa-f0-9]{48}$/.test(pass)){status.textContent='La clave no tiene el formato esperado. Copia la clave completa.';field.focus();return;}
- if(!window.crypto?.subtle){status.textContent='Abre el panel con un navegador actualizado para usar las descargas.';return;}
- const raw=Uint8Array.from(pass.match(/../g),pair=>parseInt(pair,16));
- button.disabled=true;status.textContent='Comprobando la clave…';
- try{
-  const freshKey=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const check=await openTemplate('verificar',freshKey);
-  if(new TextDecoder().decode(check)!=='refugio-plantillas-v1')throw new Error('clave');
-  if(who!==epoch||!member)return;
-  templateKey=freshKey;show('template-unlock',false);show('template-files',true);status.textContent='Plantillas desbloqueadas.';
-  if(!$('documentos').hidden)$('template-files').querySelector('button').focus();
- }catch(error){
-  if(who===epoch&&member){status.textContent=error?.name==='OperationError'?'La clave no coincide. Vuelve a copiarla.':'No se pudo comprobar la clave. Inténtalo de nuevo.';if(!$('documentos').hidden)field.focus();}
- }finally{raw.fill(0);button.disabled=false;}
-});
-$('documentos').addEventListener('click',async e=>{
- const button=e.target.closest('button[data-template]');
- if(!button||!member||!templateKey||$('documentos').hidden)return;
- const id=button.dataset.template, who=epoch;
- if(!Object.hasOwn(templateFiles,id))return;
- const name=templateFiles[id];
- if(typeof name!=='string')return;
- button.disabled=true;const status=$('template-status');
- status.textContent='Preparando la descarga…';
- try{
-  const raw=await openTemplate(id,templateKey);
-  if(who!==epoch||!member||!templateKey)return;
-  const data=new Blob([raw],{type:name.endsWith('.pdf')?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
-  const url=URL.createObjectURL(data), link=node('a');
-  link.href=url;link.download=name;
-  document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30_000);
-  status.textContent='Descarga iniciada.';
- }catch{
-  if(who===epoch&&member)status.textContent='No pude descargar el archivo. Recarga el panel y vuelve a intentarlo.';
- }finally{button.disabled=false;}
-});
 let reviewRevision=0, reviewPage=0;
 const reviewLabels={pendiente:'No hay opiniones pendientes.',publicada:'Todavía no hay opiniones publicadas.',archivada:'No hay opiniones archivadas.'};
 async function loadReviews(){
