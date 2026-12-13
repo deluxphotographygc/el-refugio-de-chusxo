@@ -541,6 +541,32 @@ header.refugio-masthead .refugio-nav{display:grid;grid-template-columns:minmax(0
 }
 @media(min-width:761px) and (max-width:1079px){.hero{padding-top:0}}
 </style>
+<style id="refugio-estudio-css">
+#estudio{background:#151211;color:#f5ece1;padding-block:clamp(48px,7vw,98px)}
+#estudio .estudio-label,#estudio .estudio-stage{color:#e1b78e;font:700 .72rem/1.35 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#estudio .estudio-label{border-top:1px solid #6c4e3b;padding-top:15px;margin-bottom:16px}
+#estudio h2{color:#f5ece1;font-size:clamp(2.15rem,6vw,4.7rem);line-height:1.04;margin:0 0 12px}
+#estudio .estudio-lead{color:#e0d0c0;font:400 clamp(1rem,2vw,1.22rem)/1.6 Arial,sans-serif;max-width:62ch;margin:0 0 26px}
+#estudio figure{margin:0}
+#estudio .estudio-hero{position:relative;max-width:640px;margin:0 auto 25px;background:#1f1814;border:1px solid #6c4e3b}
+#estudio .estudio-hero img{display:block;width:100%;height:auto;max-width:480px;margin:auto}
+#estudio .estudio-hero figcaption{padding:9px 14px;border-top:1px solid #6c4e3b}
+#estudio .estudio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#estudio .estudio-grid figure{background:#231b16;border:1px solid #36291f}
+#estudio .estudio-grid img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+#estudio .estudio-grid figcaption{padding:12px 14px}
+#estudio h3{margin:6px 0 3px;color:#f5ece1;font-size:clamp(1.12rem,2.4vw,1.55rem);line-height:1.2}
+#estudio .estudio-copy{margin:0;color:#e0d0c0;font:400 .9rem/1.45 Arial,sans-serif}
+#estudio .estudio-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+#estudio .estudio-detail{display:grid;grid-template-columns:minmax(90px,32%) 1fr;gap:12px;align-items:center;color:#e1b78e}
+#estudio .estudio-detail img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border:1px solid #6c4e3b}
+#estudio .estudio-video-button,#estudio .estudio-video-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#36261c;color:#ffe4c5;border:1px solid #a47756;border-radius:4px;padding:8px 11px;font:700 .78rem/1.3 Arial,sans-serif;cursor:pointer}
+#estudio button:hover{background:#513625}#estudio button:focus-visible{outline:2px solid #ffd69c;outline-offset:3px}
+#estudio .estudio-video-panel{margin-top:16px;background:#211914;border:1px solid #6c4e3b;padding:12px;text-align:center}
+#estudio .estudio-video-panel[hidden]{display:none}
+#estudio .estudio-video-panel video{display:block;margin:10px auto 0;width:min(100%,288px);height:auto;aspect-ratio:9/16;background:#0d0b0a}
+@media(max-width:680px){#estudio .estudio-grid{grid-template-columns:1fr}#estudio .estudio-grid figure{display:grid;grid-template-columns:42% 1fr;align-items:center}#estudio .estudio-grid img{height:100%;min-height:106px;aspect-ratio:4/3}#estudio .estudio-grid figcaption{padding:9px 10px}#estudio .estudio-stage{letter-spacing:.11em;font-size:.66rem}#estudio .estudio-details{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main id="refugio-apertura" aria-labelledby="apertura-titulo">
@@ -607,8 +633,8 @@ header.refugio-masthead .refugio-nav{display:grid;grid-template-columns:minmax(0
 <a class="brand" href="#inicio">EL REFUGIO DE <span>CHUSXO</span></a>
 <a class="team-entry" href="/equipo/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ACCESO EQUIPO</a>
 <div class="refugio-primary"><a href="#episodios">EPISODIOS</a><a href="#estrenos">ESTRENOS</a><a href="#conciencia">CONCIENCIA Y REALIDAD</a></div>
-<div class="refugio-directory"><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div>
-<details class="refugio-menu"><summary>MENÚ <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg></summary><div class="refugio-menu-links"><a href="#conciencia">CONCIENCIA Y REALIDAD</a><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div></details>
+<div class="refugio-directory"><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#estudio">EL ESTUDIO</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div>
+<details class="refugio-menu"><summary>MENÚ <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg></summary><div class="refugio-menu-links"><a href="#conciencia">CONCIENCIA Y REALIDAD</a><a href="#invitados">INVITADOS</a><a href="#quiero-contar-mi-historia">CUENTA TU HISTORIA</a><a href="#galeria">FOTOS</a><a href="#making">DETRÁS DE BASTIDORES</a><a href="#estudio">EL ESTUDIO</a><a href="#instagram">INSTAGRAM</a><a href="#opiniones">OPINIONES</a><a href="#sobre">EL REFUGIO</a><a href="#sorteos">SORTEOS</a><a href="#tienda">TIENDA</a></div></details>
 </nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap"><div class="hero-inner"><div class="eyebrow">El Refugio de Chusxo</div><h1>Historias<br>sin <em>filtros.</em></h1><p class="lead">Un podcast de entrevistas en Gran Canaria. Historias reales, personas auténticas y conversaciones honestas que merecen ser escuchadas.</p><div class="actions"><a class="btn youtube-watch" id="latest-episode-link" data-episode="26" href="https://www.youtube.com/watch?v=kMdDn_h1Jrk" target="_blank" rel="noopener"><svg class="youtube-watch-icon" viewBox="0 0 24 17" aria-hidden="true" focusable="false"><rect width="24" height="17" rx="4" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#c90027"/></svg><span>VER ESTRENO · CAPÍTULO 26</span></a><a class="btn" href="#tienda">MERCHANDISING OFICIAL</a><button type="button" class="btn" id="refugio-install" style="background:transparent;color:var(--gold)">INSTALAR APP</button></div><div class="hero-listen"><div class="hero-listen-heading"><i></i><span>ESCÚCHANOS TAMBIÉN EN</span><i></i></div>
@@ -750,6 +776,25 @@ header.refugio-masthead .refugio-nav{display:grid;grid-template-columns:minmax(0
 <a class="instagram-reader-link" id="instagram-reader-link" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg><span>Ver en Instagram</span></a>
 </dialog>
 </div></section>
+<section id="estudio" aria-labelledby="estudio-title"><div class="wrap">
+<p class="estudio-label">El Refugio de Chusxo</p><h2 id="estudio-title">Así levantamos El Refugio.</h2>
+<p class="estudio-lead">Antes de encender el neón, hubo un espacio por hacer.<br>Así tomó forma el lugar donde hoy se cuentan historias sin filtros.</p>
+<figure class="estudio-hero"><img src="/media/estudio/el-plato-encendido.webp" width="480" height="360" alt="El plató de El Refugio de Chusxo encendido, con los sillones rojos y el fondo de madera" loading="lazy" decoding="async"><figcaption class="estudio-label" style="margin:0">El plató encendido</figcaption></figure>
+<div class="estudio-grid">
+<figure><img src="/media/estudio/primer-set.webp" width="720" height="540" alt="Primer set con sofá rojo, cámaras y luces antes de instalar los paneles de madera" loading="lazy" decoding="async"><figcaption><span class="estudio-stage">01 / El primer set</span><h3>Así empezó</h3><p class="estudio-copy">El sofá rojo y las primeras luces.</p></figcaption></figure>
+<figure><img src="/media/estudio/montaje-madera.webp" width="720" height="540" alt="Paneles de madera del estudio durante el montaje, con herramientas en el suelo" loading="lazy" decoding="async"><figcaption><span class="estudio-stage">02 / El montaje</span><h3>Manos a la obra</h3><p class="estudio-copy">Paneles de madera y herramientas.</p></figcaption></figure>
+<figure><img src="/media/estudio/ultimos-detalles.webp" width="720" height="540" alt="Sillones rojos y luces con las paredes de madera ya montadas" loading="lazy" decoding="async"><figcaption><span class="estudio-stage">03 / Los últimos detalles</span><h3>El Refugio toma forma</h3><p class="estudio-copy">La madera, el sofá y las luces.</p></figcaption></figure>
+</div>
+<div class="estudio-details">
+<figure class="estudio-detail"><img src="/media/estudio/chimenea-taller.webp" width="480" height="360" alt="La chimenea del Refugio en el taller, antes de instalarla" loading="lazy" decoding="async"><figcaption>Un detalle del taller<br><button type="button" class="estudio-video-button" id="estudio-video-open" aria-controls="estudio-video-panel" aria-expanded="false">▷ Ver la chimenea encendida</button></figcaption></figure>
+<figure class="estudio-detail"><img src="/media/estudio/neon-refugio.webp" width="480" height="360" alt="Neón amarillo y azul con el nombre El Refugio de Chusxo en la pared de madera" loading="lazy" decoding="async"><figcaption>El neón del Refugio</figcaption></figure>
+</div>
+<div class="estudio-video-panel" id="estudio-video-panel" hidden><button type="button" class="estudio-video-close">Cerrar vídeo</button><video controls playsinline preload="none" width="288" height="512" poster="/media/estudio/chimenea-poster.webp" aria-label="La chimenea encendida en el decorado de El Refugio" data-src="/media/estudio/chimenea-encendida.mp4"></video></div>
+<p class="estudio-copy" style="margin-top:16px">Fotografías del archivo de El Refugio</p>
+</div></section>
+<script>
+(()=>{const opener=document.getElementById('estudio-video-open'),panel=document.getElementById('estudio-video-panel'),video=panel.querySelector('video'),closer=panel.querySelector('button');const close=()=>{video.pause();panel.hidden=true;opener.setAttribute('aria-expanded','false');opener.focus()};opener.addEventListener('click',()=>{if(!panel.hidden){close();return}panel.hidden=false;opener.setAttribute('aria-expanded','true');if(!video.getAttribute('src'))video.src=video.dataset.src;closer.focus();video.play().catch(()=>{});});closer.addEventListener('click',close);panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});})();
+</script>
 <section id="galeria" aria-labelledby="gallery-title"><div class="wrap"><div class="gallery-heading"><div class="section-label">El álbum de la cabaña</div><h2 id="gallery-title">Huellas en el Refugio</h2><p class="copy">Al terminar de grabar, hacemos una foto para el recuerdo. Aquí guardamos las Polaroids de quienes han pasado por la cabaña.</p></div><p class="gallery-hint"><span class="gallery-pointer">Recorre la fila con las flechas y haz clic en una Polaroid para ampliarla.</span><span class="gallery-touch">Desliza la fila y toca una Polaroid para verla en grande y en color.</span></p>
 <div class="polaroid-table"><ul id="photos" class="polaroid-strip" role="list" aria-label="Polaroids del Refugio">
 <li><a class="gallery-photo" href="/media/polaroids/la-beuchi-2026-10-31.webp" data-guest="La Beuchi" data-date="31/10/2026" aria-label="Ampliar Polaroid de La Beuchi, 31/10/2026"><img src="/media/polaroids/la-beuchi-2026-10-31-mini.webp" width="900" height="1284" loading="lazy" decoding="async" alt="Polaroid de La Beuchi en El Refugio, 31/10/2026"><span class="album-label">La Beuchi</span></a></li>
