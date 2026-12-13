@@ -15,15 +15,17 @@ let [year, month] = now.startsWith('2026') ? [2027,1] : now.split('-').map(Numbe
 const pad = n => String(n).padStart(2,'0');
 const iso = (y,m,d) => y+'-'+pad(m)+'-'+pad(d);
 const dateText = value => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+const panels=['agenda','invitados','posibles','opiniones'];
+const candidateStates=['Por contactar','Contactado'];
 const guestStates=['Por contactar','Contactado','Confirmado','Grabado','Archivado'];
 const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
 const types=['Grabación','Publicación'];
 const yesNo=[['No','false'],['Sí','true']];
 function clearData() {
  guests=[]; events=[]; selected=''; edit=null; monthVersion++; reviewRevision++; reviewPage=0;
- $('review-status').textContent=''; $('review-state').value='pendiente'; show('opiniones',false); show('agenda',true); show('invitados',false); for(const panel of ['agenda','invitados','opiniones'])$('show-'+panel).setAttribute('aria-pressed',String(panel==='agenda')); 
- ['guest-list','event-list','calendar','fields','review-results'].forEach(id=>$(id).replaceChildren());
- $('member').textContent=''; $('query').value=''; $('type-filter').value='';
+ $('review-status').textContent=''; $('review-state').value='pendiente'; for(const panel of panels){show(panel,panel==='agenda');$('show-'+panel).setAttribute('aria-pressed',String(panel==='agenda'));}
+ ['guest-list','event-list','calendar','fields','review-results','candidate-list'].forEach(id=>$(id).replaceChildren());
+ $('member').textContent=''; $('query').value=''; $('candidate-query').value=''; $('type-filter').value='';
  if($('edit').open)$('edit').close();
 }
 async function authView(session, setPassword = false) {
@@ -49,7 +51,7 @@ async function loadAll(change = epoch) {
  const g=await db.from('refugio_invitados').select('id,nombre,telefono,correo,redes,estado,observaciones,anotaciones,formulario_recibido,fotos_enviadas').order('nombre').limit(1000);
  if(change!==epoch)return;
  if(g.error){tell('No se pudieron cargar las fichas. Pulsa Actualizar para intentarlo de nuevo.');return;}
- guests=g.data;renderGuests();
+ guests=g.data;renderGuests();renderCandidates();
  await loadEvents();
 }
 async function loadEvents() {
@@ -90,12 +92,58 @@ function record(title, details, open) {
  b.type='button';b.setAttribute('aria-label','Abrir '+title);b.addEventListener('click',open);
  li.append(copy,b);return li;
 }
+const normalize=s=>String(s??'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function renderGuests() {
- const normalize=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const search=normalize($('query').value.trim()), l=$('guest-list');l.replaceChildren();
  const filtered=guests.filter(g=>normalize(g.nombre).includes(search));
  if(!filtered.length)l.append(node('li',search?'No hay coincidencias.':'Todavía no hay invitados guardados.'));
  for(const g of filtered)l.append(record(g.nombre,[g.estado],()=>openEditor('guest',g)));
+}
+
+function instagramHandle(input) {
+ const text=String(input??'').trim();
+ if(!text)return '';
+ const raw=text.replace(/^@/,'');
+ if(/^[a-z0-9._]{1,30}$/i.test(raw))return raw;
+ try {
+  const u=new URL(/^https?:\/\//i.test(text)?text:'https://'+text);
+  const match=u.pathname.match(/^\/([a-z0-9._]{1,30})\/?$/i);
+  if(!['https:','http:'].includes(u.protocol)||!['instagram.com','www.instagram.com','m.instagram.com'].includes(u.hostname)||u.username||u.password||u.port||!match||['p','reel','reels','stories','explore','accounts','direct'].includes(match[1].toLowerCase()))return null;
+  return match[1];
+ }catch{return null;}
+}
+function candidateSocial(source) {
+ const raw=String(source??'').trim(), lines=raw.split(/\r?\n/);
+ const tagged=lines[0].match(/^Instagram:\s*(.+)$/i);
+ if(tagged){
+  const handle=instagramHandle(tagged[1]);
+  if(handle)return {handle,other:lines.slice(1).join('\n')};
+ }
+ const only=instagramHandle(raw);
+ if(only&&(/^(?:@|https?:\/\/|(?:www\.|m\.)?instagram\.com\/)/i.test(raw)))return {handle:only,other:''};
+ return {handle:'',other:raw};
+}
+function renderCandidates(){
+ const search=normalize($('candidate-query').value.trim().replace(/^@/,'')), l=$('candidate-list');
+ l.replaceChildren();
+ const filtered=guests.filter(g=>candidateStates.includes(g.estado)&&normalize(g.nombre+' '+candidateSocial(g.redes).handle).includes(search));
+ if(!filtered.length){l.append(node('li',search?'No hay coincidencias.':'Todavía no hay posibles invitados.'));return;}
+ for(const g of filtered){
+  const handle=candidateSocial(g.redes).handle;
+  const li=record(g.nombre,[g.estado],()=>openEditor('candidate',g));
+  const links=node('div',null,'candidate-links');
+  function add(label,href,external){
+   const a=node('a',label);a.href=href;
+   if(external){a.target='_blank';a.rel='noopener noreferrer';}
+   links.append(a);
+  }
+  if(handle)add('Instagram','https://www.instagram.com/'+encodeURIComponent(handle)+'/',true);
+  const email=String(g.correo??'').trim(), tel=String(g.telefono??'').trim().replace(/[^+0-9]/g,'');
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))add('Escribir','mailto:'+encodeURIComponent(email).replace(/%40/g,'@'),false);
+  if(/^\+?\d{6,15}$/.test(tel))add('Llamar','tel:'+tel,false);
+  if(links.childElementCount)li.firstElementChild.append(links);
+  l.append(li);
+ }
 }
 function field(name,label,options={}) {
  const l=node('label',label); let el;
@@ -105,14 +153,22 @@ function field(name,label,options={}) {
  else{el=node('input');el.type=options.type||'text';}
  el.name=name;el.required=!!options.required;if(options.max)el.maxLength=options.max;
  if(options.value!=null)el.value=options.value;
+ if(options.placeholder)el.placeholder=options.placeholder;
  l.append(el);$('fields').append(l);
 }
 function openEditor(type,row={}) {
  if(!member)return;
- edit={type,id:row.id||null};
- $('edit-title').textContent=type==='guest'?(row.id?'Ficha del invitado':'Nuevo invitado'):(row.id?'Editar fecha':'Añadir fecha');
+ edit={type,id:row.id||null,otherSocial:type==='candidate'?candidateSocial(row.redes).other:'',sourceRedes:row.redes,sourceEstado:row.estado};
+ $('edit-title').textContent=type==='guest'?(row.id?'Ficha del invitado':'Nuevo invitado'):type==='candidate'?(row.id?'Editar posible invitado':'Nuevo posible invitado'):(row.id?'Editar fecha':'Añadir fecha');
  $('editor-status').textContent='';$('fields').replaceChildren(); 
- if(type==='guest'){
+ if(type==='candidate'){
+  const {handle}=candidateSocial(row.redes);
+  field('nombre','Nombre o alias',{value:row.nombre,required:true,max:160});
+  field('instagram','Perfil de Instagram',{value:handle?'@'+handle:'',placeholder:'@perfil o enlace de Instagram',max:240});
+  field('correo','Correo electrónico',{value:row.correo,type:'email',max:254});
+  field('telefono','Teléfono',{value:row.telefono,type:'tel',max:40});
+  field('estado','Estado',{value:row.estado||'Por contactar',choices:[...candidateStates,'Confirmado']});
+ }else if(type==='guest'){
   field('nombre','Nombre',{value:row.nombre,required:true,max:160});
   field('telefono','Teléfono',{value:row.telefono,type:'tel',max:40});
   field('correo','Correo',{value:row.correo,type:'email',max:254});
@@ -133,20 +189,33 @@ function openEditor(type,row={}) {
 }
 $('edit-form').addEventListener('submit',async e=>{
  e.preventDefault();if(!edit||!member)return;
- const {type,id}=edit,f=e.currentTarget, b=f.querySelector('button[type=submit]');
+ const {type,id,otherSocial,sourceRedes,sourceEstado}=edit, who=epoch,f=e.currentTarget, b=f.querySelector('button[type=submit]');
  const row=Object.fromEntries(Array.from(new FormData(f),([k,v])=>[k,String(v).trim()]));
  if(type==='event'){row.hora ||= null;row.invitado ||= null;}
+ else if(type==='candidate'){
+  const handle=instagramHandle(row.instagram);
+  if(handle===null){$('editor-status').textContent='Escribe un @usuario o el enlace a un perfil de Instagram.';f.elements.instagram.focus();return;}
+  delete row.instagram;
+  row.redes=[handle?'Instagram: @'+handle:'',otherSocial].filter(Boolean).join('\n');
+  if(row.redes.length>500){$('editor-status').textContent='No hay espacio para añadir Instagram sin borrar otras redes de esta ficha.';return;}
+  if(!id){row.formulario_recibido=false;row.fotos_enviadas=false;}
+ }
  else {row.formulario_recibido=row.formulario_recibido==='true';row.fotos_enviadas=row.fotos_enviadas==='true';}
  if(!(row.nombre||row.titulo)){ $('editor-status').textContent='Escribe un nombre o título.';return; }
  b.disabled=true;$('editor-status').textContent='Guardando…';
  try{
-  const tbl=db.from(type==='guest'?'refugio_invitados':'refugio_agenda');
-  const q=id?tbl.update(row).eq('id',id):tbl.insert(row);
+  const tbl=db.from(type==='event'?'refugio_agenda':'refugio_invitados');
+  let q=id?tbl.update(row).eq('id',id):tbl.insert(row);
+  if(id&&type==='candidate'){
+   q=q.eq('estado',sourceEstado);
+   q=sourceRedes==null?q.is('redes',null):q.eq('redes',sourceRedes);
+  }
   const {data,error}=await q.select('id').single();
+  if(who!==epoch||!member)return;
   if(error||!data)throw error||Error('Sin confirmación');
   $('edit').close();if(type==='event'){[year,month]=row.fecha.split('-').map(Number);selected=row.fecha;}
   await loadAll();
- }catch{$('editor-status').textContent='No se guardó. Comprueba los campos o vuelve a intentarlo.';}
+ }catch{if(who===epoch&&member)$('editor-status').textContent='No se guardó. Comprueba los campos o vuelve a intentarlo.';}
  finally{b.disabled=false;}
 });
 $('cancel').addEventListener('click',()=>$('edit').close());
@@ -213,15 +282,18 @@ $('review-state').addEventListener('change',()=>{reviewPage=0;void loadReviews()
 $('review-refresh').addEventListener('click',()=>void loadReviews());
 $('review-prev').addEventListener('click',()=>{if(reviewPage>0){reviewPage--;void loadReviews();}});
 $('review-next').addEventListener('click',()=>{reviewPage++;void loadReviews();});
-for(const panel of ['agenda','invitados','opiniones']){
+for(const panel of panels){
  $('show-'+panel).addEventListener('click',()=>{
-  for(const other of ['agenda','invitados','opiniones']){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}
+  for(const other of panels){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}
   if(panel==='opiniones')void loadReviews();else reviewRevision++;
+  if(panel==='posibles')void loadAll();
  });
 }
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{const d=new Date(Date.UTC(year,month-1+delta,1));year=d.getUTCFullYear();month=d.getUTCMonth()+1;selected='';events=[];renderCalendar();void loadEvents();});
 $('type-filter').addEventListener('change',()=>renderCalendar());
 $('query').addEventListener('input',renderGuests);
+$('candidate-query').addEventListener('input',renderCandidates);
+$('new-candidate').addEventListener('click',()=>openEditor('candidate'));
 $('new-event').addEventListener('click',()=>openEditor('event'));
 $('new-guest').addEventListener('click',()=>openEditor('guest'));
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&user)void authView(null);if(event==='PASSWORD_RECOVERY')setTimeout(()=>authView(session,true),0);});
