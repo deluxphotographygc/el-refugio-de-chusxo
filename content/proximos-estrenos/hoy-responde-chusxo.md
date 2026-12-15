@@ -1,6 +1,6 @@
 ---
 title: "Hoy responde Chusxo"
-orden: 2
+orden: 1
 fecha: 2026-12-19
 cartel: /media/estrenos/hoy-responde-chusxo-en-el-refugio.webp
 descripcion: >-
