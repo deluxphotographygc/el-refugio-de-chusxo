@@ -15,13 +15,14 @@ let [year, month] = now.startsWith('2026') ? [2027,1] : now.split('-').map(Numbe
 const pad = n => String(n).padStart(2,'0');
 const iso = (y,m,d) => y+'-'+pad(m)+'-'+pad(d);
 const dateText = value => new Intl.DateTimeFormat('es-ES',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
-const panels=['agenda','invitados','posibles','opiniones'];
+const panels=['agenda','invitados','posibles','opiniones','recordatorios','grabacion'];
 const candidateStates=['Por contactar','Contactado'];
 const guestStates=['Por contactar','Contactado','Confirmado','Grabado','Archivado'];
 const eventStates=['Previsto','Confirmado','Hecho','Cancelado'];
 const types=['Grabación','Publicación'];
 const yesNo=[['No','false'],['Sí','true']];
 function clearData() {
+ clearProduction();
  guests=[]; events=[]; selected=''; edit=null; monthVersion++; reviewRevision++; reviewPage=0;
  $('review-status').textContent=''; $('review-state').value='pendiente'; for(const panel of panels){show(panel,panel==='agenda');$('show-'+panel).setAttribute('aria-pressed',String(panel==='agenda'));}
  ['guest-list','event-list','calendar','fields','review-results','candidate-list'].forEach(id=>$(id).replaceChildren());
@@ -237,7 +238,7 @@ $('setform').addEventListener('submit',async e=>{
  finally{b.disabled=false;}
 });
 $('signout').addEventListener('click',async()=>{await authView(null);await db.auth.signOut({scope:'local'});});
-$('refresh').addEventListener('click',()=>loadAll());
+$('refresh').addEventListener('click',()=>{void loadAll();if(!$('recordatorios').hidden)void loadRem();if(!$('grabacion').hidden)void loadKit();});
 let reviewRevision=0, reviewPage=0;
 const reviewLabels={pendiente:'No hay opiniones pendientes.',publicada:'Todavía no hay opiniones publicadas.',archivada:'No hay opiniones archivadas.'};
 async function loadReviews(){
@@ -287,6 +288,8 @@ for(const panel of panels){
   for(const other of panels){show(other,panel===other);$('show-'+other).setAttribute('aria-pressed',String(panel===other));}
   if(panel==='opiniones')void loadReviews();else reviewRevision++;
   if(panel==='posibles')void loadAll();
+  if(panel==='recordatorios')void loadRem();
+  if(panel==='grabacion')void loadKit();
  });
 }
 for(const [id,delta] of [['prev',-1],['next',1]])$(id).addEventListener('click',()=>{const d=new Date(Date.UTC(year,month-1+delta,1));year=d.getUTCFullYear();month=d.getUTCMonth()+1;selected='';events=[];renderCalendar();void loadEvents();});
@@ -296,6 +299,111 @@ $('candidate-query').addEventListener('input',renderCandidates);
 $('new-candidate').addEventListener('click',()=>openEditor('candidate'));
 $('new-event').addEventListener('click',()=>openEditor('event'));
 $('new-guest').addEventListener('click',()=>openEditor('guest'));
+
+let remRows=[], remId=null, remRev=0, kitRev=0, kitRows=[];
+const kitCategories=['Cámaras','Audio','Iluminación','Set y documentación','Comprobaciones','Otros'];
+function prodButton(label,action){const b=node('button',label,'small');b.type='button';b.addEventListener('click',action);return b;}
+function productionError(error){return ['42P01','PGRST205','PGRST204'].includes(error?.code)?'Apartado pendiente de activar en la base de datos. No se han guardado cambios.':'No se pudo completar la operación. Pulsa Actualizar e inténtalo de nuevo.';}
+function kitEnabled(on){for(const x of $('kit-form').elements)x.disabled=!on;$('kit-reset').disabled=!on||!kitRows.some(r=>r.hecho);}
+function clearProduction(){
+ remRev++;kitRev++;remRows=[];kitRows=[];remId=null;
+ for(const id of ['rem-list','kit-list'])$(id).replaceChildren();
+ for(const id of ['rem-status','kit-status'])$(id).textContent='';
+ $('rem-form').reset();$('kit-form').reset();show('rem-form',false);show('kit-progress',false);$('rem-filter').value='pendientes';$('rem-new').disabled=true;kitEnabled(false);
+}
+async function loadRem(){
+ if(!member)return;const rev=++remRev,who=epoch;
+ $('rem-status').textContent='Cargando…';$('rem-new').disabled=true;$('rem-list').replaceChildren();
+ const {data,error}=await db.from('refugio_recordatorios').select('id,titulo,fecha,hora,responsable,prioridad,notas,hecho').order('fecha').order('hora',{nullsFirst:false});
+ if(who!==epoch||rev!==remRev||!member)return;
+ if(error){$('rem-status').textContent=productionError(error);return;}
+ remRows=data;$('rem-new').disabled=false;$('rem-status').textContent='';renderRem();
+}
+function renderRem(){
+ const list=$('rem-list');list.replaceChildren();const f=$('rem-filter').value;
+ const rows=remRows.filter(r=>f==='todos'||(f==='hechos'?r.hecho:!r.hecho));
+ if(!rows.length)list.append(node('li','No hay recordatorios en esta vista.'));
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary'}).format(new Date());
+ for(const r of rows){
+  const li=node('li'),copy=node('div'),controls=node('div',null,'production-actions');
+  const label=r.hecho?'Realizado':r.fecha<today?'Vencido':r.fecha===today?'Hoy':'Pendiente';
+  copy.append(node('strong',r.titulo),node('small',[dateText(r.fecha),r.hora?.slice(0,5),r.responsable,'Prioridad '+r.prioridad.toLowerCase(),label].filter(Boolean).join(' · ')));
+  if(r.notas)copy.append(node('p',r.notas));
+  if(r.hecho)li.classList.add('production-done');
+  controls.append(prodButton(r.hecho?'Reabrir':'Realizado',e=>remWrite(e.currentTarget,'update',r.id,{hecho:!r.hecho})),prodButton('Editar',()=>openRem(r)),prodButton('Eliminar',e=>{if(confirm('¿Eliminar este recordatorio?'))void remWrite(e.currentTarget,'delete',r.id);}));
+  li.append(copy,controls);list.append(li);
+ }
+}
+function openRem(r={}){
+ if(!member)return;remId=r.id??null;const f=$('rem-form');f.reset();
+ for(const key of ['titulo','fecha','hora','responsable','prioridad','notas'])if(r[key]!=null)f.elements[key].value=key==='hora'?r[key].slice(0,5):r[key];
+ if(!r.fecha)f.elements.fecha.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Atlantic/Canary'}).format(new Date());
+ $('rem-title').textContent=remId?'Editar recordatorio':'Nuevo recordatorio';show('rem-form',true);f.elements.titulo.focus();
+}
+async function remWrite(button,mode,id,row){
+ if(!member)return false;const who=epoch;button.disabled=true;$('rem-status').textContent='Guardando…';
+ try{
+ const t=db.from('refugio_recordatorios');
+ const q=mode==='delete'?t.delete().eq('id',id):mode==='update'?t.update(row).eq('id',id):t.insert(row);
+ const {data,error}=await q.select('id').single();
+ if(who!==epoch||!member)return false;
+ if(error||!data)throw error||Error('Sin confirmación');
+ await loadRem();return who===epoch&&!!member;
+ }catch(error){if(who===epoch&&member)$('rem-status').textContent=productionError(error);return false;}
+ finally{button.disabled=false;}
+}
+$('rem-new').addEventListener('click',()=>openRem());
+$('rem-cancel').addEventListener('click',()=>{remId=null;show('rem-form',false);});
+$('rem-filter').addEventListener('change',renderRem);
+$('rem-form').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.currentTarget,who=epoch;
+ const row=Object.fromEntries(Array.from(new FormData(f),([k,v])=>[k,String(v).trim()]));
+ if(!row.titulo)return;row.hora ||= null;
+ if(await remWrite(f.querySelector('[type=submit]'),remId?'update':'insert',remId,row)&&who===epoch){show('rem-form',false);remId=null;f.reset();}
+});
+async function loadKit(){
+ if(!member)return;const rev=++kitRev,who=epoch;
+ $('kit-status').textContent='Cargando…';kitEnabled(false);$('kit-list').replaceChildren();show('kit-progress',false);
+ const {data,error}=await db.from('refugio_material').select('id,titulo,categoria,fijo,hecho,orden').order('orden').order('id');
+ if(who!==epoch||rev!==kitRev||!member)return;
+ if(error){$('kit-status').textContent=productionError(error);return;}
+ kitRows=data;$('kit-status').textContent='';kitEnabled(true);renderKit();
+}
+function renderKit(){
+ const root=$('kit-list');root.replaceChildren();const n=kitRows.filter(r=>r.hecho).length;
+ $('kit-count').textContent=n+' de '+kitRows.length+' preparados';$('kit-bar').max=kitRows.length||1;$('kit-bar').value=n;show('kit-progress',true);
+ for(const category of kitCategories){
+ const items=kitRows.filter(r=>r.categoria===category);if(!items.length)continue;
+ root.append(node('h3',category));const list=node('ul',null,'records production-records');
+ for(const r of items){
+ const li=node('li'),label=node('label',null,'kit-check'),check=node('input');check.type='checkbox';check.checked=r.hecho;
+ const copy=node('span',r.titulo);if(r.fijo)copy.append(node('small','Fijo'));
+ label.append(check,copy);li.append(label);
+ if(r.hecho)li.classList.add('production-done');
+ check.addEventListener('change',async()=>{if(!await kitWrite(check,'update',r.id,{hecho:check.checked}))check.checked=r.hecho;});
+ if(!r.fijo)li.append(prodButton('Eliminar',e=>{if(confirm('¿Eliminar este elemento de la lista permanente?'))void kitWrite(e.currentTarget,'delete',r.id);}));
+ list.append(li);
+ }root.append(list);
+ }
+}
+async function kitWrite(button,mode,id,row){
+ if(!member)return false;const who=epoch;button.disabled=true;$('kit-status').textContent='Guardando…';
+ try{
+ const t=db.from('refugio_material');
+ const q=mode==='reset'?t.update({hecho:false}).eq('hecho',true):mode==='delete'?t.delete().eq('id',id):mode==='update'?t.update(row).eq('id',id):t.insert(row);
+ const res=mode==='reset'?await q:await q.select('id').single();
+ if(who!==epoch||!member)return false;
+ if(res.error||(mode!=='reset'&&!res.data))throw res.error||Error('Sin confirmación');
+ await loadKit();return who===epoch&&!!member;
+ }catch(error){if(who===epoch&&member)$('kit-status').textContent=productionError(error);return false;}
+ finally{button.disabled=false;if(mode==='reset')$('kit-reset').disabled=!kitRows.some(r=>r.hecho);}
+}
+$('kit-form').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.currentTarget,who=epoch,titulo=f.elements.titulo.value.trim();
+ if(titulo&&await kitWrite(f.querySelector('[type=submit]'),'insert',null,{titulo,categoria:f.elements.categoria.value})&&who===epoch)f.reset();
+});
+$('kit-reset').addEventListener('click',e=>{if(confirm('¿Desmarcar todo para la próxima grabación? No se eliminará ningún elemento.'))void kitWrite(e.currentTarget,'reset');});
+
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&user)void authView(null);if(event==='PASSWORD_RECOVERY')setTimeout(()=>authView(session,true),0);});
 db.auth.getSession().then(({data,error})=>{if(error){show('login',true);tell('No se pudo comprobar la sesión.');return;}void authView(data.session,intro==='invite'||intro==='recovery');}).catch(()=>{show('login',true);tell('No se pudo comprobar la sesión.');});
 })();
